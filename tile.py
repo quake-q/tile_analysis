@@ -1,0 +1,270 @@
+import ROOT
+from ROOT import gROOT,TF1,kGray,kRed,gPad
+import numpy as np
+
+from lib.objects import * # row
+# from lib.ratioplot import * # comparison_plot
+# from lib.utils import *
+
+
+def plot_row(row_index, date0, date1, side = 0, mod = []) :
+    # rdf = read_files([INPUT_PREFIX+"/"+date+".root" for date in DATES])
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+#    rdf_r1_d0 = select_data(rdf, rows = [1], sides = ["A"], remove_bad_status = True)
+    # r1_d0 = row(rdf, 1, mod = 10, do_select_data = True)
+    r1_d0 = row(rdf, row_index, side = side, do_select_data = True)
+#    
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+#    rdf_r1_d1 = select_data(rdf, rows = [1], sides = ["A"], remove_bad_status = True)
+    # r1_d1 = row(rdf, 1, mod = 10, do_select_data = True)
+    r1_d1 = row(rdf, row_index, side = side, do_select_data = True)
+
+    r1_rel = r1_d1.i_rel(r1_d0)
+    #r1_rel.plot_mod(10)
+
+    r1_rel.plot(mod = mod)
+
+def compare_ac_for_row(row_index, date0, date1) :
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r1a_d0 = row(rdf, row_index, side = 0, do_select_data = True)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    r1a_d1 = row(rdf, row_index, side = 0, do_select_data = True)
+
+    r1a_rel = r1a_d1.i_rel(r1a_d0)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r1c_d0 = row(rdf, row_index, side = 1, do_select_data = True)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    r1c_d1 = row(rdf, row_index, side = 1, do_select_data = True)
+
+    r1c_rel = r1c_d1.i_rel(r1c_d0)
+
+    r1a_rel.plot_comparison(rows_alt = { "side C" : r1c_rel })
+
+def compare_pmt_lr_for_row(row_index, date0, date1) :
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r1l_d0 = row(rdf, row_index, pmt = 'L', do_select_data = True)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    r1l_d1 = row(rdf, row_index, pmt = 'L', do_select_data = True)
+
+    r1l_rel = r1l_d1.i_rel(r1l_d0)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r1r_d0 = row(rdf, row_index, pmt = 'R', do_select_data = True)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    r1r_d1 = row(rdf, row_index, pmt = 'R', do_select_data = True)
+
+    r1r_rel = r1r_d1.i_rel(r1r_d0)
+
+    r1l_rel.plot_comparison(rows_alt = { "PMT R" : r1r_rel })
+
+
+def compare_rows(rows, date0, date1) :
+    r0 = 0
+    dict_rows = {}
+    for r in rows :
+        rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+        r1a_d0 = row(rdf, r, side = 0, do_select_data = True)
+
+        rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+        r1a_d1 = row(rdf, r, side = 0, do_select_data = True)
+
+        r1a_rel = r1a_d1.i_rel(r1a_d0)
+
+        if r == rows[0] :
+            r0 = r1a_rel
+        else :
+            dict_rows["row"+str(r)] = r1a_rel
+
+    r0.plot_comparison(rows_alt = dict_rows)
+
+
+def plot_rows_avg(rows, date0, date1) :
+    rs_d0 = []
+    rs_d1 = []
+    for r in rows :
+        rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+        r1a_d0 = row(rdf, r, side = 0, do_select_data = True)
+        rs_d0.append(r1a_d0)
+
+        rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+        r1a_d1 = row(rdf, r, side = 0, do_select_data = True)
+        rs_d1.append(r1a_d1)
+
+    d0_avg = rs_d0[0].average(rs_d0[1:])
+    d1_avg = rs_d1[0].average(rs_d1[1:])
+
+    avg_rel = d1_avg.i_rel(d0_avg)
+
+    avg_rel.plot_comparison()
+
+def slope_summary(r, date0, date1, lb_eb, side = 0) :
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r_d0 = row(rdf, r, side = side, do_select_data = True)
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    r_d1 = row(rdf, r, side = side, do_select_data = True)
+    r_rel = r_d1.i_rel(r_d0)
+
+    r_rel.apply_mask()
+    p0 = []
+    p1 = []
+    e0 = []
+    e1 = []
+    stds = []
+    chi2_ndf = []
+    for m in range(64) :
+        amps, errs = r_rel.get_module(m, lb_eb = lb_eb)
+        ## brute force to remove any values < 0.6
+        amps[amps < 0.6] = 0.
+        std = np.std(amps[amps!=0.])
+        errs = amps*0.016 #################!!!!!!!
+        h = np_to_histo(amps, errs, r_rel.cell_edges, "htmp"+str(m), "htmp"+str(m))
+        f = TF1("ftmp"+str(m), "[0]+[1]*x")
+        r = h.Fit(f, option = "E S") # using the default chi2 fit, which exclude empty bins and uses the bin error; E: improved minos error estimate; S: return fit results
+        if int(r) == 0 :
+            p0.append(r.Parameter(0))
+            p1.append(r.Parameter(1))
+            e0.append(r.ParError(0))
+            e1.append(r.ParError(1))
+            stds.append(std)
+            chi2_ndf.append(r.Chi2()/r.Ndf())
+        else :
+            p0.append(0.)
+            p1.append(0.)
+            e0.append(0.)
+            e1.append(0.)
+            stds.append(0.)
+            chi2_ndf.append(0.)
+
+        comparison_plot("hfit"+str(side)+"_"+str(m), *[h, f])
+
+    print(p0)
+    print(p1)
+    p0 = np.array(p0)
+    p1 = np.array(p1)
+    e0 = np.array(e0)
+    e1 = np.array(e1)
+    stds = np.array(stds)
+    chi2_ndf = np.array(chi2_ndf)
+    return p0,e0,p1,e1,stds,chi2_ndf
+
+def compare_linear_fit_parameters_ac(r, date0, date1, lb_eb) :
+    p0a,e0a,p1a,e1a,stds_a,chi2_ndf_a = slope_summary(r, date0, date1, lb_eb, side = 0)
+    p0c,e0c,p1c,e1c,stds_c,chi2_ndf_c = slope_summary(r, date0, date1, lb_eb, side = 1)
+    p1a = p1a*100.
+    e1a = e1a*100.
+    p1c = p1c*100.
+    e1c = e1c*100.
+    stds_c = -1.*stds_c
+    chi2_ndf_a = chi2_ndf_a*0.01
+    chi2_ndf_c = chi2_ndf_c*-0.01
+
+    h_stds_a = np_to_histo(chi2_ndf_a, np.zeros(len(stds_a)), hname = "h_stds_a", htitle = "#chi^{2}/ndf x 0.01 A;module no.;p1", plot_index = 0)
+    h_stds_c = np_to_histo(chi2_ndf_c, np.zeros(len(stds_c)), hname = "h_stds_c", htitle = "#chi^{2}/ndf x -0.01 C;module no.;p1", plot_index = 0)
+    h_stds_a.SetLineColor(kGray)
+    h_stds_c.SetLineColor(kRed-9)
+    h_stds_a.SetFillColor(kGray)
+    h_stds_c.SetFillColor(kRed-9)
+    h_p0a = np_to_histo(p0a, e0a, hname = "h_p0a", htitle = "p0 A;module no.;p0", plot_index = 0)
+    h_p1a = np_to_histo(p1a, e1a, hname = "h_p1a", htitle = "p1x100 A;module no.;p1", plot_index = 0)
+    h_p0c = np_to_histo(p0c, e0c, hname = "h_p0c", htitle = "p0 C;module no.;p0", plot_index = 1)
+    h_p1c = np_to_histo(p1c, e1c, hname = "h_p1c", htitle = "p1x100 C;module no.;p1", plot_index = 1)
+    c1 = comparison_plot("h_p0", *[h_p0a, h_p0c])
+    c1.cd()
+    gPad.SetGridx()
+    gPad.Update()
+    c1.SaveAs("h_p0.pdf")
+    c2 = comparison_plot("h_p1", *[h_stds_a, h_stds_c, h_p1a, h_p1c], yrange = [-0.2, 0.2], draw_options = ["hist", "hist", "ep", "ep"])
+    c2.cd()
+    gPad.SetGridx()
+    gPad.SetGridy()
+    gPad.Update()
+    c2.SaveAs("h_p1.pdf")
+
+
+if __name__ == "__main__":
+    """
+    code for testing the functions
+    """
+    if 0 :
+        print(local_to_global("B9", 6, 1))
+
+    if 0 :
+        segs = ["EBA", "EBC", "LBA", "LBC"]
+        # dates = np.array(DATES)[[1,12]]
+        for d in DATES : # dates :
+            for s in segs :
+                c = draw_status_map(d, s)
+
+    if 0 :
+        segs = ["EBA"]
+        dates = np.array(DATES)[[1,12]]
+        for d in dates :
+            for s in segs :
+                h = get_status_map(d, s)
+                print(d,s,get_status_from_map(h, "A13", "EBA02"))
+                
+
+    if 0 :
+        segs = ["LBA"]
+        dates = np.array(DATES)[[1,12]]
+        for d in dates :
+            for s in segs :
+                h = get_status_map(d, s)
+                print(h.GetBinContent(3,9))
+
+    # exit()
+
+        
+    gROOT.SetBatch(True)
+
+    ROOT.EnableImplicitMT()
+    ROOT.EnableThreadSafety()
+
+    ## plot_row(1, DATES[1], DATES[12])  # 2015_12_09 # 2018_12_03
+    ## plot_row(4, DATES[1], DATES[12])  # 2015_12_09 # 2018_12_03
+    
+    # plot_row(1, DATES[0], DATES[13], side = 0)  # 2015_11_11 # 2019_01_19
+    # plot_row(4, DATES[0], DATES[13], side = 0)  # 2015_11_11 # 2019_01_19
+    # plot_row(1, DATES[0], DATES[13], side = 1)  # 2015_11_11 # 2019_01_19
+    # plot_row(4, DATES[0], DATES[13], side = 1)  # 2015_11_11 # 2019_01_19
+
+
+    # compare_ac_for_row(1, DATES[0], DATES[13])
+    # compare_ac_for_row(4, DATES[0], DATES[13])
+
+
+    # compare_pmt_lr_for_row(1, DATES[0], DATES[13])
+    # compare_pmt_lr_for_row(4, DATES[0], DATES[13])
+
+
+    # compare_rows([1,4], DATES[0], DATES[13])
+
+    # plot_rows_avg([1,2,3], DATES[0], DATES[13])
+
+    # compare_linear_fit_parameters_ac(1, DATES[0], DATES[13], "LB")
+    compare_linear_fit_parameters_ac(4, DATES[0], DATES[13], "EB")
+### 
+###     p0a,e0a,p1a,e1a = slope_summary(4, DATES[0], DATES[13], "EB", side = 0)
+###     p0c,e0c,p1c,e1c = slope_summary(4, DATES[0], DATES[13], "EB", side = 1)
+### 
+###     h_p0a = np_to_histo(p0a, e0a, hname = "h_p0a", htitle = "h_p0a;module no.;p0", plot_index = 0)
+###     h_p1a = np_to_histo(p1a, e1a, hname = "h_p1a", htitle = "h_p1a;module no.;p1", plot_index = 0)
+###     h_p0c = np_to_histo(p0c, e0c, hname = "h_p0c", htitle = "h_p0c;module no.;p0", plot_index = 1)
+###     h_p1c = np_to_histo(p1c, e1c, hname = "h_p1c", htitle = "h_p1c;module no.;p1", plot_index = 1)
+###     c1 = comparison_plot("h_p0", *[h_p0a, h_p0c])
+###     c1.cd()
+###     gPad.SetGridx()
+###     gPad.Update()
+###     c1.SaveAs("h_p0.pdf")
+###     c2 = comparison_plot("h_p1", *[h_p1a, h_p1c], yrange = [-0.002, 0.002])
+###     c2.cd()
+###     gPad.SetGridx()
+###     gPad.SetGridy()
+###     gPad.Update()
+###     c2.SaveAs("h_p1.pdf")
+### 

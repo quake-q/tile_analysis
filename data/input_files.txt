@@ -1,0 +1,14 @@
+/eos/user/a/adberroc/TileCal/Cesium_study/Results/2015_11_11.root
+/eos/user/a/adberroc/TileCal/Cesium_study/Results/2015_12_09.root
+/eos/user/a/adberroc/TileCal/Cesium_study/Results/2016_03_19.root
+/eos/user/a/adberroc/TileCal/Cesium_study/Results/2016_04_02.root
+/eos/user/a/adberroc/TileCal/Cesium_study/Results/2016_04_15.root
+/eos/user/a/adberroc/TileCal/Cesium_study/Results/2016_05_24.root
+/eos/user/a/adberroc/TileCal/Cesium_study/Results/2017_02_25.root
+/eos/user/a/adberroc/TileCal/Cesium_study/Results/2017_03_06.root
+/eos/user/a/adberroc/TileCal/Cesium_study/Results/2018_01_29.root
+/eos/user/a/adberroc/TileCal/Cesium_study/Results/2018_02_17.root
+/eos/user/a/adberroc/TileCal/Cesium_study/Results/2018_07_25.root
+/eos/user/a/adberroc/TileCal/Cesium_study/Results/2018_10_27.root
+/eos/user/a/adberroc/TileCal/Cesium_study/Results/2018_12_03.root
+/eos/user/a/adberroc/TileCal/Cesium_study/Results/2019_01_19.root

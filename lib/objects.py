@@ -1,0 +1,436 @@
+from lib.utils import * # ROW_CELLS,CELL_TILE_MAPPING,select_data,find_ntiles_in_row,find_ntiles_in_cell_row,special_module_mask,to_real_np,local_to_global
+from ROOT import TLine
+import numpy as np
+
+
+def index_to_z(index) :
+    return index
+
+class tile(object) :
+    def __init__(self, cell, row, index_local, side = 0) :
+        """
+        index_local: index of the tile within the cell
+        index_global: index of the tile, starting from the most central one
+        """
+        self.index_local = index_local
+        self.side = side
+        self.index_global = local_to_global(cell, row, self.index_local, self.side)
+        self.z = index_to_z(self.index)
+
+
+class row(object) :
+    """
+    A row object contains one single row, and all 64 modules.
+    """
+    def __init__(self, df, index, pmt = "avg", cells = [], side = 0, mod = -1, dates = [], do_select_data = True) :
+        """
+        df: ROOT.RDataFrame object. if do_select_data is set to True, selection of the row is applied internally in the constructor
+        index: row index, 1-11.
+        pmt: L, R or avg
+        """
+        self.df = df
+        self.do_select_data = do_select_data
+        self.dates = dates
+        if self.do_select_data :
+            self.df = select_data(self.df, rows = [index], cell_families = cells, sides = ['A' if side == 0 else 'C'], do_remove_bad_status = True, do_remove_bad_runs = True, cutflow = True)
+            #### self.df = remove_bad_status(self.df, dates = self.dates)
+
+        self.index = index
+        self.ntiles = find_ntiles_in_row(self.index, side)
+        self.cells = cells if len(cells) != 0 else ROW_CELLS[self.index]
+        self.cell_edges = []
+        self.__lb_eb_splitting__ = 0
+        acc_ind = 0
+        for c in self.cells :
+            if CELL_TILE_MAPPING[c]["LB_EB"] == 1 and self.__lb_eb_splitting__ == 0 :
+                self.__lb_eb_splitting__ = acc_ind
+            self.cell_edges.append([acc_ind + 1, c])
+            acc_ind += find_ntiles_in_cell_row(c, self.index, side)
+        self.pmt = pmt
+        self.side = side
+
+        self.__apply_plot_mask__ = True
+        self.__apply_mask__ = False
+        self.__inverted_mask__ = []# this mask is 1 for bad tiles, 0 for good tiles
+        self.__mask__ = []# this mask is 0 for bad tiles, 1 for good tiles
+        if self.__apply_plot_mask__ or self.__apply_mask__ :
+            self.__inverted_mask__ = special_module_mask(self.index, self.side)
+            self.__mask__ = self.__inverted_mask__
+            self.__mask__ = self.__mask__ - 1.
+            self.__mask__ = -1. * self.__mask__
+            self.__mask__[self.__mask__ == 0.] = 0.
+
+        self.__is_relative__ = False
+        self.__verbose__ = False
+
+
+        self.hname = "h_row_" + str(index)
+        self.ytitle = "I/I_{0}" if self.__is_relative__ else "I"
+
+        # converting df to numpy - tmp, to be deleted eventually
+        np_df = self.df.AsNumpy(columns=["PMT", "Module", "Cell", "Amplitudes", "LsCorr"])
+        np_mods = np.array( [  int(m.c_str()[3:])-1 for m in np_df["Module"] ] ) # converting Module to int starting from 0
+        np_cells = np_df["Cell"]
+        np_pmts = np_df["PMT"]
+        np_amps = to_real_np(np_df["Amplitudes"])
+        np_corrs = np_df["LsCorr"]
+
+        # apply ls corrections
+        np_amps = np.multiply(np_amps.transpose(), np_corrs).transpose()
+
+        # 2D map storing amplitudes for the row x modules
+        self.amplitudes = np.array( [ np.zeros(self.ntiles) ]*64 ) # full map initialise to 0
+        self.errs = np.array( [ np.zeros(self.ntiles) ]*64 ) # full map initialise to 0
+
+        for m in range(64) :
+            if mod!= -1 and m!=mod : continue
+            # find the indices for module m
+            IDX_MOD = np.where(np_mods == m)
+            for c in self.cells :
+                IDX_CELL = np.where(np_cells == c)
+                IDX = np.intersect1d(IDX_MOD, IDX_CELL)
+###
+###                if m == 6 and c == "A1" :
+###                    print(m)
+###                    print(c)
+###                    print(IDX_MOD)
+###                    print(IDX_CELL)
+###                    print(IDX)
+###                    print(np_amps[IDX])
+###                    print(np_pmts[IDX])
+###
+
+                amps = np_amps[IDX]
+                pmts = np_pmts[IDX]
+
+                # skip cell/modules/pmt without data
+                if len(amps) == 0 : continue
+
+                # choose PMT
+                if self.pmt == "L" :
+                    idx_pmtl = np.where( pmts == CELL_TILE_MAPPING[c]["PMTs"][0] )
+                    if len(idx_pmtl) > 1 :
+                        exit("More than one entry found for module",m,", cell",c,", pmt L (",CELL_TILE_MAPPING[c]["PMTs"][0],")")
+                    amps = amps[idx_pmtl]
+                elif self.pmt == "R" : 
+                    idx_pmtr = np.where( pmts == CELL_TILE_MAPPING[c]["PMTs"][1] )
+                    if len(idx_pmtr) > 1 :
+                        exit("More than one entry found for module",m,", cell",c,", pmt L (",CELL_TILE_MAPPING[c]["PMTs"][0],")")
+                    amps = amps[idx_pmtr]
+
+###                if m == 8 and c == "A3" :
+###                    print("....")
+###                    print(amps)
+###
+                amp_errs = amps*0.016 # 1.6% from Adria
+
+                # get average of the two PMTs. will return the original value if only one PMT exist.
+                # after this, amps and amp_errs changes from [[array for pmt1], [array for pmt2]] to [array of L/R or average]
+                amps = np.average(amps, axis = 0)
+                amp_errs = np.sqrt( np.sum(amp_errs**2, axis = 0) ) / float(len(amp_errs))
+
+                # get only the first ntiles values
+                ntiles = find_ntiles_in_cell_row(c, self.index, side)
+                amps = amps[:ntiles]
+                amp_errs = amp_errs[:ntiles]
+
+                # at least for side A, flip the elements to match the row alignment - does side C need the same?
+                amps = np.flip(amps)
+                amp_errs = np.flip(amp_errs)
+
+                if self.__verbose__ : print(c)
+                
+                # fill the amps to the map
+                for i in range(ntiles) :
+                    self.amplitudes[m][local_to_global(c, self.index, i, self.side)] = amps[i]
+                    if self.__verbose__ : print(self.amplitudes[m][local_to_global(c, self.index, i, self.side)])
+                    self.errs[m][local_to_global(c, self.index, i, self.side)] = amp_errs[i]
+
+        print("This amps:")
+        print(self.amplitudes)
+        print("Errs:")
+        print(self.errs)
+
+    def __set_is_relative__(self) :
+        self.__is_relative__ = True
+        self.ytitle = "I/I_{0}"
+
+    def plot_mod(self, mod) :
+        amps = self.amplitudes[mod]
+        errs = self.errs[mod]
+
+        hname = self.hname+"_mod_"+str(mod+1) + "_irel" if self.__is_relative__ else ""
+        htitle = self.ytitle + ' mod_' + str(mod+1) + ';Tiles;' + self.ytitle
+
+        h = np_to_histo(amps, errs, self.cell_edges, hname, htitle)
+        hists = [h]
+        c = comparison_plot(hname, *hists) #, legend_position = [0.7,0.3,0.9,0.3+len(hists)*0.05])
+        c.cd()
+        l_mod = TLine()
+        l_mod.SetLineColor(1)
+        l_mod.SetLineStyle(9)
+        for e in self.cell_edges :
+            l_mod.DrawLine(e[0]-1, c.GetUymin(), e[0]-1, c.GetUymax())
+
+        c.SaveAs(hname+".pdf")
+
+    # this one can in principle be obsoleted because plot_comparison can do the same if rows_alt is empty
+    def plot(self, mod = []) :
+        for m in range(64) :
+            if len(mod) != 0 and m not in mod : continue
+            amps = self.amplitudes[m]
+            errs = self.errs[m]
+
+            mod_str = str(m+1)
+            if m < 9 : mod_str = "0" + mod_str
+
+            hname = self.hname+"_mod_"+mod_str + ('_a' if self.side == 0 else '_c') + "_irel" if self.__is_relative__ else ""
+            htitle = self.ytitle + ' mod_' + mod_str + ';Tiles;' + self.ytitle
+
+            h = np_to_histo(amps, errs, self.cell_edges, hname, htitle)
+            hists = [h]
+            c = comparison_plot(hname, *hists) #, legend_position = [0.7,0.3,0.9,0.3+len(hists)*0.05])
+            c.cd()
+            l_mod = TLine()
+            l_mod.SetLineColor(1)
+            l_mod.SetLineStyle(9)
+            for e in self.cell_edges :
+                l_mod.DrawLine(e[0]-1, c.GetUymin(), e[0]-1, c.GetUymax())
+
+            c.SaveAs(hname+".pdf")
+
+    def average(self, rows) :
+        """
+        take the average over this row and the specified rows
+        """
+        for m in range(64) :
+            for i in range(self.ntiles) :
+                # get an array for each individual tile containing the elements to be averaged over
+                avg_arr = []
+                err_arr = []
+                if self.amplitudes[m][i] != 0. :
+                    avg_arr.append(self.amplitudes[m][i])
+                    err_arr.append(self.errs[m][i])
+                for r in rows :
+                    if i >= len(r.amplitudes[m]) : continue # brute force to ignore last tiles, in case the average is taken on rows with different numbers of tiles
+                    if r.amplitudes[m][i] != 0 :
+                        avg_arr.append(r.amplitudes[m][i])
+                        err_arr.append(r.errs[m][i])
+
+                if len(avg_arr) == 0 :
+                    self.amplitudes[m][i] = 0.
+                    self.errs[m][i] = 0.
+                else :
+                    avg_arr =  np.array(avg_arr)
+                    err_arr =  np.array(err_arr)
+                    self.amplitudes[m][i] = np.average(avg_arr)
+                    self.errs[m][i] = np.sqrt(np.sum(err_arr**2)) / float(len(err_arr))
+
+        return self
+
+    def i_rel(self, row_d0) :
+        """
+        take the relative intensity relative to row_date0
+        """
+        self.__set_is_relative__()
+        for m in range(64) :
+            for i in range(self.ntiles) :
+                if row_d0.amplitudes[m][i] != 0 :
+                    self.amplitudes[m][i] = self.amplitudes[m][i] / row_d0.amplitudes[m][i] 
+                    # propogate the erros x/y: sqrt[ (1/y)^2 * sigma_x^2 + x^2/y^4 * sigma_y^2 ]
+                    c_x = 1/(row_d0.amplitudes[m][i]**2)
+                    c_y = self.amplitudes[m][i]**2 / row_d0.amplitudes[m][i]**4
+                    self.errs[m][i] = np.sqrt(c_x*(self.errs[m][i]**2) + c_y*(row_d0.errs[m][i]**2))
+                else :
+                    self.amplitudes[m][i] = 0.
+                    self.errs[m][i] = 0.
+        return self
+
+    def plot_comparison(self, mod = [], rows_alt = {}, do_chi2_test = True) :
+        """
+        rows_alt: { naming used in legend : an alternative row object to be compared to the nominal }
+        do_chi2_test: only support the comparison of the nominal with the first alternative histo!!!
+        """
+        __ntile_cap__ = 9999 # the cap that stores the number of tiles of the row in the comparison with the smallest number of tiles
+
+        mask = special_module_mask(self.index, self.side)
+        mask_alt = {}
+        for key in rows_alt :
+            mask_alt[key] = special_module_mask(rows_alt[key].index, rows_alt[key].side)
+        for m in range(64) :
+            if len(mod) != 0 and m not in mod : continue
+            amps = self.amplitudes[m]
+            errs = self.errs[m]
+
+            if len(amps) < __ntile_cap__ : __ntile_cap__ = len(amps)
+
+            mod_str = str(m+1)
+            if m < 9 : mod_str = "0" + mod_str
+
+            hname = self.hname+"_mod_"+mod_str + ('_a' if self.side == 0 else '_c') + "_irel" if self.__is_relative__ else ""
+            htitle = self.ytitle + ' mod_' + mod_str + ';Tiles;' + self.ytitle
+
+            h = np_to_histo(amps, errs, self.cell_edges, hname, htitle)
+            h.SetMaximum(1.2)
+            hists = [h]
+
+            if self.__apply_plot_mask__ :
+                this_mask = np.multiply(self.amplitudes[m], mask[m])
+                this_mask_err = np.multiply(self.errs[m], mask[m])
+                hname = hname + "_mask"
+                htitle = self.ytitle + ' mod_' + mod_str + ' mask' + ';Tiles;' + self.ytitle
+                hmask = np_to_histo(this_mask, this_mask_err, self.cell_edges, hname, htitle)
+                hmask.SetMarkerStyle(25)
+                hmask.SetMarkerSize(hmask.GetMarkerSize()*1.8)
+                hmask.SetLineWidth(1)
+                hists.append(hmask)
+
+            plot_index = 1
+            for key,r in rows_alt.items() :
+                hname = r.hname+"_mod_"+mod_str + "_" + key.replace(" ", "_") + "_irel" if self.__is_relative__ else ""
+                htitle = self.ytitle + ' mod_' + mod_str + ' ' + key + ';Tiles;' + self.ytitle
+                h = np_to_histo(r.amplitudes[m], r.errs[m], r.cell_edges, hname, htitle, plot_index = plot_index)
+                hists.append(h)
+
+                if len(r.amplitudes[m]) < __ntile_cap__ : __ntile_cap__ = len(r.amplitudes[m])
+
+                if self.__apply_plot_mask__ :
+                    this_mask = np.multiply(r.amplitudes[m], mask_alt[key][m])
+                    this_mask_err = np.multiply(r.errs[m], mask_alt[key][m])
+                    hname = hname + "_mask"
+                    htitle = self.ytitle + ' mod_' + mod_str + ' ' + key + ' mask' + ';Tiles;' + self.ytitle
+                    hmask = np_to_histo(this_mask, this_mask_err, r.cell_edges, hname, htitle, plot_index = plot_index)
+                    hmask.SetMarkerStyle(25)
+                    hmask.SetMarkerSize(hmask.GetMarkerSize()*1.8)
+                    hmask.SetLineWidth(1)
+                    hists.append(hmask)
+
+                plot_index += 1
+
+            c = comparison_plot(hname, *hists) #, legend_position = [0.7,0.3,0.9,0.3+len(hists)*0.05])
+            c.cd()
+            l_mod = TLine()
+            l_mod.SetLineColor(1)
+            l_mod.SetLineStyle(9)
+            for e in self.cell_edges :
+                l_mod.DrawLine(e[0]-1, c.GetUymin(), e[0]-1, c.GetUymax())
+
+            if do_chi2_test and len(hists) > ( 2 if self.__apply_plot_mask__ else 1 ) :
+                # get the two histograms to be compared
+                htmp0 = hists[0]
+                htmp1 = hists[( 2 if self.__apply_plot_mask__ else 1 )]
+                ## brute force the two histograms to have the same number of bins, in case comparing e.g. A/C side with different number of tiles
+                hcmp0 = TH1D(htmp0.GetName()+"_tmp", htmp0.GetName()+"_tmp", __ntile_cap__, 0, __ntile_cap__)
+                hcmp1 = TH1D(htmp1.GetName()+"_tmp", htmp1.GetName()+"_tmp", __ntile_cap__, 0, __ntile_cap__)
+                # fill the data
+                for b in range(__ntile_cap__) :
+                    if htmp0.GetBinContent(b+1) > 0.6 and htmp1.GetBinContent(b+1) > 0.6 :
+                        hcmp0.SetBinContent(b+1, htmp0.GetBinContent(b+1))
+                        hcmp0.SetBinError(b+1, htmp0.GetBinError(b+1))
+                        hcmp1.SetBinContent(b+1, htmp1.GetBinContent(b+1))
+                        hcmp1.SetBinError(b+1, htmp1.GetBinError(b+1))
+
+                chi2 = hcmp0.Chi2Test(hcmp1, option = "WW CHI2")
+                chi2_pndf = hcmp0.Chi2Test(hcmp1, option = "WW CHI2/NDF")
+                ndf = 0 if chi2_pndf == 0 else int(chi2/chi2_pndf)
+                test_output = "KS prob.: %.2f ; #chi^{2}/n.d.f. = %.2f / %i = %.2f" % (hcmp0.KolmogorovTest(hcmp1), chi2, ndf, chi2_pndf)
+                print(test_output)
+                lat = TLatex()
+                lat.SetTextSize(0.045)
+                lat.DrawLatex(5, .15, test_output)
+
+            c.SaveAs(hname+".pdf")
+
+
+
+    def get_module(self, mod, lb_eb = "") :
+        amps = self.amplitudes[mod]
+        errs = self.errs[mod]
+        if lb_eb == "LB" :
+            amps = amps[:self.__lb_eb_splitting__]
+            errs = errs[:self.__lb_eb_splitting__]
+        elif lb_eb == "EB" :
+            amps = amps[self.__lb_eb_splitting__:]
+            errs = errs[self.__lb_eb_splitting__:]
+        return amps,errs
+
+
+
+
+    def apply_mask(self) :
+        self.__apply_mask__ = True
+        self.amplitudes = np.multiply(self.amplitudes, self.__mask__)
+        self.errs = np.multiply(self.errs, self.__mask__)
+
+###
+###    """
+###    backup methods. not to be used
+###    """
+###    def __init__(self, df, index, use_rdf, pmt = "avg", cells = [], side = 0, mod = -1) :
+###        """
+###        use_rdf: compulsory if you really want to use rdf for initialisation. otherwise the default
+###        initialisation method is to use numpy to fill in data.
+###        df: ROOT.RDataFrame object. This should be already filtered data for the row
+###        index: row index, 1-11.
+###        pmt: L, R or avg
+###        """
+###        self.df = df
+###        self.index = index
+###        self.ntiles = find_ntiles_in_row(self.index, side)
+###        self.cells = cells if len(cells) != 0 else ROW_CELLS[self.index]
+###        self.cell_edges = []
+###        acc_ind = 0
+###        for c in self.cells :
+###            self.cell_edges.append([acc_ind + 1, c])
+###            acc_ind += find_ntiles_in_cell_row(c, self.index, side)
+###        self.pmt = pmt
+###        self.__is_relative__ = False
+###
+###        # 2D map storuing amplitudes for the row x modules
+###        self.amplitudes = np.array( [ np.zeros(self.ntiles) ]*64 ) # full map initialise to 0
+###        self.errs = np.array( [ np.zeros(self.ntiles) ]*64 ) # full map initialise to 0
+###        for m in range(64) :
+###            if mod!= -1 and m!=mod : continue
+###            m_str = str(m+1) if m+1 >= 10 else '0' + str(m+1)
+###            mod = df.Filter("Module.find(\"" + m_str + "\") != std::string::npos")
+###            for c in self.cells :
+###                mod_cell = mod.Filter("Cell == \"" + c + "\"")
+###                # choose PMT
+###                if self.pmt == "L" : mod_cell = mod_cell.Filter("PMT == \"" + CELL_TILE_MAPPING[c]["PMTs"][0] + "\"")
+###                elif self.pmt == "R" : mod_cell = mod_cell.Filter("PMT == \"" + CELL_TILE_MAPPING[c]["PMTs"][1] + "\"")
+###
+###                # convert to np array
+###                mod_cell = mod_cell.AsNumpy(columns = ["Amplitudes", "LsCorr"])
+###                if len(mod_cell["LsCorr"]) == 0 : continue # skip cell/modules without data
+###
+###                # here amps contain data from different PMTs!!! so [[], []]
+###                amps = to_real_np(mod_cell["Amplitudes"])
+###                lscorr = mod_cell["LsCorr"]
+###
+###                # apply laser corrections
+###                amps = np.multiply(amps.transpose(), lscorr).transpose()
+###                amp_errs = amps*0.016 # 1.6% from Adria
+###
+###                # get average of the two PMTs. will return the original value if only one PMT exist. now becomes []
+###                amps = np.average(amps, axis = 0)
+###                amp_errs = np.sum(np.sqrt(amp_errs**2)/2, axis = 0)
+###
+###                # get only the first ntiles values
+###                ntiles = find_ntiles_in_cell_row(c, self.index, side)
+###                amps = amps[:ntiles]
+###                amp_errs = amp_errs[:ntiles]
+###
+###                # at least for side A, flip the elements to match the row alignment - does side C need the same?
+###                amps = np.flip(amps)
+###                amp_errs = np.flip(amp_errs)
+###
+###                print(c)
+###                # fill the amps to the map
+###                for i in range(ntiles) :
+###                    self.amplitudes[m][local_to_global(c, self.index, i)] = amps[i]
+###                    print(self.amplitudes[m][local_to_global(c, self.index, i)])
+###                    self.errs[m][local_to_global(c, self.index, i)] = amp_errs[i]
+###
+###                print(self.amplitudes,self.errs)
+###
+###
