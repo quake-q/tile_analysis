@@ -7,6 +7,7 @@ from lib.ratioplot import *
 
 INPUT_PREFIX = "/eos/user/y/yaqin/TileCal/data/" # copy from Adria end of 2023
 INPUT_PREFIX = "/afs/cern.ch/work/y/yaqin/TileCal/adria_data/"
+INPUT_PREFIX = "/eos/user/y/yaqin/TileCal/data/2024_05/" # replicate of files from Adria's directory
 
 
 DATES = [
@@ -87,6 +88,142 @@ SPECIAL_MC = [
     "EBA37_A12", "EBC60_A12", "EBA37_A14", "EBC60_A14", "EBA37_A16", "EBC60_A16", # Cell A12, A14 and A16 are smaller
     "EBA39_C10", "EBA40_C10", "EBA41_C10", "EBA56_C10", "EBA57_C10", "EBA58_C10", "EBC39_C10", "EBC40_C10", "EBC41_C10", "EBC56_C10", "EBC57_C10", "EBC58_C10", # Cell C10 is replaced by a single piece of the scintillator
 ]
+
+# https://atlas-geo.web.cern.ch/node_tag_browser.php / TileModule
+# EBC instrumentation map: https://indico.cern.ch/event/410780/contributions/1868383/subcontributions/163012/attachments/832978/1153188/jun23-instr.pdf
+PROD_INDEX_EBC = {
+     1 :  7,
+     2 : 14,
+     3 : 10,
+     4 : 18,
+     5 : 32,
+     6 : 33,
+     7 : 25,
+     8 : 21,
+     9 :  5,
+    10 : 34,
+    11 : 31,
+    12 : 26,
+    13 : 41,
+    14 : 45,
+    15 : 43,
+    16 : 40,
+    17 : 22,
+    18 : 64,
+    19 : 46,
+    20 : 23,
+    21 :  1,
+    22 : 19,
+    23 :  3,
+    24 : 17,
+    25 : 27,
+    26 : 37,
+    27 : 12,
+    28 :  6,
+    29 :  4,
+    30 :  9,
+    31 :  2,
+    32 :  8,
+    33 : 15,
+    34 : 39,
+    35 : 58,
+    36 : 60,
+    37 : 62,
+    38 : 50,
+    39 : 52,
+    40 : 56,
+    41 : 54,
+    42 : 49,
+    43 : 28,
+    44 : 16,
+    45 : 47,
+    46 : 13,
+    47 : 35,
+    48 : 42,
+    49 : 24,
+    50 : 44,
+    51 : 20,
+    52 : 11,
+    53 : 30,
+    54 : 36,
+    55 : 48,
+    56 : 55,
+    57 : 53,
+    58 : 57,
+    59 : 51,
+    60 : 63,
+    61 : 61,
+    62 : 59,
+    63 : 29,
+    64 : 38,
+}
+
+PROD_INDEX_EBA = {
+     1 : 34,
+     2 : 14,
+     3 : 43,
+     4 : 23,
+     5 :  7,
+     6 : 32,
+     7 : 15,
+     8 : 21,
+     9 : 42,
+    10 :  8,
+    11 : 19,
+    12 : 28,
+    13 :  3,
+    14 : 40,
+    15 : 64,
+    16 : 30,
+    17 : 20,
+    18 : 39,
+    19 : 41,
+    20 :  9,
+    21 : 18,
+    22 :  1,
+    23 : 33,
+    24 : 11,
+    25 : 12,
+    26 : 22,
+    27 :  2,
+    28 : 38,
+    29 : 13,
+    30 : 29,
+    31 :  4,
+    32 : 26,
+    33 : 44,
+    34 : 31,
+    35 : 58,
+    36 : 60,
+    37 : 62,
+    38 : 50,
+    39 : 49,
+    40 : 51,
+    41 : 52,
+    42 : 54,
+    43 : 45,
+    44 : 36,
+    45 :  6,
+    46 : 46,
+    47 : 27,
+    48 : 17,
+    49 : 37,
+    50 : 47,
+    51 : 10,
+    52 : 16,
+    53 : 35,
+    54 : 24,
+    55 : 55,
+    56 : 53,
+    57 : 56,
+    58 : 57,
+    59 : 48,
+    60 : 63,
+    61 : 61,
+    62 : 59,
+    63 : 25,
+    64 :  5,
+}
 
 def local_to_global(cell, row, index_local, side = 0) :
     """
@@ -473,7 +610,7 @@ def to_real_np(list_of_rvec) :
 
 
 def np_to_histo(r, r_err, cell_edges = [], hname = "", htitle = "", plot_index = 0) :
-    h = TH1D(hname, hname, len(r), 0, len(r))
+    h = TH1D(hname, hname, len(r), 1, len(r)+1)
     for b in range(len(r)) :
         h.SetBinContent(b+1, r[b])
         h.SetBinError(b+1, r_err[b])

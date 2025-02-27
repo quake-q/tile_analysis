@@ -3,8 +3,8 @@ from ROOT import gROOT,TF1,kGray,kRed,gPad
 import numpy as np
 
 from lib.objects import * # row
+from lib.utils import *
 # from lib.ratioplot import * # comparison_plot
-# from lib.utils import *
 
 
 def plot_row(row_index, date0, date1, side = 0, mod = []) :
@@ -140,7 +140,7 @@ def slope_summary(r, date0, date1, lb_eb, side = 0) :
             stds.append(0.)
             chi2_ndf.append(0.)
 
-        comparison_plot("hfit"+str(side)+"_"+str(m), *[h, f])
+        comparison_plot("hfit"+str(side)+"_prod"+str(PROD_INDEX_EBC[m+1])+"_mod"+str(m+1), *[h, f])
 
     print(p0)
     print(p1)
@@ -179,6 +179,65 @@ def compare_linear_fit_parameters_ac(r, date0, date1, lb_eb) :
     gPad.Update()
     c1.SaveAs("h_p0.pdf")
     c2 = comparison_plot("h_p1", *[h_stds_a, h_stds_c, h_p1a, h_p1c], yrange = [-0.2, 0.2], draw_options = ["hist", "hist", "ep", "ep"])
+    c2.cd()
+    gPad.SetGridx()
+    gPad.SetGridy()
+    gPad.Update()
+    c2.SaveAs("h_p1.pdf")
+
+# The input array (arr) is originally in the sequence of module number. can be any value related to the module.
+# Order the array according production index
+def sort_by_prod_index(arr, seg) :
+    tmp = {}
+    if seg == "EBA" :
+        tmp = PROD_INDEX_EBA
+    elif seg == "EBC" :
+        tmp = PROD_INDEX_EBC
+    else :
+        print("No production index defined for",seg)
+        exit(1)
+
+    prod_indx = np.array(list(tmp.values()))
+
+    # argsort returns the indices that would sort the array in ascending order
+    return np.array(arr)[prod_indx.argsort()]
+
+# to plot the linear fit parameters for chosen segment: EBA EBC LBA LBC
+def linear_fit_parameters(r, date0, date1, seg, sort_by_prod_idx = True) :
+
+    lb_eb = seg[:2]
+    side = -1
+    if seg[2] == "A" : side = 0
+    elif seg[2] == "C" : side = 1
+    else :
+        print("Can not recognise side",seg[2],"from",seg)
+        exit(1)
+
+    p0,e0,p1,e1,stds,chi2_ndf = slope_summary(r, date0, date1, lb_eb, side = side)
+    p1 = p1*100.
+    e1 = e1*100.
+    stds = -1.*stds
+    chi2_ndf = chi2_ndf*0.01
+
+    if sort_by_prod_idx :
+        p0 = sort_by_prod_index(p0, seg)
+        e0 = sort_by_prod_index(e0, seg)
+        p1 = sort_by_prod_index(p1, seg)
+        e1 = sort_by_prod_index(e1, seg)
+        stds = sort_by_prod_index(stds, seg)
+        chi2_ndf = sort_by_prod_index(chi2_ndf, seg)
+
+    h_stds = np_to_histo(chi2_ndf, np.zeros(len(stds)), hname = "h_stds", htitle = "#chi^{2}/ndf x 0.01 C;module no.;p1", plot_index = 0)
+    h_stds.SetLineColor(kRed-9)
+    h_stds.SetFillColor(kRed-9)
+    h_p0 = np_to_histo(p0, e0, hname = "h_p0", htitle = "p0 C;module no.;p0", plot_index = 1)
+    h_p1 = np_to_histo(p1, e1, hname = "h_p1", htitle = "p1x100 C;module no.;p1", plot_index = 1)
+    c1 = comparison_plot("h_p0", *[h_p0])
+    c1.cd()
+    gPad.SetGridx()
+    gPad.Update()
+    c1.SaveAs("h_p0.pdf")
+    c2 = comparison_plot("h_p1", *[h_stds, h_p1], yrange = [-0.2, 0.2], draw_options = ["hist", "ep"])
     c2.cd()
     gPad.SetGridx()
     gPad.SetGridy()
@@ -247,7 +306,12 @@ if __name__ == "__main__":
     # plot_rows_avg([1,2,3], DATES[0], DATES[13])
 
     # compare_linear_fit_parameters_ac(1, DATES[0], DATES[13], "LB")
-    compare_linear_fit_parameters_ac(4, DATES[0], DATES[13], "EB")
+    # compare_linear_fit_parameters_ac(4, DATES[0], DATES[13], "EB", sort_by_prod_idx = False) #### this is used to make 2024 June TileCal week (https://indico.cern.ch/event/1421041/) plot on slide 14
+
+    # linear_fit_parameters(4, DATES[0], DATES[13], "EBC")
+    # linear_fit_parameters(4, DATES[0], DATES[13], "EBA")
+    linear_fit_parameters(6, DATES[0], DATES[13], "EBA")
+    
 ### 
 ###     p0a,e0a,p1a,e1a = slope_summary(4, DATES[0], DATES[13], "EB", side = 0)
 ###     p0c,e0c,p1c,e1c = slope_summary(4, DATES[0], DATES[13], "EB", side = 1)

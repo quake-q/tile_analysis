@@ -23,6 +23,7 @@ This analysis aims to do the following:
 
 ## Getting started
 
+Use ```setup.sh```, which contains the following:
 ```
 setupATLAS
 lsetup "root 6.34.04-x86_64-el9-gcc13-opt"
