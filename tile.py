@@ -6,6 +6,11 @@ from lib.objects import * # row
 from lib.utils import *
 # from lib.ratioplot import * # comparison_plot
 
+### switching to matplotlib
+import matplotlib.pyplot as plt
+import matplotlib.ticker as ticker
+from scipy import stats
+
 
 def plot_row(row_index, date0, date1, side = 0, mod = []) :
     # rdf = read_files([INPUT_PREFIX+"/"+date+".root" for date in DATES])
@@ -152,6 +157,10 @@ def slope_summary(r, date0, date1, lb_eb, side = 0) :
     chi2_ndf = np.array(chi2_ndf)
     return p0,e0,p1,e1,stds,chi2_ndf
 
+
+### plot the linear fit parameters p0 and p1 as a function of module number,
+### and plot also the chi2/ndf
+### plot both A and C sides for comparison. This is not meaningful as A and C sides have different production numbers and hence the distribution of the plastic material is very different
 def compare_linear_fit_parameters_ac(r, date0, date1, lb_eb) :
     p0a,e0a,p1a,e1a,stds_a,chi2_ndf_a = slope_summary(r, date0, date1, lb_eb, side = 0)
     p0c,e0c,p1c,e1c,stds_c,chi2_ndf_c = slope_summary(r, date0, date1, lb_eb, side = 1)
@@ -216,7 +225,6 @@ def linear_fit_parameters(r, date0, date1, seg, sort_by_prod_idx = True) :
     p0,e0,p1,e1,stds,chi2_ndf = slope_summary(r, date0, date1, lb_eb, side = side)
     p1 = p1*100.
     e1 = e1*100.
-    stds = -1.*stds
     chi2_ndf = chi2_ndf*0.01
 
     if sort_by_prod_idx :
@@ -230,8 +238,9 @@ def linear_fit_parameters(r, date0, date1, seg, sort_by_prod_idx = True) :
     h_stds = np_to_histo(chi2_ndf, np.zeros(len(stds)), hname = "h_stds", htitle = "#chi^{2}/ndf x 0.01 C;module no.;p1", plot_index = 0)
     h_stds.SetLineColor(kRed-9)
     h_stds.SetFillColor(kRed-9)
-    h_p0 = np_to_histo(p0, e0, hname = "h_p0", htitle = "p0 C;module no.;p0", plot_index = 1)
-    h_p1 = np_to_histo(p1, e1, hname = "h_p1", htitle = "p1x100 C;module no.;p1", plot_index = 1)
+    module_or_production = "production" if sort_by_prod_idx else "module"
+    h_p0 = np_to_histo(p0, e0, hname = "h_p0", htitle = "p0 C;"+module_or_production+" no.;p0", plot_index = 1)
+    h_p1 = np_to_histo(p1, e1, hname = "h_p1", htitle = "p1x100 C;"+module_or_production+" no.;p1", plot_index = 1)
     c1 = comparison_plot("h_p0", *[h_p0])
     c1.cd()
     gPad.SetGridx()
@@ -243,6 +252,95 @@ def linear_fit_parameters(r, date0, date1, seg, sort_by_prod_idx = True) :
     gPad.SetGridy()
     gPad.Update()
     c2.SaveAs("h_p1.pdf")
+
+## histogram the linear fit parameters.
+### will draw two histograms, one for PSM one for BASF
+def histogram_linear_fit_parameters(r, date0, date1, seg, sort_by_prod_idx = True) :
+
+    lb_eb = seg[:2]
+    side = -1
+    if seg[2] == "A" : side = 0
+    elif seg[2] == "C" : side = 1
+    else :
+        print("Can not recognise side",seg[2],"from",seg)
+        exit(1)
+
+    p0,e0,p1,e1,stds,chi2_ndf = slope_summary(r, date0, date1, lb_eb, side = side)
+
+    if sort_by_prod_idx :
+        p0 = sort_by_prod_index(p0, seg)
+        #e0 = sort_by_prod_index(e0, seg)
+        p1 = sort_by_prod_index(p1, seg)
+        #e1 = sort_by_prod_index(e1, seg)
+        #stds = sort_by_prod_index(stds, seg)
+        #chi2_ndf = sort_by_prod_index(chi2_ndf, seg)
+
+
+    print(p0)
+    print(p1)
+
+    psm_basf_separation = 37 if side == 1 else 34
+
+    p0_psm  = p0[:psm_basf_separation]
+    p0_basf = p0[psm_basf_separation:]
+    p1_psm  = p1[:psm_basf_separation]
+    p1_basf = p1[psm_basf_separation:]
+    # manually remove the empty entries which by default has 0 values
+    p0_psm  = p0_psm [p0_psm  != 0.]
+    p0_basf = p0_basf[p0_basf != 0.]
+    p1_psm  = p1_psm [p1_psm  != 0.]
+    p1_basf = p1_basf[p1_basf != 0.]
+
+    t_p0, p_p0 = stats.ttest_ind(p0_psm, p0_basf, equal_var=False)
+    t_p1, p_p1 = stats.ttest_ind(p1_psm, p1_basf, equal_var=False)
+
+    print(t_p0, p_p0)
+    print(t_p1, p_p1)
+
+    p0_range = (0.8, 1.0)
+    p1_range = (0. , 1.0e-3)
+
+    nbins = 20
+
+    plt.hist(p0_psm , bins = nbins, range = p0_range, histtype='step', facecolor='g', alpha=0.75, label='PSM' )
+    plt.hist(p0_basf, bins = nbins, range = p0_range, histtype='step', facecolor='r', alpha=0.75, label='BASF')
+
+    plt.subplots_adjust(left=0.1, right=0.95, top=0.95, bottom=0.1)
+
+    plt.legend(frameon=False, loc='upper right', fontsize=15)
+
+    plt.xlabel('p0', x=0.95)
+    plt.ylabel('Number of modules', y=0.8)
+
+    plt.gca().xaxis.set_major_locator(ticker.MaxNLocator(steps=[5,10]))
+    plt.gca().xaxis.set_minor_locator(ticker.AutoMinorLocator())
+
+    plt.text(0.65, 0.8, "t-test p-value: %.1f%%"%(p_p0*100.), fontsize=12, ha='left', va='center', transform=plt.gca().transAxes)
+
+    plt.savefig('p0_hist.pdf')
+
+    plt.show()
+    plt.close()
+
+    plt.hist(p1_psm , bins = nbins, range = p1_range, histtype='step', facecolor='g', alpha=0.75, label='PSM' )
+    plt.hist(p1_basf, bins = nbins, range = p1_range, histtype='step', facecolor='r', alpha=0.75, label='BASF')
+
+    plt.subplots_adjust(left=0.1, right=0.95, top=0.95, bottom=0.1)
+
+    plt.legend(frameon=False, loc='upper right', fontsize=15)
+
+    plt.xlabel('p1', x=0.95)
+    plt.ylabel('Number of modules', y=0.8)
+
+    plt.gca().xaxis.set_major_locator(ticker.MaxNLocator(steps=[5,10]))
+    plt.gca().xaxis.set_minor_locator(ticker.AutoMinorLocator())
+
+    plt.text(0.65, 0.8, "t-test p-value: %.1f%%"%(p_p1*100.), fontsize=12, ha='left', va='center', transform=plt.gca().transAxes)
+
+    plt.savefig('p1_hist.pdf')
+
+    plt.show()
+    plt.close()
 
 
 if __name__ == "__main__":
@@ -310,7 +408,9 @@ if __name__ == "__main__":
 
     # linear_fit_parameters(4, DATES[0], DATES[13], "EBC")
     # linear_fit_parameters(4, DATES[0], DATES[13], "EBA")
-    linear_fit_parameters(6, DATES[0], DATES[13], "EBA")
+    # linear_fit_parameters(6, DATES[0], DATES[13], "EBA")
+
+    histogram_linear_fit_parameters(6, DATES[0], DATES[13], "EBA")
     
 ### 
 ###     p0a,e0a,p1a,e1a = slope_summary(4, DATES[0], DATES[13], "EB", side = 0)
