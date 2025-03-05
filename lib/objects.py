@@ -1,4 +1,4 @@
-from lib.utils import * # ROW_CELLS,CELL_TILE_MAPPING,select_data,find_ntiles_in_row,find_ntiles_in_cell_row,special_module_mask,to_real_np,local_to_global
+from utils import * # ROW_CELLS,CELL_TILE_MAPPING,select_data,find_ntiles_in_row,find_ntiles_in_cell_row,special_module_mask,to_real_np,local_to_global
 from ROOT import TLine
 import numpy as np
 

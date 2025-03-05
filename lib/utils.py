@@ -2,7 +2,7 @@ from ROOT import TFile,TH1D,RDataFrame
 import numpy as np
 from itertools import product
 
-from lib.ratioplot import *
+from ratioplot import *
 # from pandas import DataFrame
 
 INPUT_PREFIX = "/eos/user/y/yaqin/TileCal/data/" # copy from Adria end of 2023
@@ -50,7 +50,7 @@ CELL_TILE_MAPPING = {
     "B13": { "PMTs" : [24, 23], "Rows" : [4, 5, 6, 7      ], "nTiles" : [[30, 30, 30, 30        ], [30, 30, 30, 30        ]], "LB_EB" : 1 },
     "B14": { "PMTs" : [34, 33], "Rows" : [4, 5, 6, 7      ], "nTiles" : [[32, 32, 32, 32        ], [32, 32, 32, 32        ]], "LB_EB" : 1 },
     "B15": { "PMTs" : [44, 43], "Rows" : [4, 5, 6, 7      ], "nTiles" : [[35, 35, 35, 35        ], [35, 35, 35, 35        ]], "LB_EB" : 1 },
-    "C10": { "PMTs" : [ 6,  5], "Rows" : [      10, 11    ], "nTiles" : [[                      ], [                      ]], "LB_EB" :-1 },
+    "C10": { "PMTs" : [ 6,  5], "Rows" : [      7, 8, 9   ], "nTiles" : [[                      ], [                      ]], "LB_EB" :-1 },
     "D0" : { "PMTs" : [ 1    ], "Rows" : [      10, 11    ], "nTiles" : [[40, 40                ], [40, 40                ]], "LB_EB" : 0 }, #???? no D0 on the C side?
     "D1" : { "PMTs" : [14, 15], "Rows" : [      10, 11    ], "nTiles" : [[40, 41                ], [41, 40                ]], "LB_EB" : 0 },
     "D2" : { "PMTs" : [26, 27], "Rows" : [      10, 11    ], "nTiles" : [[43, 43                ], [43, 43                ]], "LB_EB" : 0 },
