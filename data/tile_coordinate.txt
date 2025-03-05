@@ -1,0 +1,2669 @@
+
+ **** Cell dimensions computed for : (1, -1, 9, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 -2802.54 -2510.42
+2400.00 2500.00 -2802.54 -2510.42
+2500.00 2600.00 -2802.54 -2510.42
+ >> Cell Volume is 21096.01 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 8, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 -2510.42 -2172.66
+2400.00 2500.00 -2510.42 -2172.66
+2500.00 2600.00 -2510.42 -2172.66
+ >> Cell Volume is 24392.26 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 7, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 -2172.66 -1853.15
+2400.00 2500.00 -2172.66 -1853.15
+2500.00 2600.00 -2172.66 -1853.15
+ >> Cell Volume is 23073.76 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 6, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 -1853.15 -1561.03
+2400.00 2500.00 -1853.15 -1561.03
+2500.00 2600.00 -1853.15 -1561.03
+ >> Cell Volume is 21096.01 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 5, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 -1561.03 -1278.03
+2400.00 2500.00 -1561.03 -1278.03
+2500.00 2600.00 -1561.03 -1278.03
+ >> Cell Volume is 20436.76 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 4, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 -1278.03 -1004.17
+2400.00 2500.00 -1278.03 -1004.17
+2500.00 2600.00 -1278.03 -1004.17
+ >> Cell Volume is 19777.51 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 3, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 -1004.17 -748.56
+2400.00 2500.00 -1004.17 -748.56
+2500.00 2600.00 -1004.17 -748.56
+ >> Cell Volume is 18459.01 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 2, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 -748.56 -492.96
+2400.00 2500.00 -748.56 -492.96
+2500.00 2600.00 -748.56 -492.96
+ >> Cell Volume is 18459.01 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 1, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 -492.96 -246.48
+2400.00 2500.00 -492.96 -246.48
+2500.00 2600.00 -492.96 -246.48
+ >> Cell Volume is 17799.76 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 0, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 -246.48 -0.00
+2400.00 2500.00 -246.48 -0.00
+2500.00 2600.00 -246.48 -0.00
+ >> Cell Volume is 17799.76 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 0, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 -0.00 246.48
+2400.00 2500.00 -0.00 246.48
+2500.00 2600.00 -0.00 246.48
+ >> Cell Volume is 17799.76 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 1, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 246.48 492.96
+2400.00 2500.00 246.48 492.96
+2500.00 2600.00 246.48 492.96
+ >> Cell Volume is 17799.76 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 2, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 492.96 748.56
+2400.00 2500.00 492.96 748.56
+2500.00 2600.00 492.96 748.56
+ >> Cell Volume is 18459.01 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 3, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 748.56 1004.17
+2400.00 2500.00 748.56 1004.17
+2500.00 2600.00 748.56 1004.17
+ >> Cell Volume is 18459.01 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 4, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 1004.17 1278.03
+2400.00 2500.00 1004.17 1278.03
+2500.00 2600.00 1004.17 1278.03
+ >> Cell Volume is 19777.51 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 5, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 1278.03 1561.03
+2400.00 2500.00 1278.03 1561.03
+2500.00 2600.00 1278.03 1561.03
+ >> Cell Volume is 20436.76 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 6, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 1561.03 1853.15
+2400.00 2500.00 1561.03 1853.15
+2500.00 2600.00 1561.03 1853.15
+ >> Cell Volume is 21096.01 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 7, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 1853.15 2172.66
+2400.00 2500.00 1853.15 2172.66
+2500.00 2600.00 1853.15 2172.66
+ >> Cell Volume is 23073.76 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 8, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 2172.66 2510.42
+2400.00 2500.00 2172.66 2510.42
+2500.00 2600.00 2172.66 2510.42
+ >> Cell Volume is 24392.26 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 9, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 2510.42 2802.54
+2400.00 2500.00 2510.42 2802.54
+2500.00 2600.00 2510.42 2802.54
+ >> Cell Volume is 21096.01 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 8, 1)
+ >> CellDim contains 6 rows
+2600.00 2730.00 -2802.54 -2483.04
+2730.00 2860.00 -2802.54 -2483.04
+2860.00 2990.00 -2802.54 -2483.04
+2990.00 3140.00 -2802.54 -2802.54
+3140.00 3290.00 -2802.54 -2802.54
+3290.00 3440.00 -2802.54 -2802.54
+ >> Cell Volume is 34219.80 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 7, 1)
+ >> CellDim contains 6 rows
+2600.00 2730.00 -2483.04 -2117.88
+2730.00 2860.00 -2483.04 -2117.88
+2860.00 2990.00 -2483.04 -2117.88
+2990.00 3140.00 -2802.54 -2437.39
+3140.00 3290.00 -2802.54 -2437.39
+3290.00 3440.00 -2802.54 -2437.39
+ >> Cell Volume is 91014.21 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 6, 1)
+ >> CellDim contains 6 rows
+2600.00 2730.00 -2117.88 -1780.12
+2730.00 2860.00 -2117.88 -1780.12
+2860.00 2990.00 -2117.88 -1780.12
+2990.00 3140.00 -2437.39 -2044.85
+3140.00 3290.00 -2437.39 -2044.85
+3290.00 3440.00 -2437.39 -2044.85
+ >> Cell Volume is 91974.02 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 5, 1)
+ >> CellDim contains 6 rows
+2600.00 2730.00 -1780.12 -1451.48
+2730.00 2860.00 -1780.12 -1451.48
+2860.00 2990.00 -1780.12 -1451.48
+2990.00 3140.00 -2044.85 -1670.57
+3140.00 3290.00 -2044.85 -1670.57
+3290.00 3440.00 -2044.85 -1670.57
+ >> Cell Volume is 88401.02 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 4, 1)
+ >> CellDim contains 6 rows
+2600.00 2730.00 -1451.48 -1150.23
+2730.00 2860.00 -1451.48 -1150.23
+2860.00 2990.00 -1451.48 -1150.23
+2990.00 3140.00 -1670.57 -1323.68
+3140.00 3290.00 -1670.57 -1323.68
+3290.00 3440.00 -1670.57 -1323.68
+ >> Cell Volume is 81574.95 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 3, 1)
+ >> CellDim contains 6 rows
+2600.00 2730.00 -1150.23 -848.98
+2730.00 2860.00 -1150.23 -848.98
+2860.00 2990.00 -1150.23 -848.98
+2990.00 3140.00 -1323.68 -976.78
+3140.00 3290.00 -1323.68 -976.78
+3290.00 3440.00 -1323.68 -976.78
+ >> Cell Volume is 81574.95 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 2, 1)
+ >> CellDim contains 6 rows
+2600.00 2730.00 -848.98 -565.99
+2730.00 2860.00 -848.98 -565.99
+2860.00 2990.00 -848.98 -565.99
+2990.00 3140.00 -976.78 -648.15
+3140.00 3290.00 -976.78 -648.15
+3290.00 3440.00 -976.78 -648.15
+ >> Cell Volume is 77024.24 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 1, 1)
+ >> CellDim contains 6 rows
+2600.00 2730.00 -565.99 -282.99
+2730.00 2860.00 -565.99 -282.99
+2860.00 2990.00 -565.99 -282.99
+2990.00 3140.00 -648.15 -319.51
+3140.00 3290.00 -648.15 -319.51
+3290.00 3440.00 -648.15 -319.51
+ >> Cell Volume is 77024.24 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 0, 1)
+ >> CellDim contains 6 rows
+2600.00 2730.00 -282.99 -0.00
+2730.00 2860.00 -282.99 -0.00
+2860.00 2990.00 -282.99 -0.00
+2990.00 3140.00 -319.51 -0.00
+3140.00 3290.00 -319.51 -0.00
+3290.00 3440.00 -319.51 -0.00
+ >> Cell Volume is 75726.60 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 0, 1)
+ >> CellDim contains 6 rows
+2600.00 2730.00 -0.00 282.99
+2730.00 2860.00 -0.00 282.99
+2860.00 2990.00 -0.00 282.99
+2990.00 3140.00 -0.00 319.51
+3140.00 3290.00 -0.00 319.51
+3290.00 3440.00 -0.00 319.51
+ >> Cell Volume is 75726.60 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 1, 1)
+ >> CellDim contains 6 rows
+2600.00 2730.00 282.99 565.99
+2730.00 2860.00 282.99 565.99
+2860.00 2990.00 282.99 565.99
+2990.00 3140.00 319.51 648.15
+3140.00 3290.00 319.51 648.15
+3290.00 3440.00 319.51 648.15
+ >> Cell Volume is 77024.24 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 2, 1)
+ >> CellDim contains 6 rows
+2600.00 2730.00 565.99 848.98
+2730.00 2860.00 565.99 848.98
+2860.00 2990.00 565.99 848.98
+2990.00 3140.00 648.15 976.78
+3140.00 3290.00 648.15 976.78
+3290.00 3440.00 648.15 976.78
+ >> Cell Volume is 77024.24 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 3, 1)
+ >> CellDim contains 6 rows
+2600.00 2730.00 848.98 1150.23
+2730.00 2860.00 848.98 1150.23
+2860.00 2990.00 848.98 1150.23
+2990.00 3140.00 976.78 1323.68
+3140.00 3290.00 976.78 1323.68
+3290.00 3440.00 976.78 1323.68
+ >> Cell Volume is 81574.95 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 4, 1)
+ >> CellDim contains 6 rows
+2600.00 2730.00 1150.23 1451.48
+2730.00 2860.00 1150.23 1451.48
+2860.00 2990.00 1150.23 1451.48
+2990.00 3140.00 1323.68 1670.57
+3140.00 3290.00 1323.68 1670.57
+3290.00 3440.00 1323.68 1670.57
+ >> Cell Volume is 81574.95 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 5, 1)
+ >> CellDim contains 6 rows
+2600.00 2730.00 1451.48 1780.12
+2730.00 2860.00 1451.48 1780.12
+2860.00 2990.00 1451.48 1780.12
+2990.00 3140.00 1670.57 2044.85
+3140.00 3290.00 1670.57 2044.85
+3290.00 3440.00 1670.57 2044.85
+ >> Cell Volume is 88401.02 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 6, 1)
+ >> CellDim contains 6 rows
+2600.00 2730.00 1780.12 2117.88
+2730.00 2860.00 1780.12 2117.88
+2860.00 2990.00 1780.12 2117.88
+2990.00 3140.00 2044.85 2437.39
+3140.00 3290.00 2044.85 2437.39
+3290.00 3440.00 2044.85 2437.39
+ >> Cell Volume is 91974.02 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 7, 1)
+ >> CellDim contains 6 rows
+2600.00 2730.00 2117.88 2483.04
+2730.00 2860.00 2117.88 2483.04
+2860.00 2990.00 2117.88 2483.04
+2990.00 3140.00 2437.39 2802.54
+3140.00 3290.00 2437.39 2802.54
+3290.00 3440.00 2437.39 2802.54
+ >> Cell Volume is 91014.21 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 8, 1)
+ >> CellDim contains 6 rows
+2600.00 2730.00 2483.04 2802.54
+2730.00 2860.00 2483.04 2802.54
+2860.00 2990.00 2483.04 2802.54
+2990.00 3140.00 2802.54 2802.54
+3140.00 3290.00 2802.54 2802.54
+3290.00 3440.00 2802.54 2802.54
+ >> Cell Volume is 34219.80 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 6, 2)
+ >> CellDim contains 2 rows
+3440.00 3630.00 -2802.54 -1889.66
+3630.00 3820.00 -2802.54 -1889.66
+ >> Cell Volume is 123723.78 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 4, 2)
+ >> CellDim contains 2 rows
+3440.00 3630.00 -1889.66 -1104.59
+3630.00 3820.00 -1889.66 -1104.59
+ >> Cell Volume is 106402.45 cm^3
+
+ **** Cell dimensions computed for : (1, -1, 2, 2)
+ >> CellDim contains 2 rows
+3440.00 3630.00 -1104.59 -365.15
+3630.00 3820.00 -1104.59 -365.15
+ >> Cell Volume is 100216.26 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 0, 2)
+ >> CellDim contains 2 rows
+3440.00 3630.00 -365.15 365.15
+3630.00 3820.00 -365.15 365.15
+ >> Cell Volume is 98979.02 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 2, 2)
+ >> CellDim contains 2 rows
+3440.00 3630.00 365.15 1104.59
+3630.00 3820.00 365.15 1104.59
+ >> Cell Volume is 100216.26 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 4, 2)
+ >> CellDim contains 2 rows
+3440.00 3630.00 1104.59 1889.66
+3630.00 3820.00 1104.59 1889.66
+ >> Cell Volume is 106402.45 cm^3
+
+ **** Cell dimensions computed for : (1, 1, 6, 2)
+ >> CellDim contains 2 rows
+3440.00 3630.00 1889.66 2802.54
+3630.00 3820.00 1889.66 2802.54
+ >> Cell Volume is 123723.78 cm^3
+
+ TileDetDescriptor print: 
+
+  phi min   phi max     dphi     nphi   zshift  sign_eta  nsamp
+   0.0000    6.2832    0.0982     64     0.00      -1       3 
+  eta min   eta max     deta     neta   radius     dR         Z        dZ
+   0.0000    1.0000    0.1000     10   2450.00    300.00  -1410.00   2820.00 
+   0.0000    0.9000    0.1000      9   3020.00    840.00  -1410.00   2820.00 
+   0.1000    0.7000    0.2000      3   3630.00    380.00  -1592.60   2454.80 
+
+ TileDetDescriptor print: 
+
+  phi min   phi max     dphi     nphi   zshift  sign_eta  nsamp
+   0.0000    6.2832    0.0982     64     0.00       1       3 
+  eta min   eta max     deta     neta   radius     dR         Z        dZ
+   0.0000    1.0000    0.1000     10   2450.00    300.00   1410.00   2820.00 
+   0.0000    0.9000    0.1000      9   3020.00    840.00   1410.00   2820.00 
+  -0.1000    0.7000    0.2000      4   3630.00    380.00   1227.40   3185.20 
+GeoModelSvc.TileDetectorTool                                  DEBUG TileGeoSectionBuilder::computeCellDim for detector=2
+
+ **** Cell dimensions computed for : (2, 1, 11, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 3574.50 3738.78
+2400.00 2500.00 3574.50 3738.78
+2500.00 2600.00 3574.50 3738.78
+ >> Cell Volume is 11863.88 cm^3
+ >> CellDimNeg contains 3 rows
+2300.00 2400.00 -3728.78 -3564.50
+2400.00 2500.00 -3728.78 -3564.50
+2500.00 2600.00 -3728.78 -3564.50
+ >> CellNeg Volume is 11863.88 cm^3
+
+ **** Cell dimensions computed for : (2, 1, 12, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 3738.78 4195.12
+2400.00 2500.00 3738.78 4195.12
+2500.00 2600.00 3738.78 4195.12
+ >> Cell Volume is 32955.21 cm^3
+ >> CellDimNeg contains 3 rows
+2300.00 2400.00 -4185.12 -3728.78
+2400.00 2500.00 -4185.12 -3728.78
+2500.00 2600.00 -4185.12 -3728.78
+ >> CellNeg Volume is 32955.21 cm^3
+
+ **** Cell dimensions computed for : (2, 1, 13, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 4195.12 4706.22
+2400.00 2500.00 4195.12 4706.22
+2500.00 2600.00 4195.12 4706.22
+ >> Cell Volume is 36909.84 cm^3
+ >> CellDimNeg contains 3 rows
+2300.00 2400.00 -4696.22 -4185.12
+2400.00 2500.00 -4696.22 -4185.12
+2500.00 2600.00 -4696.22 -4185.12
+ >> CellNeg Volume is 36909.84 cm^3
+
+ **** Cell dimensions computed for : (2, 1, 14, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 4706.22 5253.83
+2400.00 2500.00 4706.22 5253.83
+2500.00 2600.00 4706.22 5253.83
+ >> Cell Volume is 39546.25 cm^3
+ >> CellDimNeg contains 3 rows
+2300.00 2400.00 -5243.83 -4696.22
+2400.00 2500.00 -5243.83 -4696.22
+2500.00 2600.00 -5243.83 -4696.22
+ >> CellNeg Volume is 39546.25 cm^3
+
+ **** Cell dimensions computed for : (2, 1, 15, 0)
+ >> CellDim contains 3 rows
+2300.00 2400.00 5253.83 6130.00
+2400.00 2500.00 5253.83 6130.00
+2500.00 2600.00 5253.83 6130.00
+ >> Cell Volume is 63274.01 cm^3
+ >> CellDimNeg contains 3 rows
+2300.00 2400.00 -6120.00 -5243.83
+2400.00 2500.00 -6120.00 -5243.83
+2500.00 2600.00 -6120.00 -5243.83
+ >> CellNeg Volume is 63274.01 cm^3
+
+ **** Cell dimensions computed for : (2, 1, 10, 1)
+ >> CellDim contains 4 rows
+2600.00 2730.00 3574.50 3866.56
+2730.00 2860.00 3574.50 3866.56
+2860.00 2990.00 3574.50 3866.56
+2990.00 3140.00 3574.50 3866.56
+ >> Cell Volume is 44472.59 cm^3
+ >> CellDimNeg contains 4 rows
+2600.00 2730.00 -3856.56 -3564.50
+2730.00 2860.00 -3856.56 -3564.50
+2860.00 2990.00 -3856.56 -3564.50
+2990.00 3140.00 -3856.56 -3564.50
+ >> CellNeg Volume is 44472.59 cm^3
+
+ **** Cell dimensions computed for : (2, 1, 11, 1)
+ >> CellDim contains 4 rows
+2600.00 2730.00 3866.56 4359.40
+2730.00 2860.00 3866.56 4359.40
+2860.00 2990.00 3866.56 4359.40
+2990.00 3140.00 3866.56 4359.40
+ >> Cell Volume is 75047.49 cm^3
+ >> CellDimNeg contains 4 rows
+2600.00 2730.00 -4349.40 -3856.56
+2730.00 2860.00 -4349.40 -3856.56
+2860.00 2990.00 -4349.40 -3856.56
+2990.00 3140.00 -4349.40 -3856.56
+ >> CellNeg Volume is 75047.49 cm^3
+
+ **** Cell dimensions computed for : (2, 1, 12, 1)
+ >> CellDim contains 4 rows
+2600.00 2730.00 4359.40 4907.01
+2730.00 2860.00 4359.40 4907.01
+2860.00 2990.00 4359.40 4907.01
+2990.00 3140.00 4359.40 4907.01
+ >> Cell Volume is 83386.10 cm^3
+ >> CellDimNeg contains 4 rows
+2600.00 2730.00 -4897.01 -4349.40
+2730.00 2860.00 -4897.01 -4349.40
+2860.00 2990.00 -4897.01 -4349.40
+2990.00 3140.00 -4897.01 -4349.40
+ >> CellNeg Volume is 83386.10 cm^3
+
+ **** Cell dimensions computed for : (2, 1, 13, 1)
+ >> CellDim contains 4 rows
+2600.00 2730.00 4907.01 5491.13
+2730.00 2860.00 4907.01 5491.13
+2860.00 2990.00 4907.01 5491.13
+2990.00 3140.00 4907.01 5491.13
+ >> Cell Volume is 88945.18 cm^3
+ >> CellDimNeg contains 4 rows
+2600.00 2730.00 -5481.13 -4897.01
+2730.00 2860.00 -5481.13 -4897.01
+2860.00 2990.00 -5481.13 -4897.01
+2990.00 3140.00 -5481.13 -4897.01
+ >> CellNeg Volume is 88945.18 cm^3
+
+ **** Cell dimensions computed for : (2, 1, 14, 1)
+ >> CellDim contains 4 rows
+2600.00 2730.00 5491.13 6130.00
+2730.00 2860.00 5491.13 6130.00
+2860.00 2990.00 5491.13 6130.00
+2990.00 3140.00 5491.13 6130.00
+ >> Cell Volume is 97283.79 cm^3
+ >> CellDimNeg contains 4 rows
+2600.00 2730.00 -6120.00 -5481.13
+2730.00 2860.00 -6120.00 -5481.13
+2860.00 2990.00 -6120.00 -5481.13
+2990.00 3140.00 -6120.00 -5481.13
+ >> CellNeg Volume is 97283.79 cm^3
+
+ **** Cell dimensions computed for : (2, 1, 10, 2)
+ >> CellDim contains 4 rows
+3140.00 3290.00 3574.50 4760.98
+3290.00 3440.00 3574.50 4760.98
+3440.00 3630.00 3574.50 4760.98
+3630.00 3820.00 3574.50 4760.98
+ >> Cell Volume is 275866.06 cm^3
+ >> CellDimNeg contains 4 rows
+3140.00 3290.00 -4750.98 -3564.50
+3290.00 3440.00 -4750.98 -3564.50
+3440.00 3630.00 -4750.98 -3564.50
+3630.00 3820.00 -4750.98 -3564.50
+ >> CellNeg Volume is 275866.06 cm^3
+
+ **** Cell dimensions computed for : (2, 1, 12, 2)
+ >> CellDim contains 4 rows
+3140.00 3290.00 4760.98 6130.00
+3290.00 3440.00 4760.98 6130.00
+3440.00 3630.00 4760.98 6130.00
+3630.00 3820.00 4760.98 6130.00
+ >> Cell Volume is 318306.99 cm^3
+ >> CellDimNeg contains 4 rows
+3140.00 3290.00 -6120.00 -4750.98
+3290.00 3440.00 -6120.00 -4750.98
+3440.00 3630.00 -6120.00 -4750.98
+3630.00 3820.00 -6120.00 -4750.98
+ >> CellNeg Volume is 318306.99 cm^3
+
+ TileDetDescriptor print: 
+
+  phi min   phi max     dphi     nphi   zshift  sign_eta  nsamp
+   0.0000    6.2832    0.0982     64    30.00      -1       3 
+  eta min   eta max     deta     neta   radius     dR         Z        dZ
+   1.1000    1.6000    0.1000      5   2450.00    300.00  -4844.75   2590.50 
+   1.0000    1.5000    0.1000      5   2870.00    540.00  -4844.75   2590.50 
+   0.9000    1.3000    0.2000      2   3480.00    680.00  -4844.75   2590.50 
+
+ TileDetDescriptor print: 
+
+  phi min   phi max     dphi     nphi   zshift  sign_eta  nsamp
+   0.0000    6.2832    0.0982     64    40.00       1       3 
+  eta min   eta max     deta     neta   radius     dR         Z        dZ
+   1.1000    1.6000    0.1000      5   2450.00    300.00   4854.75   2590.50 
+   1.0000    1.5000    0.1000      5   2870.00    540.00   4854.75   2590.50 
+   0.9000    1.3000    0.2000      2   3480.00    680.00   4854.75   2590.50 
+GeoModelSvc.TileDetectorTool                                  DEBUG TileGeoSectionBuilder::computeCellDim for detector=3
+
+ **** Cell dimension computed for : (3, 1, 8, 2)
+ >> CellDim contains 2 rows
+3440.00 3630.00 3250.50 3559.50
+3630.00 3820.00 3250.50 3559.50
+ >> Cell Volume is 41879.13 cm^3
+ >> CellDimNeg contains 2 rows
+3440.00 3630.00 -3549.50 -3240.50
+3630.00 3820.00 -3549.50 -3240.50
+ >> CellNeg Volume is 41879.13 cm^3
+
+ **** Cell dimension computed for : (3, 1, 9, 1)
+ >> CellDim contains 3 rows
+2990.00 3140.00 3464.49 3559.20
+3140.00 3290.00 3464.49 3559.20
+3290.00 3440.00 3464.49 3559.20
+ >> Cell Volume is 13461.47 cm^3
+ >> CellDimNeg contains 3 rows
+2990.00 3140.00 -3549.20 -3454.49
+3140.00 3290.00 -3549.20 -3454.49
+3290.00 3440.00 -3549.20 -3454.49
+ >> CellNeg Volume is 13461.47 cm^3
+
+ **** Cell dimension computed for : (3, 1, 10, 3)
+ >> CellDim contains 1 rows
+2646.00 2959.00 3544.50 3559.50
+ >> Cell Volume is 1292.80 cm^3
+ >> CellDimNeg contains 1 rows
+2646.00 2959.00 -3549.50 -3534.50
+ >> CellNeg Volume is 1292.80 cm^3
+
+ **** Cell dimension computed for : (3, 1, 11, 3)
+ >> CellDim contains 1 rows
+2305.00 2646.00 3544.50 3559.50
+ >> Cell Volume is 1244.11 cm^3
+ >> CellDimNeg contains 1 rows
+2305.00 2646.00 -3549.50 -3534.50
+ >> CellNeg Volume is 1244.11 cm^3
+
+ **** Cell dimension computed for : (3, 1, 13, 3)
+ >> CellDim contains 1 rows
+1827.00 2305.00 3532.00 3540.00
+ >> Cell Volume is 776.24 cm^3
+ >> CellDimNeg contains 1 rows
+1827.00 2305.00 -3530.00 -3522.00
+ >> CellNeg Volume is 776.24 cm^3
+
+ **** Cell dimension computed for : (3, 1, 15, 3)
+ >> CellDim contains 1 rows
+1465.00 1827.00 3532.00 3540.00
+ >> Cell Volume is 468.36 cm^3
+ >> CellDimNeg contains 1 rows
+1465.00 1827.00 -3530.00 -3522.00
+ >> CellNeg Volume is 468.36 cm^3
+
+ TileDetDescriptor print: 
+
+  phi min   phi max     dphi     nphi   zshift  sign_eta  nsamp
+   0.0000    6.2832    0.0982     64    30.00      -1      16 
+  eta min   eta max     deta     neta   radius     dR         Z        dZ
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   0.9000    1.0000    0.1000      1   3215.00    450.00  -3501.77     94.85 
+   0.8000    0.9000    0.1000      1   3630.00    380.00  -3395.00    309.00 
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   1.0000    1.1000    0.1000      1   2802.50    313.00  -3542.00     12.00 
+   1.1000    1.2000    0.1000      1   2475.50    341.00  -3542.00     12.00 
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   1.2000    1.4000    0.2000      1   2066.00    478.00  -3526.00      6.00 
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   1.4000    1.6000    0.2000      1   1646.00    362.00  -3526.00      6.00 
+
+ TileDetDescriptor print: 
+
+  phi min   phi max     dphi     nphi   zshift  sign_eta  nsamp
+   0.0000    6.2832    0.0982     64    40.00       1      16 
+  eta min   eta max     deta     neta   radius     dR         Z        dZ
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   0.9000    1.0000    0.1000      1   3215.00    450.00   3511.77     94.85 
+   0.8000    0.9000    0.1000      1   3630.00    380.00   3405.00    309.00 
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   1.0000    1.1000    0.1000      1   2802.50    313.00   3552.00     12.00 
+   1.1000    1.2000    0.1000      1   2475.50    341.00   3552.00     12.00 
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   1.2000    1.4000    0.2000      1   2066.00    478.00   3536.00      6.00 
+   0.0000    0.0000    0.0000      0      0.00      0.00      0.00      0.00 
+   1.4000    1.6000    0.2000      1   1646.00    362.00   3536.00      6.00 
+GeoModelSvc.TileDetectorTool                                   INFO  Global positioning of barrel with rotation (0.0000,0.0000,0.0000)) and translation (0.0000,0.0000,0.0000) CLHEP::cm
+GeoModelSvc.TileDetectorTool                                   INFO  Global positioning of positive ext.barrel with rotation (0.0000,0.0000,0.0000)) and translation (0.0000,0.0000,0.0000) CLHEP::cm
+GeoModelSvc.TileDetectorTool                                   INFO  Global positioning of negative ext.barrel with rotation (0.0000,0.0000,0.0000)) and translation (0.0000,0.0000,1.0000) CLHEP::cm
+GeoModelSvc.TileDetectorTool                                   INFO  TileDetDescrManager: entering create_elements() 
+new Tile CaloDetDescriptor
+ index -12
+ calo_sample 12
+ calo_sign -1
+ layer 0
+ is tile true
+ deta 0.1000
+ dphi 0.0982
+ n_eta 10
+ n_phi 64
+ calo_eta_min 0.0000
+ calo_eta_max 1.0000
+ calo_phi_min 0.0000
+ calo_phi_max 6.2832
+ calo_r_min 2300.0000
+ calo_r_max 2600.0000
+ calo_z_min -0.0000
+ calo_z_max 2820.0000
+new Tile CaloDetDescriptor
+ index -13
+ calo_sample 13
+ calo_sign -1
+ layer 1
+ is tile true
+ deta 0.1000
+ dphi 0.0982
+ n_eta 9
+ n_phi 64
+ calo_eta_min 0.0000
+ calo_eta_max 0.9000
+ calo_phi_min 0.0000
+ calo_phi_max 6.2832
+ calo_r_min 2600.0000
+ calo_r_max 3440.0000
+ calo_z_min -0.0000
+ calo_z_max 2820.0000
+new Tile CaloDetDescriptor
+ index -14
+ calo_sample 14
+ calo_sign -1
+ layer 2
+ is tile true
+ deta 0.2000
+ dphi 0.0982
+ n_eta 3
+ n_phi 64
+ calo_eta_min 0.1000
+ calo_eta_max 0.7000
+ calo_phi_min 0.0000
+ calo_phi_max 6.2832
+ calo_r_min 3440.0000
+ calo_r_max 3820.0000
+ calo_z_min 365.1987
+ calo_z_max 2820.0000
+side/sec/mod/twr/samp=-1/1/0/0/0 rcen = 2450.00 dr = 300.00 eta = 0.05 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -122.55 0.00
+new z/dz: -123.24 246.48 0.56 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 17799760.00
+new volume: 17799756.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/1/0 rcen = 2450.00 dr = 300.00 eta = 0.15 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -368.88 0.00
+new z/dz: -369.72 246.48 0.23 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 17799760.00
+new volume: 17799756.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/2/0 rcen = 2450.00 dr = 300.00 eta = 0.25 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -618.90 0.00
+new z/dz: -620.76 255.61 0.30 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 18459010.00
+new volume: 18459006.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/3/0 rcen = 2450.00 dr = 300.00 eta = 0.35 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -875.11 0.00
+new z/dz: -876.37 255.61 0.14 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 18459010.00
+new volume: 18459006.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/4/0 rcen = 2450.00 dr = 300.00 eta = 0.45 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -1140.09 0.00
+new z/dz: -1141.10 273.86 0.09 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 19777510.00
+new volume: 19777508.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/5/0 rcen = 2450.00 dr = 300.00 eta = 0.55 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -1416.47 0.00
+new z/dz: -1419.53 282.99 0.22 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 20436760.00
+new volume: 20436758.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/6/0 rcen = 2450.00 dr = 300.00 eta = 0.65 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -1707.03 0.00
+new z/dz: -1707.09 292.12 0.00 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 21096010.00
+new volume: 21096008.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/7/0 rcen = 2450.00 dr = 300.00 eta = 0.75 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -2014.68 0.00
+new z/dz: -2012.90 319.51 -0.09 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 23073760.00
+new volume: 23073758.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/8/0 rcen = 2450.00 dr = 300.00 eta = 0.85 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -2342.48 0.00
+new z/dz: -2341.54 337.77 -0.04 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 24392260.00
+new volume: 24392260.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/9/0 rcen = 2450.00 dr = 300.00 eta = 0.95 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -2693.74 0.00
+new z/dz: -2656.48 292.12 -1.38 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 21096010.00
+new volume: 21096008.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/0/1 rcen = 3020.00 dr = 840.00 eta = 0.05 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -151.06 0.00
+new z/dz: -159.75 301.25 5.75 % diff do not change z/dz for BC cells in barrel
+old r/dr: 3020.00 840.00
+new r/dr: 3020.00 840.00 -0.00 % diff
+old volume: 75726600.00
+new volume: 75726592.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/1/1 rcen = 3020.00 dr = 840.00 eta = 0.15 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -454.70 0.00
+new z/dz: -465.57 305.82 2.39 % diff do not change z/dz for BC cells in barrel
+old r/dr: 3020.00 840.00
+new r/dr: 3020.00 840.00 -0.00 % diff
+old volume: 77024240.00
+new volume: 77024240.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/2/1 rcen = 3020.00 dr = 840.00 eta = 0.25 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -762.89 0.00
+new z/dz: -771.38 305.82 1.11 % diff do not change z/dz for BC cells in barrel
+old r/dr: 3020.00 840.00
+new r/dr: 3020.00 840.00 -0.00 % diff
+old volume: 77024240.00
+new volume: 77024240.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/3/1 rcen = 3020.00 dr = 840.00 eta = 0.35 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -1078.71 0.00
+new z/dz: -1086.33 324.07 0.71 % diff do not change z/dz for BC cells in barrel
+old r/dr: 3020.00 840.00
+new r/dr: 3020.00 840.00 -0.00 % diff
+old volume: 81574952.00
+new volume: 81574952.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/4/1 rcen = 3020.00 dr = 840.00 eta = 0.45 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -1405.33 0.00
+new z/dz: -1410.40 324.07 0.36 % diff do not change z/dz for BC cells in barrel
+old r/dr: 3020.00 840.00
+new r/dr: 3020.00 840.00 -0.00 % diff
+old volume: 81574952.00
+new volume: 81574952.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/5/1 rcen = 3020.00 dr = 840.00 eta = 0.55 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -1746.02 0.00
+new z/dz: -1748.17 351.46 0.12 % diff do not change z/dz for BC cells in barrel
+old r/dr: 3020.00 840.00
+new r/dr: 3020.00 840.00 -0.00 % diff
+old volume: 88401024.00
+new volume: 88401016.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/6/1 rcen = 3020.00 dr = 840.00 eta = 0.65 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -2104.18 0.00
+new z/dz: -2108.75 365.15 0.22 % diff do not change z/dz for BC cells in barrel
+old r/dr: 3020.00 840.00
+new r/dr: 3020.00 840.00 -0.00 % diff
+old volume: 91974016.00
+new volume: 91974016.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/7/1 rcen = 3020.00 dr = 840.00 eta = 0.75 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -2483.40 0.00
+new z/dz: -2460.21 365.15 -0.93 % diff do not change z/dz for BC cells in barrel
+old r/dr: 3020.00 840.00
+new r/dr: 3020.00 840.00 -0.00 % diff
+old volume: 91014208.00
+new volume: 91014208.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/8/1 rcen = 3020.00 dr = 840.00 eta = 0.85 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -2887.47 0.00
+new z/dz: -2642.79 319.51 -8.47 % diff
+old r/dr: 3020.00 840.00
+new r/dr: 2795.00 390.00 -7.45 % diff
+old volume: 34219800.00
+new volume: 34219796.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/2/2 rcen = 3630.00 dr = 380.00 eta = 0.20 deta = 0.20 iphi = 0 dphi = 0.10
+old z/dz: -730.85 0.00
+new z/dz: -734.87 739.43 0.55 % diff
+old r/dr: 3630.00 380.00
+new r/dr: 3630.00 380.00 -0.00 % diff
+old volume: 111375616.00
+new volume: 100216264.00 -10.02 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/4/2 rcen = 3630.00 dr = 380.00 eta = 0.40 deta = 0.20 iphi = 0 dphi = 0.10
+old z/dz: -1491.03 0.00
+new z/dz: -1497.12 785.08 0.41 % diff
+old r/dr: 3630.00 380.00
+new r/dr: 3630.00 380.00 -0.00 % diff
+old volume: 118250656.00
+new volume: 106402448.00 -10.02 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/1/0/6/2 rcen = 3630.00 dr = 380.00 eta = 0.60 deta = 0.20 iphi = 0 dphi = 0.10
+old z/dz: -2311.05 0.00
+new z/dz: -2346.10 912.88 1.52 % diff
+old r/dr: 3630.00 380.00
+new r/dr: 3630.00 380.00 -0.00 % diff
+old volume: 137500768.00
+new volume: 123723784.00 -10.02 % diff iphi = 0 dphi = 0.10
+new Tile CaloDetDescriptor
+ index 12
+ calo_sample 12
+ calo_sign 1
+ layer 0
+ is tile true
+ deta 0.1000
+ dphi 0.0982
+ n_eta 10
+ n_phi 64
+ calo_eta_min 0.0000
+ calo_eta_max 1.0000
+ calo_phi_min 0.0000
+ calo_phi_max 6.2832
+ calo_r_min 2300.0000
+ calo_r_max 2600.0000
+ calo_z_min 0.0000
+ calo_z_max 2820.0000
+new Tile CaloDetDescriptor
+ index 13
+ calo_sample 13
+ calo_sign 1
+ layer 1
+ is tile true
+ deta 0.1000
+ dphi 0.0982
+ n_eta 9
+ n_phi 64
+ calo_eta_min 0.0000
+ calo_eta_max 0.9000
+ calo_phi_min 0.0000
+ calo_phi_max 6.2832
+ calo_r_min 2600.0000
+ calo_r_max 3440.0000
+ calo_z_min 0.0000
+ calo_z_max 2820.0000
+new Tile CaloDetDescriptor
+ index 14
+ calo_sample 14
+ calo_sign 1
+ layer 2
+ is tile true
+ deta 0.2000
+ dphi 0.0982
+ n_eta 4
+ n_phi 64
+ calo_eta_min -0.1000
+ calo_eta_max 0.7000
+ calo_phi_min 0.0000
+ calo_phi_max 6.2832
+ calo_r_min 3440.0000
+ calo_r_max 3820.0000
+ calo_z_min -365.1987
+ calo_z_max 2820.0000
+side/sec/mod/twr/samp=1/1/0/0/0 rcen = 2450.00 dr = 300.00 eta = 0.05 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 122.55 0.00
+new z/dz: 123.24 246.48 0.56 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 17799760.00
+new volume: 17799756.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/1/0 rcen = 2450.00 dr = 300.00 eta = 0.15 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 368.88 0.00
+new z/dz: 369.72 246.48 0.23 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 17799760.00
+new volume: 17799756.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/2/0 rcen = 2450.00 dr = 300.00 eta = 0.25 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 618.90 0.00
+new z/dz: 620.76 255.61 0.30 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 18459010.00
+new volume: 18459006.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/3/0 rcen = 2450.00 dr = 300.00 eta = 0.35 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 875.11 0.00
+new z/dz: 876.37 255.61 0.14 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 18459010.00
+new volume: 18459006.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/4/0 rcen = 2450.00 dr = 300.00 eta = 0.45 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 1140.09 0.00
+new z/dz: 1141.10 273.86 0.09 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 19777510.00
+new volume: 19777508.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/5/0 rcen = 2450.00 dr = 300.00 eta = 0.55 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 1416.47 0.00
+new z/dz: 1419.53 282.99 0.22 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 20436760.00
+new volume: 20436758.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/6/0 rcen = 2450.00 dr = 300.00 eta = 0.65 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 1707.03 0.00
+new z/dz: 1707.09 292.12 0.00 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 21096010.00
+new volume: 21096008.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/7/0 rcen = 2450.00 dr = 300.00 eta = 0.75 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 2014.68 0.00
+new z/dz: 2012.90 319.51 -0.09 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 23073760.00
+new volume: 23073758.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/8/0 rcen = 2450.00 dr = 300.00 eta = 0.85 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 2342.48 0.00
+new z/dz: 2341.54 337.77 -0.04 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 24392260.00
+new volume: 24392260.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/9/0 rcen = 2450.00 dr = 300.00 eta = 0.95 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 2693.74 0.00
+new z/dz: 2656.48 292.12 -1.38 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 21096010.00
+new volume: 21096008.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/0/1 rcen = 3020.00 dr = 840.00 eta = 0.05 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 151.06 0.00
+new z/dz: 159.75 301.25 5.75 % diff do not change z/dz for BC cells in barrel
+old r/dr: 3020.00 840.00
+new r/dr: 3020.00 840.00 -0.00 % diff
+old volume: 75726600.00
+new volume: 75726592.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/1/1 rcen = 3020.00 dr = 840.00 eta = 0.15 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 454.70 0.00
+new z/dz: 465.57 305.82 2.39 % diff do not change z/dz for BC cells in barrel
+old r/dr: 3020.00 840.00
+new r/dr: 3020.00 840.00 -0.00 % diff
+old volume: 77024240.00
+new volume: 77024240.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/2/1 rcen = 3020.00 dr = 840.00 eta = 0.25 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 762.89 0.00
+new z/dz: 771.38 305.82 1.11 % diff do not change z/dz for BC cells in barrel
+old r/dr: 3020.00 840.00
+new r/dr: 3020.00 840.00 -0.00 % diff
+old volume: 77024240.00
+new volume: 77024240.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/3/1 rcen = 3020.00 dr = 840.00 eta = 0.35 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 1078.71 0.00
+new z/dz: 1086.33 324.07 0.71 % diff do not change z/dz for BC cells in barrel
+old r/dr: 3020.00 840.00
+new r/dr: 3020.00 840.00 -0.00 % diff
+old volume: 81574952.00
+new volume: 81574952.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/4/1 rcen = 3020.00 dr = 840.00 eta = 0.45 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 1405.33 0.00
+new z/dz: 1410.40 324.07 0.36 % diff do not change z/dz for BC cells in barrel
+old r/dr: 3020.00 840.00
+new r/dr: 3020.00 840.00 -0.00 % diff
+old volume: 81574952.00
+new volume: 81574952.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/5/1 rcen = 3020.00 dr = 840.00 eta = 0.55 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 1746.02 0.00
+new z/dz: 1748.17 351.46 0.12 % diff do not change z/dz for BC cells in barrel
+old r/dr: 3020.00 840.00
+new r/dr: 3020.00 840.00 -0.00 % diff
+old volume: 88401024.00
+new volume: 88401016.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/6/1 rcen = 3020.00 dr = 840.00 eta = 0.65 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 2104.18 0.00
+new z/dz: 2108.75 365.15 0.22 % diff do not change z/dz for BC cells in barrel
+old r/dr: 3020.00 840.00
+new r/dr: 3020.00 840.00 -0.00 % diff
+old volume: 91974016.00
+new volume: 91974016.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/7/1 rcen = 3020.00 dr = 840.00 eta = 0.75 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 2483.40 0.00
+new z/dz: 2460.21 365.15 -0.93 % diff do not change z/dz for BC cells in barrel
+old r/dr: 3020.00 840.00
+new r/dr: 3020.00 840.00 -0.00 % diff
+old volume: 91014208.00
+new volume: 91014208.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/8/1 rcen = 3020.00 dr = 840.00 eta = 0.85 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 2887.47 0.00
+new z/dz: 2642.79 319.51 -8.47 % diff
+old r/dr: 3020.00 840.00
+new r/dr: 2795.00 390.00 -7.45 % diff
+old volume: 34219800.00
+new volume: 34219796.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/0/2 rcen = 3630.00 dr = 380.00 eta = 0.00 deta = 0.20 iphi = 0 dphi = 0.10
+old z/dz: 0.00 0.00
+new z/dz: 0.00 730.30 -100.00 % diff
+old r/dr: 3630.00 380.00
+new r/dr: 3630.00 380.00 -0.00 % diff
+old volume: 110000608.00
+new volume: 98979024.00 -10.02 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/2/2 rcen = 3630.00 dr = 380.00 eta = 0.20 deta = 0.20 iphi = 0 dphi = 0.10
+old z/dz: 730.85 0.00
+new z/dz: 734.87 739.43 0.55 % diff
+old r/dr: 3630.00 380.00
+new r/dr: 3630.00 380.00 -0.00 % diff
+old volume: 111375616.00
+new volume: 100216264.00 -10.02 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/4/2 rcen = 3630.00 dr = 380.00 eta = 0.40 deta = 0.20 iphi = 0 dphi = 0.10
+old z/dz: 1491.03 0.00
+new z/dz: 1497.12 785.08 0.41 % diff
+old r/dr: 3630.00 380.00
+new r/dr: 3630.00 380.00 -0.00 % diff
+old volume: 118250656.00
+new volume: 106402448.00 -10.02 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/1/0/6/2 rcen = 3630.00 dr = 380.00 eta = 0.60 deta = 0.20 iphi = 0 dphi = 0.10
+old z/dz: 2311.05 0.00
+new z/dz: 2346.10 912.88 1.52 % diff
+old r/dr: 3630.00 380.00
+new r/dr: 3630.00 380.00 -0.00 % diff
+old volume: 137500768.00
+new volume: 123723784.00 -10.02 % diff iphi = 0 dphi = 0.10
+new Tile CaloDetDescriptor
+ index -18
+ calo_sample 18
+ calo_sign -1
+ layer 0
+ is tile true
+ deta 0.1000
+ dphi 0.0982
+ n_eta 5
+ n_phi 64
+ calo_eta_min 1.1000
+ calo_eta_max 1.6000
+ calo_phi_min 0.0000
+ calo_phi_max 6.2832
+ calo_r_min 2300.0000
+ calo_r_max 2600.0000
+ calo_z_min 3549.5000
+ calo_z_max 6140.0000
+new Tile CaloDetDescriptor
+ index -19
+ calo_sample 19
+ calo_sign -1
+ layer 1
+ is tile true
+ deta 0.1000
+ dphi 0.0982
+ n_eta 5
+ n_phi 64
+ calo_eta_min 1.0000
+ calo_eta_max 1.5000
+ calo_phi_min 0.0000
+ calo_phi_max 6.2832
+ calo_r_min 2600.0000
+ calo_r_max 3140.0000
+ calo_z_min 3549.5000
+ calo_z_max 6140.0000
+new Tile CaloDetDescriptor
+ index -20
+ calo_sample 20
+ calo_sign -1
+ layer 2
+ is tile true
+ deta 0.2000
+ dphi 0.0982
+ n_eta 2
+ n_phi 64
+ calo_eta_min 0.9000
+ calo_eta_max 1.3000
+ calo_phi_min 0.0000
+ calo_phi_max 6.2832
+ calo_r_min 3140.0000
+ calo_r_max 3820.0000
+ calo_z_min 3549.5000
+ calo_z_max 6140.0000
+side/sec/mod/twr/samp=-1/2/0/11/0 rcen = 2450.00 dr = 300.00 eta = 1.15 eta1 = 1.11 eta2 = 1.21 eta' = 1.16 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -3511.01 0.00
+new z/dz: -3646.64 164.28 3.86 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 11863880.00
+new volume: 11863876.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/2/0/12/0 rcen = 2450.00 dr = 300.00 eta = 1.25 eta1 = 1.21 eta2 = 1.31 eta' = 1.26 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -3954.80 0.00
+new z/dz: -3956.95 456.34 0.05 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 32955210.00
+new volume: 32955212.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/2/0/13/0 rcen = 2450.00 dr = 300.00 eta = 1.35 eta1 = 1.31 eta2 = 1.41 eta' = 1.36 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -4437.88 0.00
+new z/dz: -4440.67 511.10 0.06 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 36909840.00
+new volume: 36909836.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/2/0/14/0 rcen = 2450.00 dr = 300.00 eta = 1.45 eta1 = 1.41 eta2 = 1.51 eta' = 1.46 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -4965.06 0.00
+new z/dz: -4970.02 547.61 0.10 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 39546248.00
+new volume: 39546256.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/2/0/15/0 rcen = 2450.00 dr = 300.00 eta = 1.55 eta1 = 1.51 eta2 = 1.60 eta' = 1.55 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -5541.64 0.00
+new z/dz: -5681.91 876.17 2.53 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 63274008.00
+new volume: 63274008.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/2/0/10/1 rcen = 2870.00 dr = 540.00 eta = 1.05 eta1 = 1.01 eta2 = 1.11 eta' = 1.06 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -3628.65 0.00
+new z/dz: -3710.53 292.06 2.26 % diff
+old r/dr: 2870.00 540.00
+new r/dr: 2870.00 540.00 -0.00 % diff
+old volume: 44472592.00
+new volume: 44472588.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/2/0/11/1 rcen = 2870.00 dr = 540.00 eta = 1.15 eta1 = 1.11 eta2 = 1.21 eta' = 1.16 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -4107.72 0.00
+new z/dz: -4102.98 492.85 -0.12 % diff
+old r/dr: 2870.00 540.00
+new r/dr: 2870.00 540.00 -0.00 % diff
+old volume: 75047488.00
+new volume: 75047488.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/2/0/12/1 rcen = 2870.00 dr = 540.00 eta = 1.25 eta1 = 1.21 eta2 = 1.31 eta' = 1.26 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -4627.59 0.00
+new z/dz: -4623.21 547.61 -0.09 % diff
+old r/dr: 2870.00 540.00
+new r/dr: 2870.00 540.00 -0.00 % diff
+old volume: 83386096.00
+new volume: 83386104.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/2/0/13/1 rcen = 2870.00 dr = 540.00 eta = 1.35 eta1 = 1.31 eta2 = 1.40 eta' = 1.36 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -5193.48 0.00
+new z/dz: -5189.07 584.11 -0.09 % diff
+old r/dr: 2870.00 540.00
+new r/dr: 2870.00 540.00 -0.00 % diff
+old volume: 88945184.00
+new volume: 88945176.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/2/0/14/1 rcen = 2870.00 dr = 540.00 eta = 1.45 eta1 = 1.40 eta2 = 1.50 eta' = 1.45 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -5811.05 0.00
+new z/dz: -5800.56 638.88 -0.18 % diff
+old r/dr: 2870.00 540.00
+new r/dr: 2870.00 540.00 -0.00 % diff
+old volume: 97283792.00
+new volume: 97283784.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/2/0/10/2 rcen = 3480.00 dr = 680.00 eta = 1.00 eta1 = 0.91 eta2 = 1.11 eta' = 1.01 deta = 0.20 iphi = 0 dphi = 0.10
+old z/dz: -4119.79 0.00
+new z/dz: -4157.74 1186.48 0.92 % diff
+old r/dr: 3480.00 680.00
+new r/dr: 3480.00 680.00 -0.00 % diff
+old volume: 293772192.00
+new volume: 275866048.00 -6.10 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/2/0/12/2 rcen = 3480.00 dr = 680.00 eta = 1.20 eta1 = 1.11 eta2 = 1.30 eta' = 1.20 deta = 0.20 iphi = 0 dphi = 0.10
+old z/dz: -5283.04 0.00
+new z/dz: -5435.49 1369.02 2.89 % diff
+old r/dr: 3480.00 680.00
+new r/dr: 3480.00 680.00 -0.00 % diff
+old volume: 338967904.00
+new volume: 318307008.00 -6.10 % diff iphi = 0 dphi = 0.10
+old D5+D4 volume: 275866061.60
+new D5+D4 volume: 297919392.00 1.41 % diff iphi = 17 dphi = 0.10Id4 = 8 modType = 6050408phi = -1.42 phi2 = 1.72
+   module =   17    sample = 2  section = 2  tower = 10
+CUTOUT CELL VOLUME UPDATE
+old volume: 11863876.00
+ iphi = 34 phi = 3.39 phi2 = -2.90
+ Mod# = 35 module = 34 tower = 11
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 -3728.78 -3564.50
+2400.00 2500.00 -3728.78 -3564.50
+2500.00 2600.00 -3728.78 -3564.50
+ >> Cell Volume is 11863876.30
+ *** rowVolume = 3793212.15 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 rowVolume = 3793212.15 oldrv = 3793212.15 irow = 0 tower = 11
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 changed dz ?-100.00
+ *** rowVolume = 2465587.90 volumeInRow = 2465587.90 % = -35.00
+ *** rowVolume = 2465587.90 volumeInRow = 2465587.90 % = -35.00
+ *** rowVolume = 3954625.43 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 rowVolume = 3954625.43 oldrv = 3954625.43 irow = 1 tower = 11
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 changed dz ?-100.00
+ *** rowVolume = 3954625.43 volumeInRow = 3954625.43 % = 0.00
+ *** rowVolume = 3954625.43 volumeInRow = 3954625.43 % = 0.00
+ *** rowVolume = 4116038.72 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 rowVolume = 4116038.72 oldrv = 4116038.72 irow = 2 tower = 11
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 changed dz ?-100.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+
+ total volume = 10536252.00 cell_dim xCheck ( 11863876.30 ) -11.19 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 32955212.00
+ iphi = 34 phi = 3.39 phi2 = -2.90
+ Mod# = 35 module = 34 tower = 12
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 -4185.12 -3728.78
+2400.00 2500.00 -4185.12 -3728.78
+2500.00 2600.00 -4185.12 -3728.78
+ >> Cell Volume is 32955211.95
+ *** rowVolume = 10536700.42 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2400.00 rmin = 2300.00 rowVolume = 10536700.42 oldrv = 10536700.42 irow = 0 tower = 12
+ *** 12 rowVolume = 9693764.39 volumeInRow = 842936.03 % = -92.00
+deltaz = 419.83 rmax = 2400.00 rmin = 2300.00 changed dz ?-92.00
+ *** rowVolume = 6300946.85 volumeInRow = 7143882.89 % = -32.20
+ *** rowVolume = 6300946.85 volumeInRow = 7143882.89 % = -32.20
+ *** rowVolume = 10985070.65 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2500.00 rmin = 2400.00 rowVolume = 10985070.65 oldrv = 10985070.65 irow = 1 tower = 12
+ *** 12 rowVolume = 10106265.00 volumeInRow = 878805.65 % = -92.00
+deltaz = 419.83 rmax = 2500.00 rmin = 2400.00 changed dz ?-92.00
+ *** rowVolume = 10106265.00 volumeInRow = 10985070.65 % = 0.00
+ *** rowVolume = 10106265.00 volumeInRow = 10985070.65 % = 0.00
+ *** rowVolume = 11433440.88 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2600.00 rmin = 2500.00 rowVolume = 11433440.88 oldrv = 11433440.88 irow = 2 tower = 12
+ *** 12 rowVolume = 10518765.61 volumeInRow = 914675.27 % = -92.00
+deltaz = 419.83 rmax = 2600.00 rmin = 2500.00 changed dz ?-92.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+
+ total volume = 29562394.00 cell_dim xCheck ( 32955211.95 ) -10.30 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 63274008.00
+ iphi = 34 phi = 3.39 phi2 = -2.90
+ Mod# = 35 module = 34 tower = 15
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 -6120.00 -5243.83
+2400.00 2500.00 -6120.00 -5243.83
+2500.00 2600.00 -6120.00 -5243.83
+ >> Cell Volume is 63274006.95
+ *** rowVolume = 20230464.81 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2400.00 rmin = 2300.00 rowVolume = 20230464.81 oldrv = 20230464.81 irow = 0 tower = 15
+ *** 15 rowVolume = 6743488.27 volumeInRow = 13486976.54diff = -33.33
+deltaz = 292.06 rmax = 2400.00 rmin = 2300.00 changed dz ?-33.33
+ *** rowVolume = 6729272.22 volumeInRow = 20216248.76 % = -0.07
+ *** rowVolume = 6729272.22 volumeInRow = 20216248.76 % = -0.07
+ *** rowVolume = 21091335.65 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2500.00 rmin = 2400.00 rowVolume = 21091335.65 oldrv = 21091335.65 irow = 1 tower = 15
+ *** 15 rowVolume = 7030445.22 volumeInRow = 14060890.43diff = -33.33
+deltaz = 292.06 rmax = 2500.00 rmin = 2400.00 changed dz ?-33.33
+ *** rowVolume = 7030445.22 volumeInRow = 21091335.65 % = -0.00
+ *** rowVolume = 7030445.22 volumeInRow = 21091335.65 % = -0.00
+ *** rowVolume = 21952206.49 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2600.00 rmin = 2500.00 rowVolume = 21952206.49 oldrv = 21952206.49 irow = 2 tower = 15
+ *** 15 rowVolume = 7317402.16 volumeInRow = 14634804.33diff = -33.33
+deltaz = 292.06 rmax = 2600.00 rmin = 2500.00 changed dz ?-33.33
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+
+ total volume = 63259792.00 cell_dim xCheck ( 63274006.95 ) -0.02 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 11863876.00
+ iphi = 35 phi = 3.49 phi2 = -2.80
+ Mod# = 36 module = 35 tower = 11
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 -3728.78 -3564.50
+2400.00 2500.00 -3728.78 -3564.50
+2500.00 2600.00 -3728.78 -3564.50
+ >> Cell Volume is 11863876.30
+ *** rowVolume = 3793212.15 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 rowVolume = 3793212.15 oldrv = 3793212.15 irow = 0 tower = 11
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 changed dz ?-100.00
+ *** rowVolume = 0.00 volumeInRow = 0.00 % = -100.00
+ *** rowVolume = 0.00 volumeInRow = 0.00 % = -100.00
+ *** rowVolume = 3954625.43 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 rowVolume = 3954625.43 oldrv = 3954625.43 irow = 1 tower = 11
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 changed dz ?-100.00
+ *** rowVolume = 2986145.74 volumeInRow = 2986145.74 % = -24.49
+ *** rowVolume = 2986145.74 volumeInRow = 2986145.74 % = -24.49
+ *** rowVolume = 4116038.72 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 rowVolume = 4116038.72 oldrv = 4116038.72 irow = 2 tower = 11
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 changed dz ?-100.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+
+ total volume = 7102184.50 cell_dim xCheck ( 11863876.30 ) -40.14 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 32955212.00
+ iphi = 35 phi = 3.49 phi2 = -2.80
+ Mod# = 36 module = 35 tower = 12
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 -4185.12 -3728.78
+2400.00 2500.00 -4185.12 -3728.78
+2500.00 2600.00 -4185.12 -3728.78
+ >> Cell Volume is 32955211.95
+ *** rowVolume = 10536700.42 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2400.00 rmin = 2300.00 rowVolume = 10536700.42 oldrv = 10536700.42 irow = 0 tower = 12
+ *** 12 rowVolume = 9693764.39 volumeInRow = 842936.03 % = -92.00
+deltaz = 419.83 rmax = 2400.00 rmin = 2300.00 changed dz ?-92.00
+ *** rowVolume = 0.00 volumeInRow = 842936.03 % = -92.00
+ *** rowVolume = 0.00 volumeInRow = 842936.03 % = -92.00
+ *** rowVolume = 10985070.65 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2500.00 rmin = 2400.00 rowVolume = 10985070.65 oldrv = 10985070.65 irow = 1 tower = 12
+ *** 12 rowVolume = 10106265.00 volumeInRow = 878805.65 % = -92.00
+deltaz = 419.83 rmax = 2500.00 rmin = 2400.00 changed dz ?-92.00
+ *** rowVolume = 7631261.33 volumeInRow = 8510066.98 % = -22.53
+ *** rowVolume = 7631261.33 volumeInRow = 8510066.98 % = -22.53
+ *** rowVolume = 11433440.88 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2600.00 rmin = 2500.00 rowVolume = 11433440.88 oldrv = 11433440.88 irow = 2 tower = 12
+ *** 12 rowVolume = 10518765.61 volumeInRow = 914675.27 % = -92.00
+deltaz = 419.83 rmax = 2600.00 rmin = 2500.00 changed dz ?-92.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+
+ total volume = 20786444.00 cell_dim xCheck ( 32955211.95 ) -36.93 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 63274008.00
+ iphi = 35 phi = 3.49 phi2 = -2.80
+ Mod# = 36 module = 35 tower = 15
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 -6120.00 -5243.83
+2400.00 2500.00 -6120.00 -5243.83
+2500.00 2600.00 -6120.00 -5243.83
+ >> Cell Volume is 63274006.95
+ *** rowVolume = 20230464.81 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2400.00 rmin = 2300.00 rowVolume = 20230464.81 oldrv = 20230464.81 irow = 0 tower = 15
+ *** 15 rowVolume = 6743488.27 volumeInRow = 13486976.54diff = -33.33
+deltaz = 292.06 rmax = 2400.00 rmin = 2300.00 changed dz ?-33.33
+ *** rowVolume = 0.00 volumeInRow = 13486976.54 % = -33.33
+ *** rowVolume = 0.00 volumeInRow = 13486976.54 % = -33.33
+ *** rowVolume = 21091335.65 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2500.00 rmin = 2400.00 rowVolume = 21091335.65 oldrv = 21091335.65 irow = 1 tower = 15
+ *** 15 rowVolume = 7030445.22 volumeInRow = 14060890.43diff = -33.33
+deltaz = 292.06 rmax = 2500.00 rmin = 2400.00 changed dz ?-33.33
+ *** rowVolume = 7030445.22 volumeInRow = 21091335.65 % = -0.00
+ *** rowVolume = 7030445.22 volumeInRow = 21091335.65 % = -0.00
+ *** rowVolume = 21952206.49 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2600.00 rmin = 2500.00 rowVolume = 21952206.49 oldrv = 21952206.49 irow = 2 tower = 15
+ *** 15 rowVolume = 7317402.16 volumeInRow = 14634804.33diff = -33.33
+deltaz = 292.06 rmax = 2600.00 rmin = 2500.00 changed dz ?-33.33
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+
+ total volume = 56530520.00 cell_dim xCheck ( 63274006.95 ) -10.66 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 11863876.00
+ iphi = 36 phi = 3.58 phi2 = -2.70
+ Mod# = 37 module = 36 tower = 11
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 -3728.78 -3564.50
+2400.00 2500.00 -3728.78 -3564.50
+2500.00 2600.00 -3728.78 -3564.50
+ >> Cell Volume is 11863876.30
+ *** rowVolume = 3793212.15 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 rowVolume = 3793212.15 oldrv = 3793212.15 irow = 0 tower = 11
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 changed dz ?-100.00
+ *** rowVolume = 2859835.39 volumeInRow = 2859835.39 % = -24.61
+ *** rowVolume = 2859835.39 volumeInRow = 2859835.39 % = -24.61
+ *** rowVolume = 3954625.43 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 rowVolume = 3954625.43 oldrv = 3954625.43 irow = 1 tower = 11
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 changed dz ?-100.00
+ *** rowVolume = 3709601.77 volumeInRow = 3709601.77 % = -6.20
+ *** rowVolume = 3709601.77 volumeInRow = 3709601.77 % = -6.20
+ *** rowVolume = 4116038.72 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 rowVolume = 4116038.72 oldrv = 4116038.72 irow = 2 tower = 11
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 changed dz ?-100.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+
+ total volume = 10685476.00 cell_dim xCheck ( 11863876.30 ) -9.93 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 32955212.00
+ iphi = 36 phi = 3.58 phi2 = -2.70
+ Mod# = 37 module = 36 tower = 12
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 -4185.12 -3728.78
+2400.00 2500.00 -4185.12 -3728.78
+2500.00 2600.00 -4185.12 -3728.78
+ >> Cell Volume is 32955211.95
+ *** rowVolume = 10536700.42 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2400.00 rmin = 2300.00 rowVolume = 10536700.42 oldrv = 10536700.42 irow = 0 tower = 12
+ *** 12 rowVolume = 9693764.39 volumeInRow = 842936.03 % = -92.00
+deltaz = 419.83 rmax = 2400.00 rmin = 2300.00 changed dz ?-92.00
+ *** rowVolume = 7308468.23 volumeInRow = 8151404.26 % = -22.64
+ *** rowVolume = 7308468.23 volumeInRow = 8151404.26 % = -22.64
+ *** rowVolume = 10985070.65 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2500.00 rmin = 2400.00 rowVolume = 10985070.65 oldrv = 10985070.65 irow = 1 tower = 12
+ *** 12 rowVolume = 10106265.00 volumeInRow = 878805.65 % = -92.00
+deltaz = 419.83 rmax = 2500.00 rmin = 2400.00 changed dz ?-92.00
+ *** rowVolume = 9480093.41 volumeInRow = 10358899.07 % = -5.70
+ *** rowVolume = 9480093.41 volumeInRow = 10358899.07 % = -5.70
+ *** rowVolume = 11433440.88 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2600.00 rmin = 2500.00 rowVolume = 11433440.88 oldrv = 11433440.88 irow = 2 tower = 12
+ *** 12 rowVolume = 10518765.61 volumeInRow = 914675.27 % = -92.00
+deltaz = 419.83 rmax = 2600.00 rmin = 2500.00 changed dz ?-92.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+
+ total volume = 29943744.00 cell_dim xCheck ( 32955211.95 ) -9.14 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 63274008.00
+ iphi = 36 phi = 3.58 phi2 = -2.70
+ Mod# = 37 module = 36 tower = 15
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 -6120.00 -5243.83
+2400.00 2500.00 -6120.00 -5243.83
+2500.00 2600.00 -6120.00 -5243.83
+ >> Cell Volume is 63274006.95
+ *** rowVolume = 20230464.81 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2400.00 rmin = 2300.00 rowVolume = 20230464.81 oldrv = 20230464.81 irow = 0 tower = 15
+ *** 15 rowVolume = 6743488.27 volumeInRow = 13486976.54diff = -33.33
+deltaz = 292.06 rmax = 2400.00 rmin = 2300.00 changed dz ?-33.33
+ *** rowVolume = 0.00 volumeInRow = 13486976.54 % = -33.33
+ *** rowVolume = 0.00 volumeInRow = 13486976.54 % = -33.33
+ *** rowVolume = 21091335.65 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2500.00 rmin = 2400.00 rowVolume = 21091335.65 oldrv = 21091335.65 irow = 1 tower = 15
+ *** 15 rowVolume = 7030445.22 volumeInRow = 14060890.43diff = -33.33
+deltaz = 292.06 rmax = 2500.00 rmin = 2400.00 changed dz ?-33.33
+ *** rowVolume = 0.00 volumeInRow = 14060890.43 % = -33.33
+ *** rowVolume = 0.00 volumeInRow = 14060890.43 % = -33.33
+ *** rowVolume = 21952206.49 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2600.00 rmin = 2500.00 rowVolume = 21952206.49 oldrv = 21952206.49 irow = 2 tower = 15
+ *** 15 rowVolume = 7317402.16 volumeInRow = 14634804.33diff = -33.33
+deltaz = 292.06 rmax = 2600.00 rmin = 2500.00 changed dz ?-33.33
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+
+ total volume = 49500072.00 cell_dim xCheck ( 63274006.95 ) -21.77 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 11863876.00
+ iphi = 59 phi = 5.84 phi2 = -0.44
+ Mod# = 60 module = 59 tower = 11
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 -3728.78 -3564.50
+2400.00 2500.00 -3728.78 -3564.50
+2500.00 2600.00 -3728.78 -3564.50
+ >> Cell Volume is 11863876.30
+ *** rowVolume = 3793212.15 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 rowVolume = 3793212.15 oldrv = 3793212.15 irow = 0 tower = 11
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 changed dz ?-100.00
+ *** rowVolume = 2859835.39 volumeInRow = 2859835.39 % = -24.61
+ *** rowVolume = 2859835.39 volumeInRow = 2859835.39 % = -24.61
+ *** rowVolume = 3954625.43 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 rowVolume = 3954625.43 oldrv = 3954625.43 irow = 1 tower = 11
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 changed dz ?-100.00
+ *** rowVolume = 3709601.77 volumeInRow = 3709601.77 % = -6.20
+ *** rowVolume = 3709601.77 volumeInRow = 3709601.77 % = -6.20
+ *** rowVolume = 4116038.72 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 rowVolume = 4116038.72 oldrv = 4116038.72 irow = 2 tower = 11
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 changed dz ?-100.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+
+ total volume = 10685476.00 cell_dim xCheck ( 11863876.30 ) -9.93 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 32955212.00
+ iphi = 59 phi = 5.84 phi2 = -0.44
+ Mod# = 60 module = 59 tower = 12
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 -4185.12 -3728.78
+2400.00 2500.00 -4185.12 -3728.78
+2500.00 2600.00 -4185.12 -3728.78
+ >> Cell Volume is 32955211.95
+ *** rowVolume = 10536700.42 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2400.00 rmin = 2300.00 rowVolume = 10536700.42 oldrv = 10536700.42 irow = 0 tower = 12
+ *** 12 rowVolume = 9693764.39 volumeInRow = 842936.03 % = -92.00
+deltaz = 419.83 rmax = 2400.00 rmin = 2300.00 changed dz ?-92.00
+ *** rowVolume = 7308468.23 volumeInRow = 8151404.26 % = -22.64
+ *** rowVolume = 7308468.23 volumeInRow = 8151404.26 % = -22.64
+ *** rowVolume = 10985070.65 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2500.00 rmin = 2400.00 rowVolume = 10985070.65 oldrv = 10985070.65 irow = 1 tower = 12
+ *** 12 rowVolume = 10106265.00 volumeInRow = 878805.65 % = -92.00
+deltaz = 419.83 rmax = 2500.00 rmin = 2400.00 changed dz ?-92.00
+ *** rowVolume = 9480093.41 volumeInRow = 10358899.07 % = -5.70
+ *** rowVolume = 9480093.41 volumeInRow = 10358899.07 % = -5.70
+ *** rowVolume = 11433440.88 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2600.00 rmin = 2500.00 rowVolume = 11433440.88 oldrv = 11433440.88 irow = 2 tower = 12
+ *** 12 rowVolume = 10518765.61 volumeInRow = 914675.27 % = -92.00
+deltaz = 419.83 rmax = 2600.00 rmin = 2500.00 changed dz ?-92.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+
+ total volume = 29943744.00 cell_dim xCheck ( 32955211.95 ) -9.14 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 63274008.00
+ iphi = 59 phi = 5.84 phi2 = -0.44
+ Mod# = 60 module = 59 tower = 15
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 -6120.00 -5243.83
+2400.00 2500.00 -6120.00 -5243.83
+2500.00 2600.00 -6120.00 -5243.83
+ >> Cell Volume is 63274006.95
+ *** rowVolume = 20230464.81 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2400.00 rmin = 2300.00 rowVolume = 20230464.81 oldrv = 20230464.81 irow = 0 tower = 15
+ *** 15 rowVolume = 6743488.27 volumeInRow = 13486976.54diff = -33.33
+deltaz = 292.06 rmax = 2400.00 rmin = 2300.00 changed dz ?-33.33
+ *** rowVolume = 0.00 volumeInRow = 13486976.54 % = -33.33
+ *** rowVolume = 0.00 volumeInRow = 13486976.54 % = -33.33
+ *** rowVolume = 21091335.65 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2500.00 rmin = 2400.00 rowVolume = 21091335.65 oldrv = 21091335.65 irow = 1 tower = 15
+ *** 15 rowVolume = 7030445.22 volumeInRow = 14060890.43diff = -33.33
+deltaz = 292.06 rmax = 2500.00 rmin = 2400.00 changed dz ?-33.33
+ *** rowVolume = 0.00 volumeInRow = 14060890.43 % = -33.33
+ *** rowVolume = 0.00 volumeInRow = 14060890.43 % = -33.33
+ *** rowVolume = 21952206.49 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2600.00 rmin = 2500.00 rowVolume = 21952206.49 oldrv = 21952206.49 irow = 2 tower = 15
+ *** 15 rowVolume = 7317402.16 volumeInRow = 14634804.33diff = -33.33
+deltaz = 292.06 rmax = 2600.00 rmin = 2500.00 changed dz ?-33.33
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+
+ total volume = 49500072.00 cell_dim xCheck ( 63274006.95 ) -21.77 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 11863876.00
+ iphi = 60 phi = 5.94 phi2 = -0.34
+ Mod# = 61 module = 60 tower = 11
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 -3728.78 -3564.50
+2400.00 2500.00 -3728.78 -3564.50
+2500.00 2600.00 -3728.78 -3564.50
+ >> Cell Volume is 11863876.30
+ *** rowVolume = 3793212.15 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 rowVolume = 3793212.15 oldrv = 3793212.15 irow = 0 tower = 11
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 changed dz ?-100.00
+ *** rowVolume = 0.00 volumeInRow = 0.00 % = -100.00
+ *** rowVolume = 0.00 volumeInRow = 0.00 % = -100.00
+ *** rowVolume = 3954625.43 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 rowVolume = 3954625.43 oldrv = 3954625.43 irow = 1 tower = 11
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 changed dz ?-100.00
+ *** rowVolume = 2986145.74 volumeInRow = 2986145.74 % = -24.49
+ *** rowVolume = 2986145.74 volumeInRow = 2986145.74 % = -24.49
+ *** rowVolume = 4116038.72 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 rowVolume = 4116038.72 oldrv = 4116038.72 irow = 2 tower = 11
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 changed dz ?-100.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+
+ total volume = 7102184.50 cell_dim xCheck ( 11863876.30 ) -40.14 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 32955212.00
+ iphi = 60 phi = 5.94 phi2 = -0.34
+ Mod# = 61 module = 60 tower = 12
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 -4185.12 -3728.78
+2400.00 2500.00 -4185.12 -3728.78
+2500.00 2600.00 -4185.12 -3728.78
+ >> Cell Volume is 32955211.95
+ *** rowVolume = 10536700.42 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2400.00 rmin = 2300.00 rowVolume = 10536700.42 oldrv = 10536700.42 irow = 0 tower = 12
+ *** 12 rowVolume = 9693764.39 volumeInRow = 842936.03 % = -92.00
+deltaz = 419.83 rmax = 2400.00 rmin = 2300.00 changed dz ?-92.00
+ *** rowVolume = 0.00 volumeInRow = 842936.03 % = -92.00
+ *** rowVolume = 0.00 volumeInRow = 842936.03 % = -92.00
+ *** rowVolume = 10985070.65 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2500.00 rmin = 2400.00 rowVolume = 10985070.65 oldrv = 10985070.65 irow = 1 tower = 12
+ *** 12 rowVolume = 10106265.00 volumeInRow = 878805.65 % = -92.00
+deltaz = 419.83 rmax = 2500.00 rmin = 2400.00 changed dz ?-92.00
+ *** rowVolume = 7631261.33 volumeInRow = 8510066.98 % = -22.53
+ *** rowVolume = 7631261.33 volumeInRow = 8510066.98 % = -22.53
+ *** rowVolume = 11433440.88 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2600.00 rmin = 2500.00 rowVolume = 11433440.88 oldrv = 11433440.88 irow = 2 tower = 12
+ *** 12 rowVolume = 10518765.61 volumeInRow = 914675.27 % = -92.00
+deltaz = 419.83 rmax = 2600.00 rmin = 2500.00 changed dz ?-92.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+
+ total volume = 20786444.00 cell_dim xCheck ( 32955211.95 ) -36.93 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 63274008.00
+ iphi = 60 phi = 5.94 phi2 = -0.34
+ Mod# = 61 module = 60 tower = 15
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 -6120.00 -5243.83
+2400.00 2500.00 -6120.00 -5243.83
+2500.00 2600.00 -6120.00 -5243.83
+ >> Cell Volume is 63274006.95
+ *** rowVolume = 20230464.81 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2400.00 rmin = 2300.00 rowVolume = 20230464.81 oldrv = 20230464.81 irow = 0 tower = 15
+ *** 15 rowVolume = 6743488.27 volumeInRow = 13486976.54diff = -33.33
+deltaz = 292.06 rmax = 2400.00 rmin = 2300.00 changed dz ?-33.33
+ *** rowVolume = 0.00 volumeInRow = 13486976.54 % = -33.33
+ *** rowVolume = 0.00 volumeInRow = 13486976.54 % = -33.33
+ *** rowVolume = 21091335.65 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2500.00 rmin = 2400.00 rowVolume = 21091335.65 oldrv = 21091335.65 irow = 1 tower = 15
+ *** 15 rowVolume = 7030445.22 volumeInRow = 14060890.43diff = -33.33
+deltaz = 292.06 rmax = 2500.00 rmin = 2400.00 changed dz ?-33.33
+ *** rowVolume = 7030445.22 volumeInRow = 21091335.65 % = -0.00
+ *** rowVolume = 7030445.22 volumeInRow = 21091335.65 % = -0.00
+ *** rowVolume = 21952206.49 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2600.00 rmin = 2500.00 rowVolume = 21952206.49 oldrv = 21952206.49 irow = 2 tower = 15
+ *** 15 rowVolume = 7317402.16 volumeInRow = 14634804.33diff = -33.33
+deltaz = 292.06 rmax = 2600.00 rmin = 2500.00 changed dz ?-33.33
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+
+ total volume = 56530520.00 cell_dim xCheck ( 63274006.95 ) -10.66 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 11863876.00
+ iphi = 61 phi = 6.04 phi2 = -0.25
+ Mod# = 62 module = 61 tower = 11
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 -3728.78 -3564.50
+2400.00 2500.00 -3728.78 -3564.50
+2500.00 2600.00 -3728.78 -3564.50
+ >> Cell Volume is 11863876.30
+ *** rowVolume = 3793212.15 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 rowVolume = 3793212.15 oldrv = 3793212.15 irow = 0 tower = 11
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 changed dz ?-100.00
+ *** rowVolume = 2465587.90 volumeInRow = 2465587.90 % = -35.00
+ *** rowVolume = 2465587.90 volumeInRow = 2465587.90 % = -35.00
+ *** rowVolume = 3954625.43 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 rowVolume = 3954625.43 oldrv = 3954625.43 irow = 1 tower = 11
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 changed dz ?-100.00
+ *** rowVolume = 3954625.43 volumeInRow = 3954625.43 % = 0.00
+ *** rowVolume = 3954625.43 volumeInRow = 3954625.43 % = 0.00
+ *** rowVolume = 4116038.72 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 rowVolume = 4116038.72 oldrv = 4116038.72 irow = 2 tower = 11
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 changed dz ?-100.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+
+ total volume = 10536252.00 cell_dim xCheck ( 11863876.30 ) -11.19 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 32955212.00
+ iphi = 61 phi = 6.04 phi2 = -0.25
+ Mod# = 62 module = 61 tower = 12
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 -4185.12 -3728.78
+2400.00 2500.00 -4185.12 -3728.78
+2500.00 2600.00 -4185.12 -3728.78
+ >> Cell Volume is 32955211.95
+ *** rowVolume = 10536700.42 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2400.00 rmin = 2300.00 rowVolume = 10536700.42 oldrv = 10536700.42 irow = 0 tower = 12
+ *** 12 rowVolume = 9693764.39 volumeInRow = 842936.03 % = -92.00
+deltaz = 419.83 rmax = 2400.00 rmin = 2300.00 changed dz ?-92.00
+ *** rowVolume = 6300946.85 volumeInRow = 7143882.89 % = -32.20
+ *** rowVolume = 6300946.85 volumeInRow = 7143882.89 % = -32.20
+ *** rowVolume = 10985070.65 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2500.00 rmin = 2400.00 rowVolume = 10985070.65 oldrv = 10985070.65 irow = 1 tower = 12
+ *** 12 rowVolume = 10106265.00 volumeInRow = 878805.65 % = -92.00
+deltaz = 419.83 rmax = 2500.00 rmin = 2400.00 changed dz ?-92.00
+ *** rowVolume = 10106265.00 volumeInRow = 10985070.65 % = 0.00
+ *** rowVolume = 10106265.00 volumeInRow = 10985070.65 % = 0.00
+ *** rowVolume = 11433440.88 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2600.00 rmin = 2500.00 rowVolume = 11433440.88 oldrv = 11433440.88 irow = 2 tower = 12
+ *** 12 rowVolume = 10518765.61 volumeInRow = 914675.27 % = -92.00
+deltaz = 419.83 rmax = 2600.00 rmin = 2500.00 changed dz ?-92.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+
+ total volume = 29562394.00 cell_dim xCheck ( 32955211.95 ) -10.30 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 63274008.00
+ iphi = 61 phi = 6.04 phi2 = -0.25
+ Mod# = 62 module = 61 tower = 15
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 -6120.00 -5243.83
+2400.00 2500.00 -6120.00 -5243.83
+2500.00 2600.00 -6120.00 -5243.83
+ >> Cell Volume is 63274006.95
+ *** rowVolume = 20230464.81 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2400.00 rmin = 2300.00 rowVolume = 20230464.81 oldrv = 20230464.81 irow = 0 tower = 15
+ *** 15 rowVolume = 6743488.27 volumeInRow = 13486976.54diff = -33.33
+deltaz = 292.06 rmax = 2400.00 rmin = 2300.00 changed dz ?-33.33
+ *** rowVolume = 6729272.22 volumeInRow = 20216248.76 % = -0.07
+ *** rowVolume = 6729272.22 volumeInRow = 20216248.76 % = -0.07
+ *** rowVolume = 21091335.65 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2500.00 rmin = 2400.00 rowVolume = 21091335.65 oldrv = 21091335.65 irow = 1 tower = 15
+ *** 15 rowVolume = 7030445.22 volumeInRow = 14060890.43diff = -33.33
+deltaz = 292.06 rmax = 2500.00 rmin = 2400.00 changed dz ?-33.33
+ *** rowVolume = 7030445.22 volumeInRow = 21091335.65 % = -0.00
+ *** rowVolume = 7030445.22 volumeInRow = 21091335.65 % = -0.00
+ *** rowVolume = 21952206.49 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2600.00 rmin = 2500.00 rowVolume = 21952206.49 oldrv = 21952206.49 irow = 2 tower = 15
+ *** 15 rowVolume = 7317402.16 volumeInRow = 14634804.33diff = -33.33
+deltaz = 292.06 rmax = 2600.00 rmin = 2500.00 changed dz ?-33.33
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+
+ total volume = 63259792.00 cell_dim xCheck ( 63274006.95 ) -0.02 % diff
+-----------------------------------------------
+new Tile CaloDetDescriptor
+ index 18
+ calo_sample 18
+ calo_sign 1
+ layer 0
+ is tile true
+ deta 0.1000
+ dphi 0.0982
+ n_eta 5
+ n_phi 64
+ calo_eta_min 1.1000
+ calo_eta_max 1.6000
+ calo_phi_min 0.0000
+ calo_phi_max 6.2832
+ calo_r_min 2300.0000
+ calo_r_max 2600.0000
+ calo_z_min 3559.5000
+ calo_z_max 6150.0000
+new Tile CaloDetDescriptor
+ index 19
+ calo_sample 19
+ calo_sign 1
+ layer 1
+ is tile true
+ deta 0.1000
+ dphi 0.0982
+ n_eta 5
+ n_phi 64
+ calo_eta_min 1.0000
+ calo_eta_max 1.5000
+ calo_phi_min 0.0000
+ calo_phi_max 6.2832
+ calo_r_min 2600.0000
+ calo_r_max 3140.0000
+ calo_z_min 3559.5000
+ calo_z_max 6150.0000
+new Tile CaloDetDescriptor
+ index 20
+ calo_sample 20
+ calo_sign 1
+ layer 2
+ is tile true
+ deta 0.2000
+ dphi 0.0982
+ n_eta 2
+ n_phi 64
+ calo_eta_min 0.9000
+ calo_eta_max 1.3000
+ calo_phi_min 0.0000
+ calo_phi_max 6.2832
+ calo_r_min 3140.0000
+ calo_r_max 3820.0000
+ calo_z_min 3559.5000
+ calo_z_max 6150.0000
+side/sec/mod/twr/samp=1/2/0/11/0 rcen = 2450.00 dr = 300.00 eta = 1.15 eta1 = 1.11 eta2 = 1.21 eta' = 1.16 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 3521.08 0.00
+new z/dz: 3656.64 164.28 3.85 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 11863880.00
+new volume: 11863876.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/2/0/12/0 rcen = 2450.00 dr = 300.00 eta = 1.25 eta1 = 1.21 eta2 = 1.31 eta' = 1.26 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 3964.87 0.00
+new z/dz: 3966.95 456.34 0.05 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 32955210.00
+new volume: 32955212.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/2/0/13/0 rcen = 2450.00 dr = 300.00 eta = 1.35 eta1 = 1.31 eta2 = 1.41 eta' = 1.36 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 4447.94 0.00
+new z/dz: 4450.67 511.10 0.06 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 36909840.00
+new volume: 36909836.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/2/0/14/0 rcen = 2450.00 dr = 300.00 eta = 1.45 eta1 = 1.41 eta2 = 1.51 eta' = 1.46 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 4975.13 0.00
+new z/dz: 4980.02 547.61 0.10 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 39546248.00
+new volume: 39546256.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/2/0/15/0 rcen = 2450.00 dr = 300.00 eta = 1.55 eta1 = 1.51 eta2 = 1.61 eta' = 1.56 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 5551.70 0.00
+new z/dz: 5691.91 876.17 2.53 % diff
+old r/dr: 2450.00 300.00
+new r/dr: 2450.00 300.00 -0.00 % diff
+old volume: 63274008.00
+new volume: 63274008.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/2/0/10/1 rcen = 2870.00 dr = 540.00 eta = 1.05 eta1 = 1.01 eta2 = 1.11 eta' = 1.06 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 3638.72 0.00
+new z/dz: 3720.53 292.06 2.25 % diff
+old r/dr: 2870.00 540.00
+new r/dr: 2870.00 540.00 -0.00 % diff
+old volume: 44472592.00
+new volume: 44472588.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/2/0/11/1 rcen = 2870.00 dr = 540.00 eta = 1.15 eta1 = 1.11 eta2 = 1.21 eta' = 1.16 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 4117.78 0.00
+new z/dz: 4112.98 492.85 -0.12 % diff
+old r/dr: 2870.00 540.00
+new r/dr: 2870.00 540.00 -0.00 % diff
+old volume: 75047488.00
+new volume: 75047488.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/2/0/12/1 rcen = 2870.00 dr = 540.00 eta = 1.25 eta1 = 1.21 eta2 = 1.31 eta' = 1.26 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 4637.66 0.00
+new z/dz: 4633.21 547.61 -0.10 % diff
+old r/dr: 2870.00 540.00
+new r/dr: 2870.00 540.00 -0.00 % diff
+old volume: 83386096.00
+new volume: 83386104.00 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/2/0/13/1 rcen = 2870.00 dr = 540.00 eta = 1.35 eta1 = 1.31 eta2 = 1.41 eta' = 1.36 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 5203.54 0.00
+new z/dz: 5199.07 584.11 -0.09 % diff
+old r/dr: 2870.00 540.00
+new r/dr: 2870.00 540.00 -0.00 % diff
+old volume: 88945184.00
+new volume: 88945176.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/2/0/14/1 rcen = 2870.00 dr = 540.00 eta = 1.45 eta1 = 1.41 eta2 = 1.51 eta' = 1.46 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 5821.10 0.00
+new z/dz: 5810.56 638.88 -0.18 % diff
+old r/dr: 2870.00 540.00
+new r/dr: 2870.00 540.00 -0.00 % diff
+old volume: 97283792.00
+new volume: 97283784.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/2/0/10/2 rcen = 3480.00 dr = 680.00 eta = 1.00 eta1 = 0.91 eta2 = 1.11 eta' = 1.01 deta = 0.20 iphi = 0 dphi = 0.10
+old z/dz: 4129.85 0.00
+new z/dz: 4167.74 1186.48 0.92 % diff
+old r/dr: 3480.00 680.00
+new r/dr: 3480.00 680.00 -0.00 % diff
+old volume: 293772192.00
+new volume: 275866048.00 -6.10 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/2/0/12/2 rcen = 3480.00 dr = 680.00 eta = 1.20 eta1 = 1.11 eta2 = 1.31 eta' = 1.21 deta = 0.20 iphi = 0 dphi = 0.10
+old z/dz: 5293.11 0.00
+new z/dz: 5445.49 1369.02 2.88 % diff
+old r/dr: 3480.00 680.00
+new r/dr: 3480.00 680.00 -0.00 % diff
+old volume: 338967904.00
+new volume: 318307008.00 -6.10 % diff iphi = 0 dphi = 0.10
+old D5+D4 volume: 275866061.60
+new D5+D4 volume: 297919392.00 1.41 % diff iphi = 14 dphi = 0.10Id4 = 8 modType = 6050408phi = -1.72 phi2 = 1.42
+   module =   14    sample = 2  section = 2  tower = 10
+CUTOUT CELL VOLUME UPDATE
+old volume: 11863876.00
+ iphi = 34 phi = 3.39 phi2 = -2.90
+ Mod# = 35 module = 34 tower = 11
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 3574.50 3738.78
+2400.00 2500.00 3574.50 3738.78
+2500.00 2600.00 3574.50 3738.78
+ >> Cell Volume is 11863876.30
+ *** rowVolume = 3793212.15 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 rowVolume = 3793212.15 oldrv = 3793212.15 irow = 0 tower = 11
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 changed dz ?-100.00
+ *** rowVolume = 2465587.90 volumeInRow = 2465587.90 % = -35.00
+ *** rowVolume = 2465587.90 volumeInRow = 2465587.90 % = -35.00
+ *** rowVolume = 3954625.43 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 rowVolume = 3954625.43 oldrv = 3954625.43 irow = 1 tower = 11
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 changed dz ?-100.00
+ *** rowVolume = 3954625.43 volumeInRow = 3954625.43 % = 0.00
+ *** rowVolume = 3954625.43 volumeInRow = 3954625.43 % = 0.00
+ *** rowVolume = 4116038.72 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 rowVolume = 4116038.72 oldrv = 4116038.72 irow = 2 tower = 11
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 changed dz ?-100.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+
+ total volume = 10536252.00 cell_dim xCheck ( 11863876.30 ) -11.19 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 32955212.00
+ iphi = 34 phi = 3.39 phi2 = -2.90
+ Mod# = 35 module = 34 tower = 12
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 3738.78 4195.12
+2400.00 2500.00 3738.78 4195.12
+2500.00 2600.00 3738.78 4195.12
+ >> Cell Volume is 32955211.95
+ *** rowVolume = 10536700.42 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2400.00 rmin = 2300.00 rowVolume = 10536700.42 oldrv = 10536700.42 irow = 0 tower = 12
+ *** 12 rowVolume = 9693764.39 volumeInRow = 842936.03 % = -92.00
+deltaz = 419.83 rmax = 2400.00 rmin = 2300.00 changed dz ?-92.00
+ *** rowVolume = 6300946.85 volumeInRow = 7143882.89 % = -32.20
+ *** rowVolume = 6300946.85 volumeInRow = 7143882.89 % = -32.20
+ *** rowVolume = 10985070.65 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2500.00 rmin = 2400.00 rowVolume = 10985070.65 oldrv = 10985070.65 irow = 1 tower = 12
+ *** 12 rowVolume = 10106265.00 volumeInRow = 878805.65 % = -92.00
+deltaz = 419.83 rmax = 2500.00 rmin = 2400.00 changed dz ?-92.00
+ *** rowVolume = 10106265.00 volumeInRow = 10985070.65 % = 0.00
+ *** rowVolume = 10106265.00 volumeInRow = 10985070.65 % = 0.00
+ *** rowVolume = 11433440.88 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2600.00 rmin = 2500.00 rowVolume = 11433440.88 oldrv = 11433440.88 irow = 2 tower = 12
+ *** 12 rowVolume = 10518765.61 volumeInRow = 914675.27 % = -92.00
+deltaz = 419.83 rmax = 2600.00 rmin = 2500.00 changed dz ?-92.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+
+ total volume = 29562394.00 cell_dim xCheck ( 32955211.95 ) -10.30 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 63274008.00
+ iphi = 34 phi = 3.39 phi2 = -2.90
+ Mod# = 35 module = 34 tower = 15
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 5253.83 6130.00
+2400.00 2500.00 5253.83 6130.00
+2500.00 2600.00 5253.83 6130.00
+ >> Cell Volume is 63274006.95
+ *** rowVolume = 20230464.81 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2400.00 rmin = 2300.00 rowVolume = 20230464.81 oldrv = 20230464.81 irow = 0 tower = 15
+ *** 15 rowVolume = 6743488.27 volumeInRow = 13486976.54diff = -33.33
+deltaz = 292.06 rmax = 2400.00 rmin = 2300.00 changed dz ?-33.33
+ *** rowVolume = 6729272.22 volumeInRow = 20216248.76 % = -0.07
+ *** rowVolume = 6729272.22 volumeInRow = 20216248.76 % = -0.07
+ *** rowVolume = 21091335.65 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2500.00 rmin = 2400.00 rowVolume = 21091335.65 oldrv = 21091335.65 irow = 1 tower = 15
+ *** 15 rowVolume = 7030445.22 volumeInRow = 14060890.43diff = -33.33
+deltaz = 292.06 rmax = 2500.00 rmin = 2400.00 changed dz ?-33.33
+ *** rowVolume = 7030445.22 volumeInRow = 21091335.65 % = -0.00
+ *** rowVolume = 7030445.22 volumeInRow = 21091335.65 % = -0.00
+ *** rowVolume = 21952206.49 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2600.00 rmin = 2500.00 rowVolume = 21952206.49 oldrv = 21952206.49 irow = 2 tower = 15
+ *** 15 rowVolume = 7317402.16 volumeInRow = 14634804.33diff = -33.33
+deltaz = 292.06 rmax = 2600.00 rmin = 2500.00 changed dz ?-33.33
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+
+ total volume = 63259792.00 cell_dim xCheck ( 63274006.95 ) -0.02 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 11863876.00
+ iphi = 35 phi = 3.49 phi2 = -2.80
+ Mod# = 36 module = 35 tower = 11
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 3574.50 3738.78
+2400.00 2500.00 3574.50 3738.78
+2500.00 2600.00 3574.50 3738.78
+ >> Cell Volume is 11863876.30
+ *** rowVolume = 3793212.15 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 rowVolume = 3793212.15 oldrv = 3793212.15 irow = 0 tower = 11
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 changed dz ?-100.00
+ *** rowVolume = 0.00 volumeInRow = 0.00 % = -100.00
+ *** rowVolume = 0.00 volumeInRow = 0.00 % = -100.00
+ *** rowVolume = 3954625.43 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 rowVolume = 3954625.43 oldrv = 3954625.43 irow = 1 tower = 11
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 changed dz ?-100.00
+ *** rowVolume = 2986145.74 volumeInRow = 2986145.74 % = -24.49
+ *** rowVolume = 2986145.74 volumeInRow = 2986145.74 % = -24.49
+ *** rowVolume = 4116038.72 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 rowVolume = 4116038.72 oldrv = 4116038.72 irow = 2 tower = 11
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 changed dz ?-100.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+
+ total volume = 7102184.50 cell_dim xCheck ( 11863876.30 ) -40.14 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 32955212.00
+ iphi = 35 phi = 3.49 phi2 = -2.80
+ Mod# = 36 module = 35 tower = 12
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 3738.78 4195.12
+2400.00 2500.00 3738.78 4195.12
+2500.00 2600.00 3738.78 4195.12
+ >> Cell Volume is 32955211.95
+ *** rowVolume = 10536700.42 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2400.00 rmin = 2300.00 rowVolume = 10536700.42 oldrv = 10536700.42 irow = 0 tower = 12
+ *** 12 rowVolume = 9693764.39 volumeInRow = 842936.03 % = -92.00
+deltaz = 419.83 rmax = 2400.00 rmin = 2300.00 changed dz ?-92.00
+ *** rowVolume = 0.00 volumeInRow = 842936.03 % = -92.00
+ *** rowVolume = 0.00 volumeInRow = 842936.03 % = -92.00
+ *** rowVolume = 10985070.65 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2500.00 rmin = 2400.00 rowVolume = 10985070.65 oldrv = 10985070.65 irow = 1 tower = 12
+ *** 12 rowVolume = 10106265.00 volumeInRow = 878805.65 % = -92.00
+deltaz = 419.83 rmax = 2500.00 rmin = 2400.00 changed dz ?-92.00
+ *** rowVolume = 7631261.33 volumeInRow = 8510066.98 % = -22.53
+ *** rowVolume = 7631261.33 volumeInRow = 8510066.98 % = -22.53
+ *** rowVolume = 11433440.88 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2600.00 rmin = 2500.00 rowVolume = 11433440.88 oldrv = 11433440.88 irow = 2 tower = 12
+ *** 12 rowVolume = 10518765.61 volumeInRow = 914675.27 % = -92.00
+deltaz = 419.83 rmax = 2600.00 rmin = 2500.00 changed dz ?-92.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+
+ total volume = 20786444.00 cell_dim xCheck ( 32955211.95 ) -36.93 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 63274008.00
+ iphi = 35 phi = 3.49 phi2 = -2.80
+ Mod# = 36 module = 35 tower = 15
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 5253.83 6130.00
+2400.00 2500.00 5253.83 6130.00
+2500.00 2600.00 5253.83 6130.00
+ >> Cell Volume is 63274006.95
+ *** rowVolume = 20230464.81 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2400.00 rmin = 2300.00 rowVolume = 20230464.81 oldrv = 20230464.81 irow = 0 tower = 15
+ *** 15 rowVolume = 6743488.27 volumeInRow = 13486976.54diff = -33.33
+deltaz = 292.06 rmax = 2400.00 rmin = 2300.00 changed dz ?-33.33
+ *** rowVolume = 0.00 volumeInRow = 13486976.54 % = -33.33
+ *** rowVolume = 0.00 volumeInRow = 13486976.54 % = -33.33
+ *** rowVolume = 21091335.65 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2500.00 rmin = 2400.00 rowVolume = 21091335.65 oldrv = 21091335.65 irow = 1 tower = 15
+ *** 15 rowVolume = 7030445.22 volumeInRow = 14060890.43diff = -33.33
+deltaz = 292.06 rmax = 2500.00 rmin = 2400.00 changed dz ?-33.33
+ *** rowVolume = 7030445.22 volumeInRow = 21091335.65 % = -0.00
+ *** rowVolume = 7030445.22 volumeInRow = 21091335.65 % = -0.00
+ *** rowVolume = 21952206.49 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2600.00 rmin = 2500.00 rowVolume = 21952206.49 oldrv = 21952206.49 irow = 2 tower = 15
+ *** 15 rowVolume = 7317402.16 volumeInRow = 14634804.33diff = -33.33
+deltaz = 292.06 rmax = 2600.00 rmin = 2500.00 changed dz ?-33.33
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+
+ total volume = 56530520.00 cell_dim xCheck ( 63274006.95 ) -10.66 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 11863876.00
+ iphi = 36 phi = 3.58 phi2 = -2.70
+ Mod# = 37 module = 36 tower = 11
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 3574.50 3738.78
+2400.00 2500.00 3574.50 3738.78
+2500.00 2600.00 3574.50 3738.78
+ >> Cell Volume is 11863876.30
+ *** rowVolume = 3793212.15 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 rowVolume = 3793212.15 oldrv = 3793212.15 irow = 0 tower = 11
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 changed dz ?-100.00
+ *** rowVolume = 2859835.39 volumeInRow = 2859835.39 % = -24.61
+ *** rowVolume = 2859835.39 volumeInRow = 2859835.39 % = -24.61
+ *** rowVolume = 3954625.43 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 rowVolume = 3954625.43 oldrv = 3954625.43 irow = 1 tower = 11
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 changed dz ?-100.00
+ *** rowVolume = 3709601.77 volumeInRow = 3709601.77 % = -6.20
+ *** rowVolume = 3709601.77 volumeInRow = 3709601.77 % = -6.20
+ *** rowVolume = 4116038.72 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 rowVolume = 4116038.72 oldrv = 4116038.72 irow = 2 tower = 11
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 changed dz ?-100.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+
+ total volume = 10685476.00 cell_dim xCheck ( 11863876.30 ) -9.93 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 32955212.00
+ iphi = 36 phi = 3.58 phi2 = -2.70
+ Mod# = 37 module = 36 tower = 12
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 3738.78 4195.12
+2400.00 2500.00 3738.78 4195.12
+2500.00 2600.00 3738.78 4195.12
+ >> Cell Volume is 32955211.95
+ *** rowVolume = 10536700.42 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2400.00 rmin = 2300.00 rowVolume = 10536700.42 oldrv = 10536700.42 irow = 0 tower = 12
+ *** 12 rowVolume = 9693764.39 volumeInRow = 842936.03 % = -92.00
+deltaz = 419.83 rmax = 2400.00 rmin = 2300.00 changed dz ?-92.00
+ *** rowVolume = 7308468.23 volumeInRow = 8151404.26 % = -22.64
+ *** rowVolume = 7308468.23 volumeInRow = 8151404.26 % = -22.64
+ *** rowVolume = 10985070.65 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2500.00 rmin = 2400.00 rowVolume = 10985070.65 oldrv = 10985070.65 irow = 1 tower = 12
+ *** 12 rowVolume = 10106265.00 volumeInRow = 878805.65 % = -92.00
+deltaz = 419.83 rmax = 2500.00 rmin = 2400.00 changed dz ?-92.00
+ *** rowVolume = 9480093.41 volumeInRow = 10358899.07 % = -5.70
+ *** rowVolume = 9480093.41 volumeInRow = 10358899.07 % = -5.70
+ *** rowVolume = 11433440.88 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2600.00 rmin = 2500.00 rowVolume = 11433440.88 oldrv = 11433440.88 irow = 2 tower = 12
+ *** 12 rowVolume = 10518765.61 volumeInRow = 914675.27 % = -92.00
+deltaz = 419.83 rmax = 2600.00 rmin = 2500.00 changed dz ?-92.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+
+ total volume = 29943744.00 cell_dim xCheck ( 32955211.95 ) -9.14 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 63274008.00
+ iphi = 36 phi = 3.58 phi2 = -2.70
+ Mod# = 37 module = 36 tower = 15
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 5253.83 6130.00
+2400.00 2500.00 5253.83 6130.00
+2500.00 2600.00 5253.83 6130.00
+ >> Cell Volume is 63274006.95
+ *** rowVolume = 20230464.81 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2400.00 rmin = 2300.00 rowVolume = 20230464.81 oldrv = 20230464.81 irow = 0 tower = 15
+ *** 15 rowVolume = 6743488.27 volumeInRow = 13486976.54diff = -33.33
+deltaz = 292.06 rmax = 2400.00 rmin = 2300.00 changed dz ?-33.33
+ *** rowVolume = 0.00 volumeInRow = 13486976.54 % = -33.33
+ *** rowVolume = 0.00 volumeInRow = 13486976.54 % = -33.33
+ *** rowVolume = 21091335.65 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2500.00 rmin = 2400.00 rowVolume = 21091335.65 oldrv = 21091335.65 irow = 1 tower = 15
+ *** 15 rowVolume = 7030445.22 volumeInRow = 14060890.43diff = -33.33
+deltaz = 292.06 rmax = 2500.00 rmin = 2400.00 changed dz ?-33.33
+ *** rowVolume = 0.00 volumeInRow = 14060890.43 % = -33.33
+ *** rowVolume = 0.00 volumeInRow = 14060890.43 % = -33.33
+ *** rowVolume = 21952206.49 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2600.00 rmin = 2500.00 rowVolume = 21952206.49 oldrv = 21952206.49 irow = 2 tower = 15
+ *** 15 rowVolume = 7317402.16 volumeInRow = 14634804.33diff = -33.33
+deltaz = 292.06 rmax = 2600.00 rmin = 2500.00 changed dz ?-33.33
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+
+ total volume = 49500072.00 cell_dim xCheck ( 63274006.95 ) -21.77 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 11863876.00
+ iphi = 59 phi = 5.84 phi2 = -0.44
+ Mod# = 60 module = 59 tower = 11
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 3574.50 3738.78
+2400.00 2500.00 3574.50 3738.78
+2500.00 2600.00 3574.50 3738.78
+ >> Cell Volume is 11863876.30
+ *** rowVolume = 3793212.15 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 rowVolume = 3793212.15 oldrv = 3793212.15 irow = 0 tower = 11
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 changed dz ?-100.00
+ *** rowVolume = 2859835.39 volumeInRow = 2859835.39 % = -24.61
+ *** rowVolume = 2859835.39 volumeInRow = 2859835.39 % = -24.61
+ *** rowVolume = 3954625.43 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 rowVolume = 3954625.43 oldrv = 3954625.43 irow = 1 tower = 11
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 changed dz ?-100.00
+ *** rowVolume = 3709601.77 volumeInRow = 3709601.77 % = -6.20
+ *** rowVolume = 3709601.77 volumeInRow = 3709601.77 % = -6.20
+ *** rowVolume = 4116038.72 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 rowVolume = 4116038.72 oldrv = 4116038.72 irow = 2 tower = 11
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 changed dz ?-100.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+
+ total volume = 10685476.00 cell_dim xCheck ( 11863876.30 ) -9.93 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 32955212.00
+ iphi = 59 phi = 5.84 phi2 = -0.44
+ Mod# = 60 module = 59 tower = 12
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 3738.78 4195.12
+2400.00 2500.00 3738.78 4195.12
+2500.00 2600.00 3738.78 4195.12
+ >> Cell Volume is 32955211.95
+ *** rowVolume = 10536700.42 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2400.00 rmin = 2300.00 rowVolume = 10536700.42 oldrv = 10536700.42 irow = 0 tower = 12
+ *** 12 rowVolume = 9693764.39 volumeInRow = 842936.03 % = -92.00
+deltaz = 419.83 rmax = 2400.00 rmin = 2300.00 changed dz ?-92.00
+ *** rowVolume = 7308468.23 volumeInRow = 8151404.26 % = -22.64
+ *** rowVolume = 7308468.23 volumeInRow = 8151404.26 % = -22.64
+ *** rowVolume = 10985070.65 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2500.00 rmin = 2400.00 rowVolume = 10985070.65 oldrv = 10985070.65 irow = 1 tower = 12
+ *** 12 rowVolume = 10106265.00 volumeInRow = 878805.65 % = -92.00
+deltaz = 419.83 rmax = 2500.00 rmin = 2400.00 changed dz ?-92.00
+ *** rowVolume = 9480093.41 volumeInRow = 10358899.07 % = -5.70
+ *** rowVolume = 9480093.41 volumeInRow = 10358899.07 % = -5.70
+ *** rowVolume = 11433440.88 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2600.00 rmin = 2500.00 rowVolume = 11433440.88 oldrv = 11433440.88 irow = 2 tower = 12
+ *** 12 rowVolume = 10518765.61 volumeInRow = 914675.27 % = -92.00
+deltaz = 419.83 rmax = 2600.00 rmin = 2500.00 changed dz ?-92.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+
+ total volume = 29943744.00 cell_dim xCheck ( 32955211.95 ) -9.14 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 63274008.00
+ iphi = 59 phi = 5.84 phi2 = -0.44
+ Mod# = 60 module = 59 tower = 15
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 5253.83 6130.00
+2400.00 2500.00 5253.83 6130.00
+2500.00 2600.00 5253.83 6130.00
+ >> Cell Volume is 63274006.95
+ *** rowVolume = 20230464.81 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2400.00 rmin = 2300.00 rowVolume = 20230464.81 oldrv = 20230464.81 irow = 0 tower = 15
+ *** 15 rowVolume = 6743488.27 volumeInRow = 13486976.54diff = -33.33
+deltaz = 292.06 rmax = 2400.00 rmin = 2300.00 changed dz ?-33.33
+ *** rowVolume = 0.00 volumeInRow = 13486976.54 % = -33.33
+ *** rowVolume = 0.00 volumeInRow = 13486976.54 % = -33.33
+ *** rowVolume = 21091335.65 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2500.00 rmin = 2400.00 rowVolume = 21091335.65 oldrv = 21091335.65 irow = 1 tower = 15
+ *** 15 rowVolume = 7030445.22 volumeInRow = 14060890.43diff = -33.33
+deltaz = 292.06 rmax = 2500.00 rmin = 2400.00 changed dz ?-33.33
+ *** rowVolume = 0.00 volumeInRow = 14060890.43 % = -33.33
+ *** rowVolume = 0.00 volumeInRow = 14060890.43 % = -33.33
+ *** rowVolume = 21952206.49 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2600.00 rmin = 2500.00 rowVolume = 21952206.49 oldrv = 21952206.49 irow = 2 tower = 15
+ *** 15 rowVolume = 7317402.16 volumeInRow = 14634804.33diff = -33.33
+deltaz = 292.06 rmax = 2600.00 rmin = 2500.00 changed dz ?-33.33
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+
+ total volume = 49500072.00 cell_dim xCheck ( 63274006.95 ) -21.77 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 11863876.00
+ iphi = 60 phi = 5.94 phi2 = -0.34
+ Mod# = 61 module = 60 tower = 11
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 3574.50 3738.78
+2400.00 2500.00 3574.50 3738.78
+2500.00 2600.00 3574.50 3738.78
+ >> Cell Volume is 11863876.30
+ *** rowVolume = 3793212.15 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 rowVolume = 3793212.15 oldrv = 3793212.15 irow = 0 tower = 11
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 changed dz ?-100.00
+ *** rowVolume = 0.00 volumeInRow = 0.00 % = -100.00
+ *** rowVolume = 0.00 volumeInRow = 0.00 % = -100.00
+ *** rowVolume = 3954625.43 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 rowVolume = 3954625.43 oldrv = 3954625.43 irow = 1 tower = 11
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 changed dz ?-100.00
+ *** rowVolume = 2986145.74 volumeInRow = 2986145.74 % = -24.49
+ *** rowVolume = 2986145.74 volumeInRow = 2986145.74 % = -24.49
+ *** rowVolume = 4116038.72 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 rowVolume = 4116038.72 oldrv = 4116038.72 irow = 2 tower = 11
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 changed dz ?-100.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+
+ total volume = 7102184.50 cell_dim xCheck ( 11863876.30 ) -40.14 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 32955212.00
+ iphi = 60 phi = 5.94 phi2 = -0.34
+ Mod# = 61 module = 60 tower = 12
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 3738.78 4195.12
+2400.00 2500.00 3738.78 4195.12
+2500.00 2600.00 3738.78 4195.12
+ >> Cell Volume is 32955211.95
+ *** rowVolume = 10536700.42 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2400.00 rmin = 2300.00 rowVolume = 10536700.42 oldrv = 10536700.42 irow = 0 tower = 12
+ *** 12 rowVolume = 9693764.39 volumeInRow = 842936.03 % = -92.00
+deltaz = 419.83 rmax = 2400.00 rmin = 2300.00 changed dz ?-92.00
+ *** rowVolume = 0.00 volumeInRow = 842936.03 % = -92.00
+ *** rowVolume = 0.00 volumeInRow = 842936.03 % = -92.00
+ *** rowVolume = 10985070.65 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2500.00 rmin = 2400.00 rowVolume = 10985070.65 oldrv = 10985070.65 irow = 1 tower = 12
+ *** 12 rowVolume = 10106265.00 volumeInRow = 878805.65 % = -92.00
+deltaz = 419.83 rmax = 2500.00 rmin = 2400.00 changed dz ?-92.00
+ *** rowVolume = 7631261.33 volumeInRow = 8510066.98 % = -22.53
+ *** rowVolume = 7631261.33 volumeInRow = 8510066.98 % = -22.53
+ *** rowVolume = 11433440.88 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2600.00 rmin = 2500.00 rowVolume = 11433440.88 oldrv = 11433440.88 irow = 2 tower = 12
+ *** 12 rowVolume = 10518765.61 volumeInRow = 914675.27 % = -92.00
+deltaz = 419.83 rmax = 2600.00 rmin = 2500.00 changed dz ?-92.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+
+ total volume = 20786444.00 cell_dim xCheck ( 32955211.95 ) -36.93 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 63274008.00
+ iphi = 60 phi = 5.94 phi2 = -0.34
+ Mod# = 61 module = 60 tower = 15
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 5253.83 6130.00
+2400.00 2500.00 5253.83 6130.00
+2500.00 2600.00 5253.83 6130.00
+ >> Cell Volume is 63274006.95
+ *** rowVolume = 20230464.81 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2400.00 rmin = 2300.00 rowVolume = 20230464.81 oldrv = 20230464.81 irow = 0 tower = 15
+ *** 15 rowVolume = 6743488.27 volumeInRow = 13486976.54diff = -33.33
+deltaz = 292.06 rmax = 2400.00 rmin = 2300.00 changed dz ?-33.33
+ *** rowVolume = 0.00 volumeInRow = 13486976.54 % = -33.33
+ *** rowVolume = 0.00 volumeInRow = 13486976.54 % = -33.33
+ *** rowVolume = 21091335.65 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2500.00 rmin = 2400.00 rowVolume = 21091335.65 oldrv = 21091335.65 irow = 1 tower = 15
+ *** 15 rowVolume = 7030445.22 volumeInRow = 14060890.43diff = -33.33
+deltaz = 292.06 rmax = 2500.00 rmin = 2400.00 changed dz ?-33.33
+ *** rowVolume = 7030445.22 volumeInRow = 21091335.65 % = -0.00
+ *** rowVolume = 7030445.22 volumeInRow = 21091335.65 % = -0.00
+ *** rowVolume = 21952206.49 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2600.00 rmin = 2500.00 rowVolume = 21952206.49 oldrv = 21952206.49 irow = 2 tower = 15
+ *** 15 rowVolume = 7317402.16 volumeInRow = 14634804.33diff = -33.33
+deltaz = 292.06 rmax = 2600.00 rmin = 2500.00 changed dz ?-33.33
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+
+ total volume = 56530520.00 cell_dim xCheck ( 63274006.95 ) -10.66 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 11863876.00
+ iphi = 61 phi = 6.04 phi2 = -0.25
+ Mod# = 62 module = 61 tower = 11
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 3574.50 3738.78
+2400.00 2500.00 3574.50 3738.78
+2500.00 2600.00 3574.50 3738.78
+ >> Cell Volume is 11863876.30
+ *** rowVolume = 3793212.15 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 rowVolume = 3793212.15 oldrv = 3793212.15 irow = 0 tower = 11
+deltaz = 164.28 rmax = 2400.00 rmin = 2300.00 changed dz ?-100.00
+ *** rowVolume = 2465587.90 volumeInRow = 2465587.90 % = -35.00
+ *** rowVolume = 2465587.90 volumeInRow = 2465587.90 % = -35.00
+ *** rowVolume = 3954625.43 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 rowVolume = 3954625.43 oldrv = 3954625.43 irow = 1 tower = 11
+deltaz = 164.28 rmax = 2500.00 rmin = 2400.00 changed dz ?-100.00
+ *** rowVolume = 3954625.43 volumeInRow = 3954625.43 % = 0.00
+ *** rowVolume = 3954625.43 volumeInRow = 3954625.43 % = 0.00
+ *** rowVolume = 4116038.72 volumeInRow = 0.00
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 rowVolume = 4116038.72 oldrv = 4116038.72 irow = 2 tower = 11
+deltaz = 164.28 rmax = 2600.00 rmin = 2500.00 changed dz ?-100.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+ *** rowVolume = 4116038.72 volumeInRow = 4116038.72 % = 0.00
+
+ total volume = 10536252.00 cell_dim xCheck ( 11863876.30 ) -11.19 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 32955212.00
+ iphi = 61 phi = 6.04 phi2 = -0.25
+ Mod# = 62 module = 61 tower = 12
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 3738.78 4195.12
+2400.00 2500.00 3738.78 4195.12
+2500.00 2600.00 3738.78 4195.12
+ >> Cell Volume is 32955211.95
+ *** rowVolume = 10536700.42 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2400.00 rmin = 2300.00 rowVolume = 10536700.42 oldrv = 10536700.42 irow = 0 tower = 12
+ *** 12 rowVolume = 9693764.39 volumeInRow = 842936.03 % = -92.00
+deltaz = 419.83 rmax = 2400.00 rmin = 2300.00 changed dz ?-92.00
+ *** rowVolume = 6300946.85 volumeInRow = 7143882.89 % = -32.20
+ *** rowVolume = 6300946.85 volumeInRow = 7143882.89 % = -32.20
+ *** rowVolume = 10985070.65 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2500.00 rmin = 2400.00 rowVolume = 10985070.65 oldrv = 10985070.65 irow = 1 tower = 12
+ *** 12 rowVolume = 10106265.00 volumeInRow = 878805.65 % = -92.00
+deltaz = 419.83 rmax = 2500.00 rmin = 2400.00 changed dz ?-92.00
+ *** rowVolume = 10106265.00 volumeInRow = 10985070.65 % = 0.00
+ *** rowVolume = 10106265.00 volumeInRow = 10985070.65 % = 0.00
+ *** rowVolume = 11433440.88 volumeInRow = 0.00
+deltaz = 456.34 rmax = 2600.00 rmin = 2500.00 rowVolume = 11433440.88 oldrv = 11433440.88 irow = 2 tower = 12
+ *** 12 rowVolume = 10518765.61 volumeInRow = 914675.27 % = -92.00
+deltaz = 419.83 rmax = 2600.00 rmin = 2500.00 changed dz ?-92.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+ *** rowVolume = 10518765.61 volumeInRow = 11433440.88 % = 0.00
+
+ total volume = 29562394.00 cell_dim xCheck ( 32955211.95 ) -10.30 % diff
+-----------------------------------------------
+CUTOUT CELL VOLUME UPDATE
+old volume: 63274008.00
+ iphi = 61 phi = 6.04 phi2 = -0.25
+ Mod# = 62 module = 61 tower = 15
+sample = 0 A = 1 BC = 0 D = 0 ---------------------
+ >> Cell contains 3 rows
+2300.00 2400.00 5253.83 6130.00
+2400.00 2500.00 5253.83 6130.00
+2500.00 2600.00 5253.83 6130.00
+ >> Cell Volume is 63274006.95
+ *** rowVolume = 20230464.81 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2400.00 rmin = 2300.00 rowVolume = 20230464.81 oldrv = 20230464.81 irow = 0 tower = 15
+ *** 15 rowVolume = 6743488.27 volumeInRow = 13486976.54diff = -33.33
+deltaz = 292.06 rmax = 2400.00 rmin = 2300.00 changed dz ?-33.33
+ *** rowVolume = 6729272.22 volumeInRow = 20216248.76 % = -0.07
+ *** rowVolume = 6729272.22 volumeInRow = 20216248.76 % = -0.07
+ *** rowVolume = 21091335.65 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2500.00 rmin = 2400.00 rowVolume = 21091335.65 oldrv = 21091335.65 irow = 1 tower = 15
+ *** 15 rowVolume = 7030445.22 volumeInRow = 14060890.43diff = -33.33
+deltaz = 292.06 rmax = 2500.00 rmin = 2400.00 changed dz ?-33.33
+ *** rowVolume = 7030445.22 volumeInRow = 21091335.65 % = -0.00
+ *** rowVolume = 7030445.22 volumeInRow = 21091335.65 % = -0.00
+ *** rowVolume = 21952206.49 volumeInRow = 0.00
+deltaz = 876.17 rmax = 2600.00 rmin = 2500.00 rowVolume = 21952206.49 oldrv = 21952206.49 irow = 2 tower = 15
+ *** 15 rowVolume = 7317402.16 volumeInRow = 14634804.33diff = -33.33
+deltaz = 292.06 rmax = 2600.00 rmin = 2500.00 changed dz ?-33.33
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+ *** rowVolume = 7317402.16 volumeInRow = 21952206.49 % = -0.00
+
+ total volume = 63259792.00 cell_dim xCheck ( 63274006.95 ) -0.02 % diff
+-----------------------------------------------
+new Tile CaloDetDescriptor
+ index -15
+ calo_sample 15
+ calo_sign -1
+ layer 1
+ is tile true
+ deta 0.1000
+ dphi 0.0982
+ n_eta 1
+ n_phi 64
+ calo_eta_min 0.9000
+ calo_eta_max 1.0000
+ calo_phi_min 0.0000
+ calo_phi_max 6.2832
+ calo_r_min 2990.0000
+ calo_r_max 3440.0000
+ calo_z_min 3454.3450
+ calo_z_max 3549.1951
+new Tile CaloDetDescriptor
+ index -16
+ calo_sample 16
+ calo_sign -1
+ layer 2
+ is tile true
+ deta 0.1000
+ dphi 0.0982
+ n_eta 1
+ n_phi 64
+ calo_eta_min 0.8000
+ calo_eta_max 0.9000
+ calo_phi_min 0.0000
+ calo_phi_max 6.2832
+ calo_r_min 3440.0000
+ calo_r_max 3820.0000
+ calo_z_min 3240.5000
+ calo_z_max 3549.5000
+new Tile CaloDetDescriptor
+ index -17
+ calo_sample 17
+ calo_sign -1
+ layer 3
+ is tile true
+ deta 0.1000
+ dphi 0.0982
+ n_eta 6
+ n_phi 64
+ calo_eta_min 1.0000
+ calo_eta_max 1.6000
+ calo_phi_min 0.0000
+ calo_phi_max 6.2832
+ calo_r_min 1465.0000
+ calo_r_max 2959.0000
+ calo_z_min 3523.0000
+ calo_z_max 3548.0000
+side/sec/mod/twr/samp=-1/3/0/9/1 rcen = 3215.00 dr = 450.00 eta = 0.95 eta1 = 0.91 eta2 = 1.01 eta' = 0.96 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -3564.92 0.00
+new z/dz: -3501.84 94.70 -1.77 % diff
+old r/dr: 3215.00 450.00
+new r/dr: 3215.00 450.00 -0.00 % diff
+old volume: 13461470.00
+new volume: 13461467.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/3/0/8/2 rcen = 3630.00 dr = 380.00 eta = 0.85 eta1 = 0.81 eta2 = 0.91 eta' = 0.86 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -3500.76 0.00
+new z/dz: -3395.00 309.00 -3.02 % diff
+old r/dr: 3630.00 380.00
+new r/dr: 3630.00 380.00 -0.00 % diff
+old volume: 46542480.00
+new volume: 41879128.00 -10.02 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/3/0/10/3 rcen = 2802.50 dr = 313.00 eta = 1.05 eta1 = 1.01 eta2 = 1.11 eta' = 1.06 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -3544.02 0.00
+new z/dz: -3542.00 12.00 -0.06 % diff do not change z/dz for BC cells in barrel
+old r/dr: 2802.50 313.00
+new r/dr: 2802.50 313.00 -0.00 % diff
+old volume: 1292800.00
+new volume: 1292796.38 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/3/0/11/3 rcen = 2475.50 dr = 341.00 eta = 1.15 eta1 = 1.11 eta2 = 1.21 eta' = 1.16 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: -3547.23 0.00
+new z/dz: -3542.00 12.00 -0.15 % diff do not change z/dz for BC cells in barrel
+old r/dr: 2475.50 341.00
+new r/dr: 2475.50 341.00 -0.00 % diff
+old volume: 1244110.00
+new volume: 1244106.25 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/3/0/13/3 rcen = 2066.00 dr = 478.00 eta = 1.30 eta1 = 1.21 eta2 = 1.41 eta' = 1.31 deta = 0.20 iphi = 0 dphi = 0.10
+old z/dz: -3539.03 0.00
+new z/dz: -3526.00 6.00 -0.37 % diff do not change z/dz for BC cells in barrel
+old r/dr: 2066.00 478.00
+new r/dr: 2066.00 478.00 -0.00 % diff
+old volume: 776240.00
+new volume: 776241.94 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=-1/3/0/15/3 rcen = 1646.00 dr = 362.00 eta = 1.50 eta1 = 1.41 eta2 = 1.61 eta' = 1.51 deta = 0.20 iphi = 0 dphi = 0.10
+old z/dz: -3535.00 0.00
+new z/dz: -3526.00 6.00 -0.25 % diff do not change z/dz for BC cells in barrel
+old r/dr: 1646.00 362.00
+new r/dr: 1646.00 362.00 -0.00 % diff
+old volume: 468360.00
+new volume: 468357.31 -0.00 % diff iphi = 0 dphi = 0.10
+D4 old z/dz: -3500.76 309.00
+D4 new z/dz: -3395.00 94.85 -3.02 % diff ps comm
+old D4 volume: 46542480.00
+new D4 volume: 12855130.00 -72.38 % diff iphi = 13 dphi = 0.10 phi = -1.82 phi2 = 1.33
+D4 old z/dz: -3500.76 309.00
+D4 new z/dz: -3395.00 94.85 -3.02 % diff ps comm
+old D4 volume: 46542480.00
+new D4 volume: 12855130.00 -72.38 % diff iphi = 14 dphi = 0.10 phi = -1.72 phi2 = 1.42
+D4 old z/dz: -3500.76 309.00
+D4 new z/dz: -3395.00 0.00 -3.02 % diff ps comm
+old D4 volume: 46542480.00
+new D4 volume: 0.00 -100.00 % diff iphi = 17 dphi = 0.10 phi = -1.42 phi2 = 1.72
+D4 old z/dz: -3500.76 309.00
+D4 new z/dz: -3395.00 94.85 -3.02 % diff ps comm
+old D4 volume: 46542480.00
+new D4 volume: 12855130.00 -72.38 % diff iphi = 18 dphi = 0.10 phi = -1.33 phi2 = 1.82
+new Tile CaloDetDescriptor
+ index 15
+ calo_sample 15
+ calo_sign 1
+ layer 1
+ is tile true
+ deta 0.1000
+ dphi 0.0982
+ n_eta 1
+ n_phi 64
+ calo_eta_min 0.9000
+ calo_eta_max 1.0000
+ calo_phi_min 0.0000
+ calo_phi_max 6.2832
+ calo_r_min 2990.0000
+ calo_r_max 3440.0000
+ calo_z_min 3464.3450
+ calo_z_max 3559.1951
+new Tile CaloDetDescriptor
+ index 16
+ calo_sample 16
+ calo_sign 1
+ layer 2
+ is tile true
+ deta 0.1000
+ dphi 0.0982
+ n_eta 1
+ n_phi 64
+ calo_eta_min 0.8000
+ calo_eta_max 0.9000
+ calo_phi_min 0.0000
+ calo_phi_max 6.2832
+ calo_r_min 3440.0000
+ calo_r_max 3820.0000
+ calo_z_min 3250.5000
+ calo_z_max 3559.5000
+new Tile CaloDetDescriptor
+ index 17
+ calo_sample 17
+ calo_sign 1
+ layer 3
+ is tile true
+ deta 0.1000
+ dphi 0.0982
+ n_eta 6
+ n_phi 64
+ calo_eta_min 1.0000
+ calo_eta_max 1.6000
+ calo_phi_min 0.0000
+ calo_phi_max 6.2832
+ calo_r_min 1465.0000
+ calo_r_max 2959.0000
+ calo_z_min 3533.0000
+ calo_z_max 3558.0000
+side/sec/mod/twr/samp=1/3/0/9/1 rcen = 3215.00 dr = 450.00 eta = 0.95 eta1 = 0.91 eta2 = 1.01 eta' = 0.96 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 3574.97 0.00
+new z/dz: 3511.84 94.70 -1.77 % diff
+old r/dr: 3215.00 450.00
+new r/dr: 3215.00 450.00 -0.00 % diff
+old volume: 13461470.00
+new volume: 13461467.00 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/3/0/8/2 rcen = 3630.00 dr = 380.00 eta = 0.85 eta1 = 0.81 eta2 = 0.91 eta' = 0.86 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 3510.81 0.00
+new z/dz: 3405.00 309.00 -3.01 % diff
+old r/dr: 3630.00 380.00
+new r/dr: 3630.00 380.00 -0.00 % diff
+old volume: 46542480.00
+new volume: 41879128.00 -10.02 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/3/0/10/3 rcen = 2802.50 dr = 313.00 eta = 1.05 eta1 = 1.01 eta2 = 1.11 eta' = 1.06 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 3554.08 0.00
+new z/dz: 3552.00 12.00 -0.06 % diff do not change z/dz for BC cells in barrel
+old r/dr: 2802.50 313.00
+new r/dr: 2802.50 313.00 -0.00 % diff
+old volume: 1292800.00
+new volume: 1292796.38 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/3/0/11/3 rcen = 2475.50 dr = 341.00 eta = 1.15 eta1 = 1.11 eta2 = 1.21 eta' = 1.16 deta = 0.10 iphi = 0 dphi = 0.10
+old z/dz: 3557.31 0.00
+new z/dz: 3552.00 12.00 -0.15 % diff do not change z/dz for BC cells in barrel
+old r/dr: 2475.50 341.00
+new r/dr: 2475.50 341.00 -0.00 % diff
+old volume: 1244110.00
+new volume: 1244106.25 -0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/3/0/13/3 rcen = 2066.00 dr = 478.00 eta = 1.30 eta1 = 1.21 eta2 = 1.41 eta' = 1.31 deta = 0.20 iphi = 0 dphi = 0.10
+old z/dz: 3549.13 0.00
+new z/dz: 3536.00 6.00 -0.37 % diff do not change z/dz for BC cells in barrel
+old r/dr: 2066.00 478.00
+new r/dr: 2066.00 478.00 -0.00 % diff
+old volume: 776240.00
+new volume: 776241.94 0.00 % diff iphi = 0 dphi = 0.10
+side/sec/mod/twr/samp=1/3/0/15/3 rcen = 1646.00 dr = 362.00 eta = 1.50 eta1 = 1.41 eta2 = 1.61 eta' = 1.51 deta = 0.20 iphi = 0 dphi = 0.10
+old z/dz: 3545.11 0.00
+new z/dz: 3536.00 6.00 -0.26 % diff do not change z/dz for BC cells in barrel
+old r/dr: 1646.00 362.00
+new r/dr: 1646.00 362.00 -0.00 % diff
+old volume: 468360.00
+new volume: 468357.31 -0.00 % diff iphi = 0 dphi = 0.10
+D4 old z/dz: 3510.81 309.00
+D4 new z/dz: 3405.00 94.85 -3.01 % diff ps comm
+old D4 volume: 46542480.00
+new D4 volume: 12855130.00 -72.38 % diff iphi = 13 dphi = 0.10 phi = -1.82 phi2 = 1.33
+D4 old z/dz: 3510.81 309.00
+D4 new z/dz: 3405.00 0.00 -3.01 % diff ps comm
+old D4 volume: 46542480.00
+new D4 volume: 0.00 -100.00 % diff iphi = 14 dphi = 0.10 phi = -1.72 phi2 = 1.42
+D4 old z/dz: 3510.81 309.00
+D4 new z/dz: 3405.00 94.85 -3.01 % diff ps comm
+old D4 volume: 46542480.00
+new D4 volume: 12855130.00 -72.38 % diff iphi = 17 dphi = 0.10 phi = -1.42 phi2 = 1.72
+D4 old z/dz: 3510.81 309.00
+D4 new z/dz: 3405.00 94.85 -3.01 % diff ps comm
+old D4 volume: 46542480.00
+new D4 volume: 12855130.00 -72.38 % diff iphi = 18 dphi = 0.10 phi = -1.33 phi2 = 1.82
