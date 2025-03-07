@@ -1,4 +1,4 @@
-from ROOT import TFile,TH1D,RDataFrame
+from ROOT import TFile,TH1D,RDataFrame,TGraphErrors
 import numpy as np
 from itertools import product
 
@@ -625,6 +625,28 @@ def np_to_histo(r, r_err, cell_edges = [], hname = "", htitle = "", plot_index =
     h.SetMarkerSize(h.GetMarkerSize()/5*3)
 
     return h
+
+def np_to_tgraph(x, x_err, y, y_err, gname = "", gtitle = "", plot_index = 0) :
+
+    print(x)
+    print(x_err)
+    print(y)
+    print(y_err)
+    g = TGraphErrors()
+    g.SetName(gname)
+    for i in range(len(x)) :
+        g.AddPointError(x[i], y[i], x_err[i], y_err[i])
+
+    g.SetTitle(gtitle)
+
+    SetStyleHnComp(g, index = plot_index)
+    g.GetXaxis().SetLabelSize(g.GetXaxis().GetLabelSize()/5*3)
+    g.SetMarkerSize(g.GetMarkerSize()/5*3)
+
+    print(g.GetN())
+
+    return g
+
 
 
 if __name__ == "__main__":

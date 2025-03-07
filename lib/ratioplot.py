@@ -315,6 +315,8 @@ def comparison_plot(name, * hists, legend_position = [], yrange = [], draw_optio
             exit("different number of histos and draw_options")
         else :
             draw_option = draw_options[0]
+
+    if hists[0].IsA().InheritsFrom("TGraph") : draw_option = "AP"
     hists[0].Draw(draw_option)
     hists[0].GetYaxis().SetRangeUser(0, hists[0].GetMaximum()*1.2)
     if len(yrange) != 0 :
@@ -323,6 +325,7 @@ def comparison_plot(name, * hists, legend_position = [], yrange = [], draw_optio
     for i in range(1, len(hists)) :
         draw_option = 'ep'
         if hists[i].IsA().InheritsFrom("TF1") : draw_option = "l"
+        if hists[i].IsA().InheritsFrom("TGraph") : draw_option = "P"
         if len(draw_options) :
             draw_option = draw_options[i]
         draw_option += ' same'

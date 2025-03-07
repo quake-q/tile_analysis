@@ -1,11 +1,35 @@
 from utils import *
+from tid import tid_with_error
 import os
 
-def get_tile_coordinate(cell, row, side = 0) :
+# r coordinates of the rows, starting from the bottom edge of row1 to top edge of row11
+r_rows = [2300., 2400., 2500., # row 1-3 with height of 100
+          2600., 2730., 2860., # row 4-6 with height of 130
+          2990., 3140., 3290., # row 7-9 with height of 150
+          3440., 3630., 3820., # row 10-11 with a height of 190
+          ]
+
+# the central r coordinate of each row
+r_rows_central = [2350., 2450., 2550.,
+                  2665., 2795., 2925.,
+                  3065., 3215., 3365.,
+                  3535., 3725.,
+                  ]
+
+def get_cell_row_coordinate(cell, row, side = 0) :
     """
+    This function gets the coordinates of a cell and row from the text from data/tile_coordinate.txt provided by Sasha.
     side: A: 0, C: 1
     A is the pos eta side
     """
+
+    # to-do:
+    # - D0 is symmetric around eta=0
+
+    # protection in case requested row is not present in the cell - otherwise wrong numbers will be returned
+    if not row in CELL_TILE_MAPPING[cell]['Rows'] :
+        exit("Row %i is not in cell %s" %(row, cell))
+
     # section == 1 if barrel, 2 if extended barrel
     # in CELL_TILE_MAPPING LB_EB==0 if LB, 1 if EB
     section = CELL_TILE_MAPPING[cell]["LB_EB"] + 1
@@ -61,14 +85,116 @@ def get_tile_coordinate(cell, row, side = 0) :
             cell_row_coordinates_str = l
             break
 
-        # now I need to convert cell_row_coordinates_str into usable numbers
-        # take the max z and min z and get the number of tiles
-        # partition the z range averagely according to the number of tiles in the row
-        # need to also calculate the corresponding r!!!
-        # T = sqrt(x^2 + y^2)
-        # T = sqrt(r^2 - z^2)
-        # r_n = sqrt(z_n^2 + T^2)
+    cell_row_coordinates = list(map(float, cell_row_coordinates_str.split(" ")))
+    if section > 1 and side == 1 : # this only needs to be done for section > 1. for section == 1, A/C sides are symmetric and the pos side coordinates is retrieved by default
+        z1 = abs(cell_row_coordinates[3])
+        z2 = abs(cell_row_coordinates[2])
+        cell_row_coordinates[2] = z1
+        cell_row_coordinates[3] = z2
 
-        # to-do:
-        # - need special treatment for neg eta: flip the sign and flip the order of the two z coordinates
-        # - D0 is symmetric around eta=0
+
+    return tuple(cell_row_coordinates)
+
+
+def z_lb() :
+    return 0., 2802.54
+
+def z_eb(side) :
+    if side == 0 :
+        return 3574.50,6130.00
+    else :
+        return 3564.50,6120.00
+
+def tmp(first_cell, last_cell) :
+    """
+    This function 
+    """
+    # find the first and last z and r coordinate
+    ra, rb, za, zb = get_tile_coordinate(first_cell, self.row_index, self.side)
+    r_1 = ra
+    r_n = rb
+    z_1 = za
+    ra, rb, za, zb = get_tile_coordinate(last_cell, self.row_index, self.side)
+    z_n = zb
+
+    gap = (z_n - z_1)/self.ntiles
+
+    start_with_tile = True
+    if start_with_tile :
+        coordinates = np.array(range(self.ntiles)) * gap
+    else :
+        (np.array(range(self.ntiles)) + 1.) * gap
+
+
+
+
+def coordinates_to_tids(r, z_coordinates) :
+    """
+    take the r and the array of z_coordinates for a row of tiles and converts to a list of TID (total ionising dose)
+    """
+    tid_with_error_list = []
+    for z in z_coordinates :
+        tid_with_error_list.append(tid_with_error(r, z))
+
+    tids = []
+    tid_errs = []
+
+    for te in tid_with_error_list :
+        tids.append(te[0])
+        tid_errs.append(te[1])
+
+    tids = np.array(tids)
+    tid_errs = np.array(tid_errs)
+
+    return tids, tid_errs
+
+
+
+def get_tile_coordinates(row, lb_eb = "") :
+    """
+    this returns the tile coordinates for a given row
+    can choose to do this for only lb or eb or both
+    """
+    z_coordinates = np.array([])
+    r = 0.
+
+    # need to calcualte the coordinates for LB and EB separately due to the transition area
+    if lb_eb == "LB" or lb_eb == "" :
+        # find the coordinates for LB
+        ntiles = row.__lb_eb_splitting__
+        z1, zn = z_lb()
+        row_with_additional_tile = False # todo: check boundary conditions
+        gap = (zn - z1)/((ntiles-1) if row_with_additional_tile else ntiles)
+
+        this_coords = np.array([])
+        start_with_tile = True # todo: check boundary conditions
+        if start_with_tile :
+            this_coords = np.array(range(ntiles)) * gap
+        else :
+            this_coords = (np.array(range(row.ntiles)) + 1.) * gap
+
+        r = r_rows_central[row.row_index - 1]
+
+        z_coordinates = np.concatenate((z_coordinates, this_coords))
+
+    if lb_eb == "EB" or lb_eb == "" :
+        # find the coordinates for EB
+        ntiles = row.ntiles - row.__lb_eb_splitting__
+
+        z1, zn = z_eb(row.side)
+        gap = (zn - z1)/ntiles # todo: check boundary conditions
+
+        this_coords = np.array([])
+        start_with_tile = True # todo: check boundary conditions
+        if start_with_tile :
+            this_coords = np.array(range(ntiles)) * gap
+        else :
+            this_coords = (np.array(range(row.ntiles)) + 1.) * gap
+
+        this_coords = this_coords + z1 # EB starts with z1
+
+        r = r_rows_central[row.row_index - 1]
+
+        z_coordinates = np.concatenate((z_coordinates, this_coords))
+
+    return r, z_coordinates

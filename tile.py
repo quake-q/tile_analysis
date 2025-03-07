@@ -343,6 +343,33 @@ def histogram_linear_fit_parameters(r, date0, date1, seg, sort_by_prod_idx = Tru
     plt.close()
 
 
+
+def plot_row_vs_z(row_index, date0, date1, side = 0, mod = []) :
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r1_d0 = row(rdf, row_index, side = side, do_select_data = True)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    r1_d1 = row(rdf, row_index, side = side, do_select_data = True)
+
+    r1_rel = r1_d1.i_rel(r1_d0)
+    #r1_rel.plot_mod(10)
+
+    # for m in range(64) :
+    #     r1_rel.plot_comparison(mod = [m], vs_z = True)
+    r1_rel.plot_comparison(vs_z = True)
+
+def plot_row_vs_d(row_index, date0, date1, side = 0, mod = []) :
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r1_d0 = row(rdf, row_index, side = side, do_select_data = True)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    r1_d1 = row(rdf, row_index, side = side, do_select_data = True)
+
+    r1_rel = r1_d1.i_rel(r1_d0)
+
+    r1_rel.plot_comparison(vs_d = True)
+
+
 if __name__ == "__main__":
     """
     code for testing the functions
@@ -398,7 +425,6 @@ if __name__ == "__main__":
     # compare_pmt_lr_for_row(1, DATES[0], DATES[13])
     # compare_pmt_lr_for_row(4, DATES[0], DATES[13])
 
-
     # compare_rows([1,4], DATES[0], DATES[13])
 
     # plot_rows_avg([1,2,3], DATES[0], DATES[13])
@@ -410,7 +436,10 @@ if __name__ == "__main__":
     # linear_fit_parameters(4, DATES[0], DATES[13], "EBA")
     # linear_fit_parameters(6, DATES[0], DATES[13], "EBA")
 
-    histogram_linear_fit_parameters(6, DATES[0], DATES[13], "EBA")
+    # histogram_linear_fit_parameters(6, DATES[0], DATES[13], "EBA") # this one puts the different p0/p1 parameters for the different rows into a histogram
+
+    plot_row_vs_z(1, DATES[0], DATES[13], side = 0)
+#    plot_row_vs_d(1, DATES[0], DATES[13], side = 0)
     
 ### 
 ###     p0a,e0a,p1a,e1a = slope_summary(4, DATES[0], DATES[13], "EB", side = 0)

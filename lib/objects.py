@@ -1,5 +1,6 @@
 from utils import * # ROW_CELLS,CELL_TILE_MAPPING,select_data,find_ntiles_in_row,find_ntiles_in_cell_row,special_module_mask,to_real_np,local_to_global
-from ROOT import TLine
+from tile_coordinate import *
+from ROOT import TLine,TH1D,TLatex
 import numpy as np
 
 
@@ -22,22 +23,24 @@ class row(object) :
     """
     A row object contains one single row, and all 64 modules.
     """
-    def __init__(self, df, index, pmt = "avg", cells = [], side = 0, mod = -1, dates = [], do_select_data = True) :
+    #### caveats: doesn't handle row 11 and 12!!! because cell D0 cross the pos and neg eta!!! 
+
+    def __init__(self, df, row_index, pmt = "avg", cells = [], side = 0, mod = -1, dates = [], do_select_data = True) :
         """
         df: ROOT.RDataFrame object. if do_select_data is set to True, selection of the row is applied internally in the constructor
-        index: row index, 1-11.
+        row_index: row index, 1-11.
         pmt: L, R or avg
         """
         self.df = df
         self.do_select_data = do_select_data
         self.dates = dates
         if self.do_select_data :
-            self.df = select_data(self.df, rows = [index], cell_families = cells, sides = ['A' if side == 0 else 'C'], do_remove_bad_status = True, do_remove_bad_runs = True, cutflow = True)
+            self.df = select_data(self.df, rows = [row_index], cell_families = cells, sides = ['A' if side == 0 else 'C'], do_remove_bad_status = True, do_remove_bad_runs = True, cutflow = True)
             #### self.df = remove_bad_status(self.df, dates = self.dates)
 
-        self.index = index
-        self.ntiles = find_ntiles_in_row(self.index, side)
-        self.cells = cells if len(cells) != 0 else ROW_CELLS[self.index]
+        self.row_index = row_index
+        self.ntiles = find_ntiles_in_row(self.row_index, side)
+        self.cells = cells if len(cells) != 0 else ROW_CELLS[self.row_index]
         self.cell_edges = []
         self.__lb_eb_splitting__ = 0
         acc_ind = 0
@@ -45,7 +48,7 @@ class row(object) :
             if CELL_TILE_MAPPING[c]["LB_EB"] == 1 and self.__lb_eb_splitting__ == 0 :
                 self.__lb_eb_splitting__ = acc_ind
             self.cell_edges.append([acc_ind + 1, c])
-            acc_ind += find_ntiles_in_cell_row(c, self.index, side)
+            acc_ind += find_ntiles_in_cell_row(c, self.row_index, side)
         self.pmt = pmt
         self.side = side
 
@@ -54,7 +57,7 @@ class row(object) :
         self.__inverted_mask__ = []# this mask is 1 for bad tiles, 0 for good tiles
         self.__mask__ = []# this mask is 0 for bad tiles, 1 for good tiles
         if self.__apply_plot_mask__ or self.__apply_mask__ :
-            self.__inverted_mask__ = special_module_mask(self.index, self.side)
+            self.__inverted_mask__ = special_module_mask(self.row_index, self.side)
             self.__mask__ = self.__inverted_mask__
             self.__mask__ = self.__mask__ - 1.
             self.__mask__ = -1. * self.__mask__
@@ -64,7 +67,7 @@ class row(object) :
         self.__verbose__ = False
 
 
-        self.hname = "h_row_" + str(index)
+        self.hname = "h_row_" + str(row_index)
         self.ytitle = "I/I_{0}" if self.__is_relative__ else "I"
 
         # converting df to numpy - tmp, to be deleted eventually
@@ -130,7 +133,7 @@ class row(object) :
                 amp_errs = np.sqrt( np.sum(amp_errs**2, axis = 0) ) / float(len(amp_errs))
 
                 # get only the first ntiles values
-                ntiles = find_ntiles_in_cell_row(c, self.index, side)
+                ntiles = find_ntiles_in_cell_row(c, self.row_index, side)
                 amps = amps[:ntiles]
                 amp_errs = amp_errs[:ntiles]
 
@@ -142,9 +145,9 @@ class row(object) :
                 
                 # fill the amps to the map
                 for i in range(ntiles) :
-                    self.amplitudes[m][local_to_global(c, self.index, i, self.side)] = amps[i]
-                    if self.__verbose__ : print(self.amplitudes[m][local_to_global(c, self.index, i, self.side)])
-                    self.errs[m][local_to_global(c, self.index, i, self.side)] = amp_errs[i]
+                    self.amplitudes[m][local_to_global(c, self.row_index, i, self.side)] = amps[i]
+                    if self.__verbose__ : print(self.amplitudes[m][local_to_global(c, self.row_index, i, self.side)])
+                    self.errs[m][local_to_global(c, self.row_index, i, self.side)] = amp_errs[i]
 
         print("This amps:")
         print(self.amplitudes)
@@ -246,17 +249,18 @@ class row(object) :
                     self.errs[m][i] = 0.
         return self
 
-    def plot_comparison(self, mod = [], rows_alt = {}, do_chi2_test = True) :
+
+    def plot_comparison(self, mod = [], rows_alt = {}, vs_z = False, vs_d = False, do_chi2_test = True) :
         """
         rows_alt: { naming used in legend : an alternative row object to be compared to the nominal }
         do_chi2_test: only support the comparison of the nominal with the first alternative histo!!!
         """
         __ntile_cap__ = 9999 # the cap that stores the number of tiles of the row in the comparison with the smallest number of tiles
 
-        mask = special_module_mask(self.index, self.side)
+        mask = special_module_mask(self.row_index, self.side)
         mask_alt = {}
         for key in rows_alt :
-            mask_alt[key] = special_module_mask(rows_alt[key].index, rows_alt[key].side)
+            mask_alt[key] = special_module_mask(rows_alt[key].row_index, rows_alt[key].side)
         for m in range(64) :
             if len(mod) != 0 and m not in mod : continue
             amps = self.amplitudes[m]
@@ -270,11 +274,20 @@ class row(object) :
             hname = self.hname+"_mod_"+mod_str + ('_a' if self.side == 0 else '_c') + "_irel" if self.__is_relative__ else ""
             htitle = self.ytitle + ' mod_' + mod_str + ';Tiles;' + self.ytitle
 
-            h = np_to_histo(amps, errs, self.cell_edges, hname, htitle)
+            h = 0
+            if vs_z :
+                r,z_coords = get_tile_coordinates(self)
+                h = np_to_tgraph(z_coords, np.zeros(self.ntiles), amps, errs, hname, htitle)
+            elif vs_d :
+                r,z_coords = get_tile_coordinates(self)
+                tids,tid_errs = coordinates_to_tids(r, z_coords)
+                h = np_to_tgraph(tids, tid_errs, amps, errs, hname, htitle)
+            else :
+                h = np_to_histo(amps, errs, self.cell_edges, hname, htitle)
             h.SetMaximum(1.2)
             hists = [h]
 
-            if self.__apply_plot_mask__ :
+            if False and self.__apply_plot_mask__ :
                 this_mask = np.multiply(self.amplitudes[m], mask[m])
                 this_mask_err = np.multiply(self.errs[m], mask[m])
                 hname = hname + "_mask"
@@ -285,6 +298,7 @@ class row(object) :
                 hmask.SetLineWidth(1)
                 hists.append(hmask)
 
+            # start to plot the alternative histograms to be compared to the nominal
             plot_index = 1
             for key,r in rows_alt.items() :
                 hname = r.hname+"_mod_"+mod_str + "_" + key.replace(" ", "_") + "_irel" if self.__is_relative__ else ""
@@ -341,9 +355,16 @@ class row(object) :
 
             c.SaveAs(hname+".pdf")
 
+            hists = []
+            del c,hists
+
 
 
     def get_module(self, mod, lb_eb = "") :
+        """
+        caveats! i'm losing the cell information here.
+        when splitting the LB/EB, i no longer know what at the starting and ending cells
+        """
         amps = self.amplitudes[mod]
         errs = self.errs[mod]
         if lb_eb == "LB" :
@@ -361,6 +382,11 @@ class row(object) :
         self.__apply_mask__ = True
         self.amplitudes = np.multiply(self.amplitudes, self.__mask__)
         self.errs = np.multiply(self.errs, self.__mask__)
+
+
+
+
+
 
 ###
 ###    """
