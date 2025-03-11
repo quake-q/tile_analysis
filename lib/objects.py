@@ -25,19 +25,12 @@ class row(object) :
     """
     #### caveats: doesn't handle row 11 and 12!!! because cell D0 cross the pos and neg eta!!! 
 
-    def __init__(self, df, row_index, pmt = "avg", cells = [], side = 0, mod = -1, dates = [], do_select_data = True) :
+    def __init__(self, df, row_index, pmt = "avg", cells = [], side = 0, modules = [], dates = [], do_select_data = True) :
         """
         df: ROOT.RDataFrame object. if do_select_data is set to True, selection of the row is applied internally in the constructor
         row_index: row index, 1-11.
         pmt: L, R or avg
         """
-        self.df = df
-        self.do_select_data = do_select_data
-        self.dates = dates
-        if self.do_select_data :
-            self.df = select_data(self.df, rows = [row_index], cell_families = cells, sides = ['A' if side == 0 else 'C'], do_remove_bad_status = True, do_remove_bad_runs = True, cutflow = True)
-            #### self.df = remove_bad_status(self.df, dates = self.dates)
-
         self.row_index = row_index
         self.ntiles = find_ntiles_in_row(self.row_index, side)
         self.cells = cells if len(cells) != 0 else ROW_CELLS[self.row_index]
@@ -51,6 +44,7 @@ class row(object) :
             acc_ind += find_ntiles_in_cell_row(c, self.row_index, side)
         self.pmt = pmt
         self.side = side
+        self.modules = range(64) if len(modules) == 0 else modules #### has to be 0-63. more natural to get the data stored in np array, e.g. self.amplitudes[0] is module_01
 
         self.__apply_mask__ = False
         self.__apply_plot_mask__ = True
@@ -76,6 +70,19 @@ class row(object) :
         elif self.pmt == 'R' : self.hname += '_pmtR'
         print(self.hname)
 
+        self.df = df
+        self.dates = dates
+        self.do_select_data = do_select_data
+
+        if df != 0 :
+            self.get_data_from_df(df)
+
+
+    def get_data_from_df(self, df) :
+        self.df = df
+        if self.do_select_data :
+            self.df = select_data(self.df, rows = [self.row_index], cell_families = self.cells, sides = ['A' if self.side == 0 else 'C'], do_remove_bad_status = True, do_remove_bad_runs = True, cutflow = True) ### by default reading all 64 modules
+
         # converting df to numpy - tmp, to be deleted eventually
         np_df = self.df.AsNumpy(columns=["PMT", "Module", "Cell", "Amplitudes", "LsCorr"])
         np_mods = np.array( [  int(m.c_str()[3:])-1 for m in np_df["Module"] ] ) # converting Module to int starting from 0
@@ -91,8 +98,7 @@ class row(object) :
         self.amplitudes = np.array( [ np.zeros(self.ntiles) ]*64 ) # full map initialise to 0
         self.errs = np.array( [ np.zeros(self.ntiles) ]*64 ) # full map initialise to 0
 
-        for m in range(64) :
-            if mod!= -1 and m!=mod : continue
+        for m in self.modules :
             # find the indices for module m
             IDX_MOD = np.where(np_mods == m)
             for c in self.cells :
@@ -138,8 +144,10 @@ class row(object) :
                 amps = np.average(amps, axis = 0)
                 amp_errs = np.sqrt( np.sum(amp_errs**2, axis = 0) ) / float(len(amp_errs))
 
-                # get only the first ntiles values
-                ntiles = find_ntiles_in_cell_row(c, self.row_index, side)
+                ### get only the first ntiles values.
+                ### This is needed because the original ROOT file has a fixed length of ~75 no matter the actual number of tiles.
+                ### so there will be ntiles real values and the rest are 0.s that are not needed
+                ntiles = find_ntiles_in_cell_row(c, self.row_index, self.side)
                 amps = amps[:ntiles]
                 amp_errs = amp_errs[:ntiles]
 
