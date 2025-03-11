@@ -648,6 +648,40 @@ def np_to_tgraph(x, x_err, y, y_err, gname = "", gtitle = "", plot_index = 0) :
     return g
 
 
+def np_to_plot(y, y_err, x = [], x_err = [], name = "", title = "", plot_index = 0) :
+    """
+    converts an np array to either a ROOT 1D hist or TGraphErrors.
+    if 1D hist, the array y will be used to create a histogram with len(y) bins
+    if non-empty x/x_err, will create a TGraphErrors.
+    """
+    h = 0
+    if len(x) == 0 and len(x_err) == 0 :
+        h = TH1D(name, name, len(y), 1, len(y)+1)
+        for b in range(len(y)) :
+            h.SetBinContent(b+1, y[b])
+            h.SetBinError(b+1, y_err[b])
+
+        h.SetTitle(title)
+        ### this part is not implemented in this new function yet. not dealing with the cell edges yet as not necessarily needed. only for cosmetics
+        ### for e in cell_edges :
+        ###     if e[0] < h.GetNbinsX() :
+        ###         h.GetXaxis().SetBinLabel(e[0], e[1])
+
+    else :
+        h = TGraphErrors()
+        h.SetName(name)
+        for i in range(len(x)) :
+            h.AddPointError(x[i], y[i], x_err[i], y_err[i])
+
+        h.SetTitle(title)
+
+
+    SetStyleHnComp(h, index = plot_index)
+    h.GetXaxis().SetLabelSize(h.GetXaxis().GetLabelSize()/5*3)
+    h.SetMarkerSize(h.GetMarkerSize()/5*3)
+        
+    return h
+
 
 if __name__ == "__main__":
     """

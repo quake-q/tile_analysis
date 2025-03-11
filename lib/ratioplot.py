@@ -303,6 +303,9 @@ def comparison_plot(name, * hists, legend_position = [], yrange = [], draw_optio
     # do not draw the hist title on the top
     gStyle.SetOptTitle(0)
 
+    #### need to be careful with potential memory leak here when calling this function multiple times: multiple canvases with the same name "c" will be created
+    ### could use different names here but will make the memory consumption large when calling this function many times
+    ### the best is to delete the created c object right after it was used and not needed anymore, after calling this function
     c = TCanvas("c", "canvas", 800, 600)
     c.SetMargin(0.15, 0.05, 0.16, 0.04)
 

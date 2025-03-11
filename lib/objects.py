@@ -52,8 +52,9 @@ class row(object) :
         self.pmt = pmt
         self.side = side
 
-        self.__apply_plot_mask__ = True
         self.__apply_mask__ = False
+        self.__apply_plot_mask__ = True
+
         self.__inverted_mask__ = []# this mask is 1 for bad tiles, 0 for good tiles
         self.__mask__ = []# this mask is 0 for bad tiles, 1 for good tiles
         if self.__apply_plot_mask__ or self.__apply_mask__ :
@@ -69,6 +70,11 @@ class row(object) :
 
         self.hname = "h_row_" + str(row_index)
         self.ytitle = "I/I_{0}" if self.__is_relative__ else "I"
+        if self.side == 0 : self.hname += '_a'
+        elif self.side == 1 : self.hname += '_c'
+        if self.pmt == 'L' : self.hname += '_pmtL'
+        elif self.pmt == 'R' : self.hname += '_pmtR'
+        print(self.hname)
 
         # converting df to numpy - tmp, to be deleted eventually
         np_df = self.df.AsNumpy(columns=["PMT", "Module", "Cell", "Amplitudes", "LsCorr"])
@@ -157,12 +163,13 @@ class row(object) :
     def __set_is_relative__(self) :
         self.__is_relative__ = True
         self.ytitle = "I/I_{0}"
+        self.hname += '_irel'
 
     def plot_mod(self, mod) :
         amps = self.amplitudes[mod]
         errs = self.errs[mod]
 
-        hname = self.hname+"_mod_"+str(mod+1) + "_irel" if self.__is_relative__ else ""
+        hname = self.hname+"_mod_"+str(mod+1)
         htitle = self.ytitle + ' mod_' + str(mod+1) + ';Tiles;' + self.ytitle
 
         h = np_to_histo(amps, errs, self.cell_edges, hname, htitle)
@@ -187,7 +194,7 @@ class row(object) :
             mod_str = str(m+1)
             if m < 9 : mod_str = "0" + mod_str
 
-            hname = self.hname+"_mod_"+mod_str + ('_a' if self.side == 0 else '_c') + "_irel" if self.__is_relative__ else ""
+            hname = self.hname+"_mod_"+mod_str
             htitle = self.ytitle + ' mod_' + mod_str + ';Tiles;' + self.ytitle
 
             h = np_to_histo(amps, errs, self.cell_edges, hname, htitle)
@@ -250,6 +257,149 @@ class row(object) :
         return self
 
 
+
+    def apply_mask(self) :
+        self.__apply_mask__ = True
+        self.amplitudes = np.multiply(self.amplitudes, self.__mask__)
+        self.errs = np.multiply(self.errs, self.__mask__)
+        self.__apply_plot_mask__ = False
+
+    def apply_plot_mask(self) :
+        self.__apply_plot_mask__ = True
+        self.__apply_mask__ = False
+
+    def get_mask_for_mod(self, mod, x, x_err, hname, htitle, plot_index = 0) :
+        """
+        get mask for a module
+        """
+        this_mask = np.multiply(self.amplitudes[mod], self.__inverted_mask__[mod]) # get amps for only the special module tiles, set other normal ones to 0
+        this_mask_err = np.multiply(self.errs[mod], self.__inverted_mask__[mod])
+        hname = hname + "_mask"
+        htitle = htitle.split(';')[0] + ' mask;' + htitle.split(';')[1] + ';' + htitle.split(';')[2]
+        hmask = np_to_plot(this_mask, this_mask_err, x, x_err, hname, htitle, plot_index = plot_index)
+        hmask.SetMarkerStyle(25)
+        hmask.SetMarkerSize(hmask.GetMarkerSize()*1.8)
+        hmask.SetLineWidth(1)
+        return hmask
+
+    def get_amplitude_plot_for_mod(self, mod, vs_z = False, vs_d = False, plot_index = 0, title_suffix = "") :
+        """
+        create histogram or TGraphErrors from the np array of amplitude for a single module
+        either just a row of amplitudes (hist) or vs. z coordinate or vs the dose
+        mod: the actual module number from 1-64
+        """
+        amps = self.amplitudes[mod]
+        errs = self.errs[mod]
+
+        # compose the name and tile of this output plot
+        mod_str = str(mod+1)
+        if mod < 9 : mod_str = "0" + mod_str
+
+        hname = self.hname + "_mod_"+mod_str + ("_vs_z" if vs_z else "") + ("_vs_d" if vs_d else "")
+        x_title = "Tiles"
+        if vs_z: x_title = "z [mm]"
+        if vs_d: x_title = "Total ionising dose [Gy/fb^{-1}]"
+        htitle = self.ytitle + ' mod_' + mod_str + ' ' + title_suffix + ';' + x_title + ';' + self.ytitle
+
+        x = []
+        x_err = []
+        if vs_z :
+            r,z_coords = get_tile_coordinates(self)
+            x = z_coords
+            x_err = np.zeros(self.ntiles)
+        elif vs_d :
+            r,z_coords = get_tile_coordinates(self)
+            tids,tid_errs = coordinates_to_tids(r, z_coords)
+            x = tids
+            x_err = tid_errs
+
+        h = np_to_plot(amps, errs, x, x_err, name = hname, title = htitle, plot_index = plot_index)
+        h.SetMaximum(1.2)
+        hists = [h]
+
+        ## adding the mask to the hist list
+        if self.__apply_plot_mask__ :
+            hists.append(self.get_mask_for_mod(mod, x, x_err, hname, htitle, plot_index))
+
+        print(hists)
+        for h in hists : print(h.GetName())
+
+        return hists
+
+    def plot_comparison_new(self, mod = [], rows_alt = {}, vs_z = False, vs_d = False, do_chi2_test = True) :
+        """
+        a new version of self.plot_comparison, now is hopefully better factorised and uses self.get_amplitude_plot_for_mod
+        rows_alt: { naming used in legend : an alternative row object to be compared to the nominal }
+        do_chi2_test: only support the comparison of the nominal with the first alternative histo!!!
+        """
+        for m in range(64) :
+            if len(mod) != 0 and m not in mod : continue
+            hists = self.get_amplitude_plot_for_mod(m, vs_z = vs_z, vs_d = vs_d) # this one already contains the mask plot if requested
+
+            # start to plot the alternative histograms to be compared to the nominal
+            plot_index = 1
+            for key,r in rows_alt.items() :
+                this_row_hists = r.get_amplitude_plot_for_mod(m, vs_z = vs_z, vs_d = vs_d, plot_index = plot_index, title_suffix = key)
+                for htmp in this_row_hists :
+                    hists.append(htmp)
+                plot_index += 1
+
+            c = comparison_plot(hists[0].GetName(), *hists) #, legend_position = [0.7,0.3,0.9,0.3+len(hists)*0.05])
+            c.cd()
+
+            # plot the cell edges as verticle lines.
+            # if plotting vs doses, can not draw cell edges as the points are reshuffled
+            if not vs_d :
+                l_mod = TLine()
+                l_mod.SetLineColor(1)
+                l_mod.SetLineStyle(9)
+                for e in self.cell_edges :
+                    x_line = e[0] # this is the actual tile index starting from 1
+                    if vs_z :
+                        r,z_coords = get_tile_coordinates(self)
+                        x_line = z_coords[e[0] - 1]
+                    l_mod.DrawLine(x_line, c.GetUymin(), x_line, c.GetUymax())
+
+            if do_chi2_test and len(hists) > ( 2 if self.__apply_plot_mask__ else 1 ) and hists[0].IsA().InheritsFrom("TH1") :
+                # only supports 2 plot comparison
+                # KS and chi2 tests can only be done for histograms
+                # get the two histograms to be compared
+                htmp0 = hists[0]
+                htmp1 = hists[( 2 if self.__apply_plot_mask__ else 1 )]
+                n_tile_0 = htmp0.GetNbinsX()
+                n_tile_1 = htmp1.GetNbinsX()
+                __ntile_cap__ = n_tile_0 if n_tile_0 < n_tile_1 else n_tile_1
+                ## brute force the two histograms to have the same number of bins, in case comparing e.g. A/C side with different number of tiles
+                hcmp0 = TH1D(htmp0.GetName()+"_tmp", htmp0.GetName()+"_tmp", __ntile_cap__, 0, __ntile_cap__)
+                hcmp1 = TH1D(htmp1.GetName()+"_tmp", htmp1.GetName()+"_tmp", __ntile_cap__, 0, __ntile_cap__)
+                # fill the data
+                for b in range(__ntile_cap__) :
+                    if htmp0.GetBinContent(b+1) > 0.6 and htmp1.GetBinContent(b+1) > 0.6 :
+                        hcmp0.SetBinContent(b+1, htmp0.GetBinContent(b+1))
+                        hcmp0.SetBinError(b+1, htmp0.GetBinError(b+1))
+                        hcmp1.SetBinContent(b+1, htmp1.GetBinContent(b+1))
+                        hcmp1.SetBinError(b+1, htmp1.GetBinError(b+1))
+
+                chi2 = hcmp0.Chi2Test(hcmp1, option = "WW CHI2")
+                chi2_pndf = hcmp0.Chi2Test(hcmp1, option = "WW CHI2/NDF")
+                ndf = 0 if chi2_pndf == 0 else int(chi2/chi2_pndf)
+                test_output = "KS prob.: %.2f ; #chi^{2}/n.d.f. = %.2f / %i = %.2f" % (hcmp0.KolmogorovTest(hcmp1), chi2, ndf, chi2_pndf)
+                print(test_output)
+                lat = TLatex()
+                lat.SetTextSize(0.045)
+                lat.DrawLatex(5, .15, test_output)
+
+            c.SaveAs(hists[0].GetName()+".pdf")
+
+            hists = []
+            del c,hists
+
+        return 0
+
+
+
+
+
     def plot_comparison(self, mod = [], rows_alt = {}, vs_z = False, vs_d = False, do_chi2_test = True) :
         """
         rows_alt: { naming used in legend : an alternative row object to be compared to the nominal }
@@ -271,7 +421,7 @@ class row(object) :
             mod_str = str(m+1)
             if m < 9 : mod_str = "0" + mod_str
 
-            hname = self.hname+"_mod_"+mod_str + ('_a' if self.side == 0 else '_c') + "_irel" if self.__is_relative__ else ""
+            hname = self.hname+"_mod_"+mod_str
             htitle = self.ytitle + ' mod_' + mod_str + ';Tiles;' + self.ytitle
 
             h = 0
@@ -287,7 +437,7 @@ class row(object) :
             h.SetMaximum(1.2)
             hists = [h]
 
-            if False and self.__apply_plot_mask__ :
+            if self.__apply_plot_mask__ :
                 this_mask = np.multiply(self.amplitudes[m], mask[m])
                 this_mask_err = np.multiply(self.errs[m], mask[m])
                 hname = hname + "_mask"
@@ -301,7 +451,7 @@ class row(object) :
             # start to plot the alternative histograms to be compared to the nominal
             plot_index = 1
             for key,r in rows_alt.items() :
-                hname = r.hname+"_mod_"+mod_str + "_" + key.replace(" ", "_") + "_irel" if self.__is_relative__ else ""
+                hname = r.hname+"_mod_"+mod_str + "_" + key.replace(" ", "_")
                 htitle = self.ytitle + ' mod_' + mod_str + ' ' + key + ';Tiles;' + self.ytitle
                 h = np_to_histo(r.amplitudes[m], r.errs[m], r.cell_edges, hname, htitle, plot_index = plot_index)
                 hists.append(h)
@@ -374,15 +524,6 @@ class row(object) :
             amps = amps[self.__lb_eb_splitting__:]
             errs = errs[self.__lb_eb_splitting__:]
         return amps,errs
-
-
-
-
-    def apply_mask(self) :
-        self.__apply_mask__ = True
-        self.amplitudes = np.multiply(self.amplitudes, self.__mask__)
-        self.errs = np.multiply(self.errs, self.__mask__)
-
 
 
 

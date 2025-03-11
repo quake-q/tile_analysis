@@ -46,7 +46,7 @@ def compare_ac_for_row(row_index, date0, date1) :
 
     r1c_rel = r1c_d1.i_rel(r1c_d0)
 
-    r1a_rel.plot_comparison(rows_alt = { "side C" : r1c_rel })
+    r1a_rel.plot_comparison_new(rows_alt = { "side C" : r1c_rel })
 
 def compare_pmt_lr_for_row(row_index, date0, date1) :
     rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
@@ -65,7 +65,7 @@ def compare_pmt_lr_for_row(row_index, date0, date1) :
 
     r1r_rel = r1r_d1.i_rel(r1r_d0)
 
-    r1l_rel.plot_comparison(rows_alt = { "PMT R" : r1r_rel })
+    r1l_rel.plot_comparison_new(rows_alt = { "PMT R" : r1r_rel })
 
 
 def compare_rows(rows, date0, date1) :
@@ -85,7 +85,7 @@ def compare_rows(rows, date0, date1) :
         else :
             dict_rows["row"+str(r)] = r1a_rel
 
-    r0.plot_comparison(rows_alt = dict_rows)
+    r0.plot_comparison_new(rows_alt = dict_rows)
 
 
 def plot_rows_avg(rows, date0, date1) :
@@ -146,6 +146,7 @@ def slope_summary(r, date0, date1, lb_eb, side = 0) :
             chi2_ndf.append(0.)
 
         comparison_plot("hfit"+str(side)+"_prod"+str(PROD_INDEX_EBC[m+1])+"_mod"+str(m+1), *[h, f])
+
 
     print(p0)
     print(p1)
@@ -246,12 +247,15 @@ def linear_fit_parameters(r, date0, date1, seg, sort_by_prod_idx = True) :
     gPad.SetGridx()
     gPad.Update()
     c1.SaveAs("h_p0.pdf")
+    del c1
+
     c2 = comparison_plot("h_p1", *[h_stds, h_p1], yrange = [-0.2, 0.2], draw_options = ["hist", "ep"])
     c2.cd()
     gPad.SetGridx()
     gPad.SetGridy()
     gPad.Update()
     c2.SaveAs("h_p1.pdf")
+    del c2
 
 ## histogram the linear fit parameters.
 ### will draw two histograms, one for PSM one for BASF
@@ -356,7 +360,9 @@ def plot_row_vs_z(row_index, date0, date1, side = 0, mod = []) :
 
     # for m in range(64) :
     #     r1_rel.plot_comparison(mod = [m], vs_z = True)
-    r1_rel.plot_comparison(vs_z = True)
+
+    r1_rel.apply_mask()
+    r1_rel.plot_comparison_new(vs_z = True)
 
 def plot_row_vs_d(row_index, date0, date1, side = 0, mod = []) :
     rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
@@ -367,7 +373,8 @@ def plot_row_vs_d(row_index, date0, date1, side = 0, mod = []) :
 
     r1_rel = r1_d1.i_rel(r1_d0)
 
-    r1_rel.plot_comparison(vs_d = True)
+    r1_rel.apply_mask()
+    r1_rel.plot_comparison_new(vs_d = True)
 
 
 if __name__ == "__main__":
@@ -438,8 +445,16 @@ if __name__ == "__main__":
 
     # histogram_linear_fit_parameters(6, DATES[0], DATES[13], "EBA") # this one puts the different p0/p1 parameters for the different rows into a histogram
 
+    
     plot_row_vs_z(1, DATES[0], DATES[13], side = 0)
-#    plot_row_vs_d(1, DATES[0], DATES[13], side = 0)
+    plot_row_vs_z(1, DATES[0], DATES[13], side = 1)
+    plot_row_vs_z(4, DATES[0], DATES[13], side = 0)
+    plot_row_vs_z(4, DATES[0], DATES[13], side = 1)
+
+    plot_row_vs_d(1, DATES[0], DATES[13], side = 0)
+    plot_row_vs_d(1, DATES[0], DATES[13], side = 1)
+    plot_row_vs_d(4, DATES[0], DATES[13], side = 0)
+    plot_row_vs_d(4, DATES[0], DATES[13], side = 1)
     
 ### 
 ###     p0a,e0a,p1a,e1a = slope_summary(4, DATES[0], DATES[13], "EB", side = 0)
