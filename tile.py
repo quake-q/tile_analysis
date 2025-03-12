@@ -295,6 +295,7 @@ def histogram_linear_fit_parameters(r, date0, date1, seg, sort_by_prod_idx = Tru
     p1_psm  = p1_psm [p1_psm  != 0.]
     p1_basf = p1_basf[p1_basf != 0.]
 
+    #### Welch's t-test (two samples with different variance)
     t_p0, p_p0 = stats.ttest_ind(p0_psm, p0_basf, equal_var=False)
     t_p1, p_p1 = stats.ttest_ind(p1_psm, p1_basf, equal_var=False)
 
@@ -366,10 +367,12 @@ def plot_row_vs_z(row_index, date0, date1, side = 0, mod = []) :
 
 def plot_row_vs_d(row_index, date0, date1, side = 0, mod = []) :
     rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
-    r1_d0 = row(rdf, row_index, side = side, do_select_data = True)
+    r1_d0 = row(0, row_index, side = side, do_select_data = True)
+    r1_d0.get_data_from_df(rdf)
 
     rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
-    r1_d1 = row(rdf, row_index, side = side, do_select_data = True)
+    r1_d1 = row(0, row_index, side = side, do_select_data = True)
+    r1_d1.get_data_from_df(rdf)
 
     r1_rel = r1_d1.i_rel(r1_d0)
 
@@ -455,24 +458,33 @@ if __name__ == "__main__":
     plot_row_vs_d(1, DATES[0], DATES[13], side = 1)
     plot_row_vs_d(4, DATES[0], DATES[13], side = 0)
     plot_row_vs_d(4, DATES[0], DATES[13], side = 1)
-    
-### 
-###     p0a,e0a,p1a,e1a = slope_summary(4, DATES[0], DATES[13], "EB", side = 0)
-###     p0c,e0c,p1c,e1c = slope_summary(4, DATES[0], DATES[13], "EB", side = 1)
-### 
-###     h_p0a = np_to_histo(p0a, e0a, hname = "h_p0a", htitle = "h_p0a;module no.;p0", plot_index = 0)
-###     h_p1a = np_to_histo(p1a, e1a, hname = "h_p1a", htitle = "h_p1a;module no.;p1", plot_index = 0)
-###     h_p0c = np_to_histo(p0c, e0c, hname = "h_p0c", htitle = "h_p0c;module no.;p0", plot_index = 1)
-###     h_p1c = np_to_histo(p1c, e1c, hname = "h_p1c", htitle = "h_p1c;module no.;p1", plot_index = 1)
-###     c1 = comparison_plot("h_p0", *[h_p0a, h_p0c])
-###     c1.cd()
-###     gPad.SetGridx()
-###     gPad.Update()
-###     c1.SaveAs("h_p0.pdf")
-###     c2 = comparison_plot("h_p1", *[h_p1a, h_p1c], yrange = [-0.002, 0.002])
-###     c2.cd()
-###     gPad.SetGridx()
-###     gPad.SetGridy()
-###     gPad.Update()
-###     c2.SaveAs("h_p1.pdf")
-### 
+
+    if False :
+        rows_a = [ row(0, 1, side = 0),
+                   row(0, 2, side = 0),
+                   row(0, 3, side = 0),
+                   row(0, 4, side = 0),
+                   row(0, 5, side = 0),
+                   row(0, 6, side = 0),
+                   row(0, 7, side = 0),
+                   row(0, 8, side = 0),
+                   row(0, 9, side = 0),
+                  ]
+        rows_c = [ row(0, 1, side = 1),
+                   row(0, 2, side = 1),
+                   row(0, 3, side = 1),
+                   row(0, 4, side = 1),
+                   row(0, 5, side = 1),
+                   row(0, 6, side = 1),
+                   row(0, 7, side = 1),
+                   row(0, 8, side = 1),
+                   row(0, 9, side = 1),
+                  ]
+
+        for i in range(9) :
+            print("A side, row",i+1,", total ntiles: ",rows_a[i].ntiles,"; LB:",rows_a[i].__lb_eb_splitting__)
+
+        print("")
+
+        for i in range(9) :
+            print("C side, row",i+1,", total ntiles: ",rows_c[i].ntiles,"; LB:",rows_c[i].__lb_eb_splitting__)

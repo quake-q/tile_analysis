@@ -155,25 +155,29 @@ def get_tile_coordinates(row, lb_eb = "") :
     this returns the tile coordinates for a given row
     can choose to do this for only lb or eb or both
     """
-    z_coordinates = np.array([])
-    r = 0.
+    r = r_rows_central[row.row_index - 1]
 
+    z_coordinates = np.array([])
     # need to calcualte the coordinates for LB and EB separately due to the transition area
     if lb_eb == "LB" or lb_eb == "" :
         # find the coordinates for LB
         ntiles = row.__lb_eb_splitting__
         z1, zn = z_lb()
-        row_with_additional_tile = False # todo: check boundary conditions
-        gap = (zn - z1)/((ntiles-1) if row_with_additional_tile else ntiles)
 
-        this_coords = np.array([])
-        start_with_tile = True # todo: check boundary conditions
-        if start_with_tile :
-            this_coords = np.array(range(ntiles)) * gap
-        else :
-            this_coords = (np.array(range(row.ntiles)) + 1.) * gap
+        gap = 0
+        shift = 0
+        ### boundary conditions
+        ###### to-do: gap can/should be constant!!!
+        if (row.side == 0 and row.row_index%2 == 1) or (row.side == 1 and row.row_index%2 == 0) :
+            gap = (zn - z1)/(float(ntiles - 1) + 0.25)
+            shift = 0.25*gap
 
-        r = r_rows_central[row.row_index - 1]
+        if (row.side == 0 and row.row_index%2 == 0) or (row.side == 1 and row.row_index%2 == 1) :
+            gap = (zn - z1)/(float(ntiles) + 0.25)
+            shift = 0.75*gap
+
+        this_coords = np.array(range(ntiles)) * gap
+        this_coords = this_coords + shift
 
         z_coordinates = np.concatenate((z_coordinates, this_coords))
 
@@ -182,18 +186,16 @@ def get_tile_coordinates(row, lb_eb = "") :
         ntiles = row.ntiles - row.__lb_eb_splitting__
 
         z1, zn = z_eb(row.side)
-        gap = (zn - z1)/ntiles # todo: check boundary conditions
+        gap = (zn - z1)/(float(ntiles) - 0.5) #### or - 0.25???? to-do...
+        shift = 0.
+        if row.row_index%2 == 1 : #####  (row.side == 0 and row.row_index%2 == 1) or (row.side == 1 and row.row_index%2 == 0) : #### check how EB are symmetric against eta=0
+            shift = 0.5*gap #### or 0.75
+        if row.row_index%2 == 0 : #####  (row.side == 0 and row.row_index%2 == 0) or (row.side == 1 and row.row_index%2 == 1) :
+            shift = 0. #### or 0.25*gap
 
-        this_coords = np.array([])
-        start_with_tile = True # todo: check boundary conditions
-        if start_with_tile :
-            this_coords = np.array(range(ntiles)) * gap
-        else :
-            this_coords = (np.array(range(row.ntiles)) + 1.) * gap
-
+        this_coords = np.array(range(ntiles)) * gap
         this_coords = this_coords + z1 # EB starts with z1
-
-        r = r_rows_central[row.row_index - 1]
+        this_coords = this_coords + shift
 
         z_coordinates = np.concatenate((z_coordinates, this_coords))
 

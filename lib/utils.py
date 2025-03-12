@@ -235,6 +235,10 @@ def local_to_global(cell, row, index_local, side = 0) :
     return sum([ find_ntiles_in_cell_row(c, row, side) for c in cells ]) + index_local
 
 def special_module_mask(row, side) :
+    """
+    this creates a mask for a given row.
+    the row is assumed to contain only the "normal" cells, i.e. no C or E cells. this is encoded in ROW_CELLS
+    """
     # total number of tiles in the row
     ntiles = find_ntiles_in_row(row, side)
     # 2D map storing amplitudes for the row x modules
@@ -243,6 +247,7 @@ def special_module_mask(row, side) :
     for mc in SPECIAL_MC :
         module = mc.split("_")[0]
         c = mc.split("_")[1]
+        if not c in ROW_CELLS[row] : continue # skip any special MC with a cell that's not taken into account in this row
         m = int(module[3:]) - 1
 
         # number of tiles in this cell in this row
@@ -258,6 +263,7 @@ def find_ntiles_in_cell_row(cell, row, side = 0) :
     # check if row contains the specified cell. if not, return -1
     if row not in CELL_TILE_MAPPING[cell]["Rows"] : return -1
     row_index = CELL_TILE_MAPPING[cell]["Rows"].index(row)
+
     return CELL_TILE_MAPPING[cell]["nTiles"][side][row_index]
 
 def find_ntiles_in_row(row, side = 0) :
