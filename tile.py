@@ -2,8 +2,9 @@ import ROOT
 from ROOT import gROOT,TF1,kGray,kRed,gPad
 import numpy as np
 
-from lib.objects import * # row
-from lib.utils import *
+from objects import * 
+from utils import *
+from tid import *
 # from lib.ratioplot import * # comparison_plot
 
 ### switching to matplotlib
@@ -16,13 +17,13 @@ def plot_row(row_index, date0, date1, side = 0, mod = []) :
     # rdf = read_files([INPUT_PREFIX+"/"+date+".root" for date in DATES])
     rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
 #    rdf_r1_d0 = select_data(rdf, rows = [1], sides = ["A"], remove_bad_status = True)
-    # r1_d0 = row(rdf, 1, mod = 10, do_select_data = True)
-    r1_d0 = row(rdf, row_index, side = side, do_select_data = True)
+    # r1_d0 = Row(rdf, 1, mod = 10, do_select_data = True)
+    r1_d0 = Row(rdf, row_index, side = side, do_select_data = True)
 #    
     rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
 #    rdf_r1_d1 = select_data(rdf, rows = [1], sides = ["A"], remove_bad_status = True)
-    # r1_d1 = row(rdf, 1, mod = 10, do_select_data = True)
-    r1_d1 = row(rdf, row_index, side = side, do_select_data = True)
+    # r1_d1 = Row(rdf, 1, mod = 10, do_select_data = True)
+    r1_d1 = Row(rdf, row_index, side = side, do_select_data = True)
 
     r1_rel = r1_d1.i_rel(r1_d0)
     #r1_rel.plot_mod(10)
@@ -31,18 +32,18 @@ def plot_row(row_index, date0, date1, side = 0, mod = []) :
 
 def compare_ac_for_row(row_index, date0, date1) :
     rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
-    r1a_d0 = row(rdf, row_index, side = 0, do_select_data = True)
+    r1a_d0 = Row(rdf, row_index, side = 0, do_select_data = True)
 
     rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
-    r1a_d1 = row(rdf, row_index, side = 0, do_select_data = True)
+    r1a_d1 = Row(rdf, row_index, side = 0, do_select_data = True)
 
     r1a_rel = r1a_d1.i_rel(r1a_d0)
 
     rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
-    r1c_d0 = row(rdf, row_index, side = 1, do_select_data = True)
+    r1c_d0 = Row(rdf, row_index, side = 1, do_select_data = True)
 
     rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
-    r1c_d1 = row(rdf, row_index, side = 1, do_select_data = True)
+    r1c_d1 = Row(rdf, row_index, side = 1, do_select_data = True)
 
     r1c_rel = r1c_d1.i_rel(r1c_d0)
 
@@ -50,18 +51,18 @@ def compare_ac_for_row(row_index, date0, date1) :
 
 def compare_pmt_lr_for_row(row_index, date0, date1) :
     rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
-    r1l_d0 = row(rdf, row_index, pmt = 'L', do_select_data = True)
+    r1l_d0 = Row(rdf, row_index, pmt = 'L', do_select_data = True)
 
     rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
-    r1l_d1 = row(rdf, row_index, pmt = 'L', do_select_data = True)
+    r1l_d1 = Row(rdf, row_index, pmt = 'L', do_select_data = True)
 
     r1l_rel = r1l_d1.i_rel(r1l_d0)
 
     rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
-    r1r_d0 = row(rdf, row_index, pmt = 'R', do_select_data = True)
+    r1r_d0 = Row(rdf, row_index, pmt = 'R', do_select_data = True)
 
     rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
-    r1r_d1 = row(rdf, row_index, pmt = 'R', do_select_data = True)
+    r1r_d1 = Row(rdf, row_index, pmt = 'R', do_select_data = True)
 
     r1r_rel = r1r_d1.i_rel(r1r_d0)
 
@@ -73,10 +74,10 @@ def compare_rows(rows, date0, date1) :
     dict_rows = {}
     for r in rows :
         rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
-        r1a_d0 = row(rdf, r, side = 0, do_select_data = True)
+        r1a_d0 = Row(rdf, r, side = 0, do_select_data = True)
 
         rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
-        r1a_d1 = row(rdf, r, side = 0, do_select_data = True)
+        r1a_d1 = Row(rdf, r, side = 0, do_select_data = True)
 
         r1a_rel = r1a_d1.i_rel(r1a_d0)
 
@@ -93,11 +94,11 @@ def plot_rows_avg(rows, date0, date1) :
     rs_d1 = []
     for r in rows :
         rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
-        r1a_d0 = row(rdf, r, side = 0, do_select_data = True)
+        r1a_d0 = Row(rdf, r, side = 0, do_select_data = True)
         rs_d0.append(r1a_d0)
 
         rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
-        r1a_d1 = row(rdf, r, side = 0, do_select_data = True)
+        r1a_d1 = Row(rdf, r, side = 0, do_select_data = True)
         rs_d1.append(r1a_d1)
 
     d0_avg = rs_d0[0].average(rs_d0[1:])
@@ -109,9 +110,9 @@ def plot_rows_avg(rows, date0, date1) :
 
 def slope_summary(r, date0, date1, lb_eb, side = 0) :
     rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
-    r_d0 = row(rdf, r, side = side, do_select_data = True)
+    r_d0 = Row(rdf, r, side = side, do_select_data = True)
     rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
-    r_d1 = row(rdf, r, side = side, do_select_data = True)
+    r_d1 = Row(rdf, r, side = side, do_select_data = True)
     r_rel = r_d1.i_rel(r_d0)
 
     r_rel.apply_mask()
@@ -351,10 +352,10 @@ def histogram_linear_fit_parameters(r, date0, date1, seg, sort_by_prod_idx = Tru
 
 def plot_row_vs_z(row_index, date0, date1, side = 0, mod = []) :
     rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
-    r1_d0 = row(rdf, row_index, side = side, do_select_data = True)
+    r1_d0 = Row(rdf, row_index, side = side, do_select_data = True)
 
     rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
-    r1_d1 = row(rdf, row_index, side = side, do_select_data = True)
+    r1_d1 = Row(rdf, row_index, side = side, do_select_data = True)
 
     r1_rel = r1_d1.i_rel(r1_d0)
     #r1_rel.plot_mod(10)
@@ -367,11 +368,11 @@ def plot_row_vs_z(row_index, date0, date1, side = 0, mod = []) :
 
 def plot_row_vs_d(row_index, date0, date1, side = 0, mod = []) :
     rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
-    r1_d0 = row(0, row_index, side = side, do_select_data = True)
+    r1_d0 = Row(0, row_index, side = side, do_select_data = True)
     r1_d0.get_data_from_df(rdf)
 
     rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
-    r1_d1 = row(0, row_index, side = side, do_select_data = True)
+    r1_d1 = Row(0, row_index, side = side, do_select_data = True)
     r1_d1.get_data_from_df(rdf)
 
     r1_rel = r1_d1.i_rel(r1_d0)
@@ -460,25 +461,25 @@ if __name__ == "__main__":
     plot_row_vs_d(4, DATES[0], DATES[13], side = 1)
 
     if False :
-        rows_a = [ row(0, 1, side = 0),
-                   row(0, 2, side = 0),
-                   row(0, 3, side = 0),
-                   row(0, 4, side = 0),
-                   row(0, 5, side = 0),
-                   row(0, 6, side = 0),
-                   row(0, 7, side = 0),
-                   row(0, 8, side = 0),
-                   row(0, 9, side = 0),
+        rows_a = [ Row(0, 1, side = 0),
+                   Row(0, 2, side = 0),
+                   Row(0, 3, side = 0),
+                   Row(0, 4, side = 0),
+                   Row(0, 5, side = 0),
+                   Row(0, 6, side = 0),
+                   Row(0, 7, side = 0),
+                   Row(0, 8, side = 0),
+                   Row(0, 9, side = 0),
                   ]
-        rows_c = [ row(0, 1, side = 1),
-                   row(0, 2, side = 1),
-                   row(0, 3, side = 1),
-                   row(0, 4, side = 1),
-                   row(0, 5, side = 1),
-                   row(0, 6, side = 1),
-                   row(0, 7, side = 1),
-                   row(0, 8, side = 1),
-                   row(0, 9, side = 1),
+        rows_c = [ Row(0, 1, side = 1),
+                   Row(0, 2, side = 1),
+                   Row(0, 3, side = 1),
+                   Row(0, 4, side = 1),
+                   Row(0, 5, side = 1),
+                   Row(0, 6, side = 1),
+                   Row(0, 7, side = 1),
+                   Row(0, 8, side = 1),
+                   Row(0, 9, side = 1),
                   ]
 
         for i in range(9) :
@@ -488,3 +489,22 @@ if __name__ == "__main__":
 
         for i in range(9) :
             print("C side, row",i+1,", total ntiles: ",rows_c[i].ntiles,"; LB:",rows_c[i].__lb_eb_splitting__)
+
+        pass
+
+    if False :
+        tid = TID()
+        tid.plot_data()
+
+        tid.interpolate()
+
+        tid.get_interpolator()
+        tid.plot_interpolator()
+        print(tid.val_interpolator)
+        print(tid.err_interpolator)
+
+    if False :
+        r = Row(0, 1)
+        r.get_tile_coordinates_and_tids()
+        print(r.tids)
+        print(r.tid_errs)

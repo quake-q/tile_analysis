@@ -1,5 +1,6 @@
 from utils import * # ROW_CELLS,CELL_TILE_MAPPING,select_data,find_ntiles_in_row,find_ntiles_in_cell_row,special_module_mask,to_real_np,local_to_global
 from tile_coordinate import *
+from tid import *
 from ROOT import TLine,TH1D,TLatex
 import numpy as np
 
@@ -19,7 +20,7 @@ class tile(object) :
         self.z = index_to_z(self.index)
 
 
-class row(object) :
+class Row(object) :
     """
     A row object contains one single row, and all 64 modules.
     """
@@ -76,6 +77,12 @@ class row(object) :
 
         if df != 0 :
             self.get_data_from_df(df)
+
+        # the coordinates of the tiles
+        self.r = 0
+        self.z_coordinates = []
+        self.tids = []
+        self.tid_errs = []
 
 
     def get_data_from_df(self, df) :
@@ -167,6 +174,12 @@ class row(object) :
         print(self.amplitudes)
         print("Errs:")
         print(self.errs)
+
+    def get_tile_coordinates_and_tids(self) :
+        self.r, self.z_coordinates = get_tile_coordinates(self)
+        tid = TID()
+        self.tids, self.tid_errs = tid.get_tids(self.r, self.z_coordinates)
+
 
     def __set_is_relative__(self) :
         self.__is_relative__ = True
@@ -312,14 +325,11 @@ class row(object) :
         x = []
         x_err = []
         if vs_z :
-            r,z_coords = get_tile_coordinates(self)
-            x = z_coords
+            x = self.z_coordinates
             x_err = np.zeros(self.ntiles)
         elif vs_d :
-            r,z_coords = get_tile_coordinates(self)
-            tids,tid_errs = coordinates_to_tids(r, z_coords)
-            x = tids
-            x_err = tid_errs
+            x = self.tids
+            x_err = self.tid_errs
 
         h = np_to_plot(amps, errs, x, x_err, name = hname, title = htitle, plot_index = plot_index)
         h.SetMaximum(1.2)
@@ -340,6 +350,11 @@ class row(object) :
         rows_alt: { naming used in legend : an alternative row object to be compared to the nominal }
         do_chi2_test: only support the comparison of the nominal with the first alternative histo!!!
         """
+        if vs_z or vs_d :
+            self.get_tile_coordinates_and_tids()
+            for key,r in rows_alt.items() :
+                r.get_tile_coordinates_and_tids()
+
         for m in range(64) :
             if len(mod) != 0 and m not in mod : continue
             hists = self.get_amplitude_plot_for_mod(m, vs_z = vs_z, vs_d = vs_d) # this one already contains the mask plot if requested
@@ -407,7 +422,7 @@ class row(object) :
 
 
 
-
+    ##### obsolete method for plotting single or comparison plots
     def plot_comparison(self, mod = [], rows_alt = {}, vs_z = False, vs_d = False, do_chi2_test = True) :
         """
         rows_alt: { naming used in legend : an alternative row object to be compared to the nominal }
@@ -438,7 +453,8 @@ class row(object) :
                 h = np_to_tgraph(z_coords, np.zeros(self.ntiles), amps, errs, hname, htitle)
             elif vs_d :
                 r,z_coords = get_tile_coordinates(self)
-                tids,tid_errs = coordinates_to_tids(r, z_coords)
+                tid = TID()
+                tids,tid_errs = tid.get_tids(r, z_coords)
                 h = np_to_tgraph(tids, tid_errs, amps, errs, hname, htitle)
             else :
                 h = np_to_histo(amps, errs, self.cell_edges, hname, htitle)

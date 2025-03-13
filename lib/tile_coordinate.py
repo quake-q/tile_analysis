@@ -1,5 +1,4 @@
 from utils import *
-from tid import tid_with_error
 import os
 
 # r coordinates of the rows, starting from the bottom edge of row1 to top edge of row11
@@ -124,29 +123,6 @@ def tmp(first_cell, last_cell) :
         coordinates = np.array(range(self.ntiles)) * gap
     else :
         (np.array(range(self.ntiles)) + 1.) * gap
-
-
-
-
-def coordinates_to_tids(r, z_coordinates) :
-    """
-    take the r and the array of z_coordinates for a row of tiles and converts to a list of TID (total ionising dose)
-    """
-    tid_with_error_list = []
-    for z in z_coordinates :
-        tid_with_error_list.append(tid_with_error(r, z))
-
-    tids = []
-    tid_errs = []
-
-    for te in tid_with_error_list :
-        tids.append(te[0])
-        tid_errs.append(te[1])
-
-    tids = np.array(tids)
-    tid_errs = np.array(tid_errs)
-
-    return tids, tid_errs
 
 
 

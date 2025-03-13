@@ -34,7 +34,7 @@ def tid_with_error(r, z) :
     return tid_val[index],tid_err[index]
 
 
-class tid(object) :
+class TID(object) :
     """
     interface object to get different information from the tid array
     """
@@ -127,3 +127,26 @@ class tid(object) :
         plt.ylabel("r [mm]")
 
         plt.show()
+
+    def get_tids(self, r, z_coordinates) :
+        """
+        take the r and the array of z_coordinates for a row of tiles and converts to a list of TID (total ionising dose)
+        """
+        self.get_interpolator()
+
+        coords = []
+
+        ### some of the z will fall out of the tid interpolation range 20 - 9580
+        ### to get the tid for those points, can just use the values on the edge
+        for z in z_coordinates :
+            if z < 20.   : z = 20.
+            if z > 9580. : z = 9580.
+            coords.append([z, r])
+
+        coords = np.array(coords)
+
+        tids = self.val_interpolator(coords)
+        tid_errs = self.err_interpolator(coords)
+
+        return tids, tid_errs
+
