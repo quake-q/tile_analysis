@@ -61,7 +61,8 @@ class tid(object) :
         print(len(self.Rs))
         print(len(self.vals))
 
-        self.interpolator = 0
+        self.val_interpolator = 0
+        self.err_interpolator = 0
 
 
 
@@ -84,17 +85,27 @@ class tid(object) :
         ##### need to plot in log scale
 
     def interpolate(self) :
-        self.interpolator = RegularGridInterpolator((self.zs, self.rs), self.vals, method='cubic')
+        self.val_interpolator = RegularGridInterpolator((self.zs, self.rs), self.vals, method='cubic')
+        with open("data/tid_interpolator.pkl", "wb") as f:
+            pickle.dump(self.val_interpolator, f)
 
-        with open("data/interpolator.pkl", "wb") as f:
-            pickle.dump(self.interpolator, f)
+        self.err_interpolator = RegularGridInterpolator((self.zs, self.rs), self.errs, method='cubic')
+        with open("data/tid_err_interpolator.pkl", "wb") as f:
+            pickle.dump(self.err_interpolator, f)
 
     def get_interpolator(self) :
-        with open("data/interpolator.pkl", "rb") as f:
-            self.interpolator = pickle.load(f)
+        with open("data/tid_interpolator.pkl", "rb") as f:
+            self.val_interpolator = pickle.load(f)
+
+        with open("data/tid_err_interpolator.pkl", "rb") as f:
+            self.err_interpolator = pickle.load(f)
 
 
     def plot_interpolator(self, increase_granularity = 4, show_contour = True) :
+        """
+        only for illustration
+        errors not considered
+        """
         N_fine = N*increase_granularity
         M_fine = M*increase_granularity
         plt.figure(figsize=(8, 6))
@@ -102,7 +113,7 @@ class tid(object) :
         rs = np.linspace(self.rs.min(), self.rs.max(), (M_fine))
         Zs, Rs = np.meshgrid(zs, rs, indexing = 'ij')
         points = np.array([Zs.ravel(), Rs.ravel()]).T
-        vals = self.interpolator(points).reshape(N_fine, M_fine)
+        vals = self.val_interpolator(points).reshape(N_fine, M_fine)
 
         plt.imshow(np.swapaxes(vals, 0, 1), extent=[self.zs.min(), self.zs.max(), self.rs.min(), self.rs.max()], origin='lower', cmap='viridis', aspect='auto', norm=LogNorm())
         plt.colorbar(label="Total ionising dose [Gy/fb$^{-1}$]")
