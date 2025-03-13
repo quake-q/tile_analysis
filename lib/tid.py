@@ -1,3 +1,8 @@
+import numpy as np
+from scipy.interpolate import RegularGridInterpolator,griddata
+import matplotlib.pyplot as plt
+from matplotlib.colors import LogNorm
+import pickle
 
 ## TID
 tid_val = [
@@ -16,6 +21,11 @@ tid_err = [
 ### The numbers in the list are ordered from top-left to bottom-right of the rxz plot, with r in the y axis and z in the x axis.
 
 
+N, M = 240, 120
+R_MAX = 4800.
+Z_MAX = 9600.
+
+
 def tid_with_error(r, z) :
     """
     naive method to get tid for a given (r, z) that falls inside a TID map pixel
@@ -23,3 +33,86 @@ def tid_with_error(r, z) :
     index = int((4800. - r)/40.) * 240 + int(z/40.)
     return tid_val[index],tid_err[index]
 
+
+class tid(object) :
+    """
+    interface object to get different information from the tid array
+    """
+    def __init__(self) :
+        self.zs = (np.array(range(N)) + 0.5) * (Z_MAX/N)
+        self.rs = (np.array(range(M)) + 0.5) * (R_MAX/M)
+
+        self.Zs, self.Rs = np.meshgrid(self.zs, self.rs, indexing = 'ij')
+
+        self.vals = np.swapaxes( np.flip( np.array(tid_val).reshape((M, N)) , axis = 0), 0, 1 )
+        self.errs = np.swapaxes( np.flip( np.array(tid_err).reshape((M, N)) , axis = 0), 0, 1 )
+
+        print(np.shape(self.vals))
+        print(np.shape(self.Zs))
+        print(np.shape(self.Rs))
+        print(np.shape(self.zs))
+        print(np.shape(self.rs))
+
+        print(self.Zs)
+        print(self.Rs)
+        print(self.vals)
+
+        print(len(self.Zs))
+        print(len(self.Rs))
+        print(len(self.vals))
+
+        self.interpolator = 0
+
+
+
+    def plot_data(self, show_contour = True) :
+        plt.figure(figsize=(8, 6))
+        # imshow takes an array of (M, N), and plot N as x and M as y
+        plt.imshow(np.swapaxes(self.vals, 0, 1), extent=[self.zs.min(), self.zs.max(), self.rs.min(), self.rs.max()], origin='lower', cmap='viridis', aspect='auto', norm=LogNorm())
+        plt.colorbar(label="Total ionising dose [Gy/fb$^{-1}$]")
+
+        if show_contour :
+            contours = plt.contour(self.Zs, self.Rs, self.vals, levels = [1.e-5, 5.e-5, 1.e-4, 5.e-4, 1.e-3, 1.e-2, 1.e-1, 1.e0], colors='white', linewidth=1.5)
+            plt.clabel(contours, inline=True, fontsize=8, fmt="%.0E")
+
+        plt.title("")
+        plt.xlabel("z [mm]")
+        plt.ylabel("r [mm]")
+
+        plt.show()
+
+        ##### need to plot in log scale
+
+    def interpolate(self) :
+        self.interpolator = RegularGridInterpolator((self.zs, self.rs), self.vals, method='cubic')
+
+        with open("data/interpolator.pkl", "wb") as f:
+            pickle.dump(self.interpolator, f)
+
+    def get_interpolator(self) :
+        with open("data/interpolator.pkl", "rb") as f:
+            self.interpolator = pickle.load(f)
+
+
+    def plot_interpolator(self, increase_granularity = 4, show_contour = True) :
+        N_fine = N*increase_granularity
+        M_fine = M*increase_granularity
+        plt.figure(figsize=(8, 6))
+        zs = np.linspace(self.zs.min(), self.zs.max(), (N_fine))
+        rs = np.linspace(self.rs.min(), self.rs.max(), (M_fine))
+        Zs, Rs = np.meshgrid(zs, rs, indexing = 'ij')
+        points = np.array([Zs.ravel(), Rs.ravel()]).T
+        vals = self.interpolator(points).reshape(N_fine, M_fine)
+
+        plt.imshow(np.swapaxes(vals, 0, 1), extent=[self.zs.min(), self.zs.max(), self.rs.min(), self.rs.max()], origin='lower', cmap='viridis', aspect='auto', norm=LogNorm())
+        plt.colorbar(label="Total ionising dose [Gy/fb$^{-1}$]")
+
+        if show_contour :
+            contours = plt.contour(Zs, Rs, vals, levels = [1.e-5, 5.e-5, 1.e-4, 5.e-4, 1.e-3, 1.e-2, 1.e-1, 1.e0], colors='white', linewidth=1.5)
+            plt.clabel(contours, inline=True, fontsize=8, fmt="%.0E")
+
+        plt.title("")
+        plt.xlabel("z [mm]")
+        plt.ylabel("r [mm]")
+
+        plt.show()
