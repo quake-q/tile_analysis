@@ -15,6 +15,25 @@ r_rows_central = [2350., 2450., 2550.,
                   3535., 3725.,
                   ]
 
+def z_lb() :
+    return 0., 2802.54
+
+def z_eb(side) :
+    if side == 0 :
+        return 3574.50,6130.00
+    else :
+        return 3564.50,6120.00
+
+
+def get_row_index(r) :
+    ### get the row index given a r coordinate
+    for i in range(len(r_rows)) :
+        if r > r_rows[i] and r <= r_rows[i+1] : return i+1
+        else : continue
+
+    return 0
+    
+
 def get_cell_row_coordinate(cell, row, side = 0) :
     """
     This function gets the coordinates of a cell and row from the text from data/tile_coordinate.txt provided by Sasha.
@@ -94,15 +113,6 @@ def get_cell_row_coordinate(cell, row, side = 0) :
 
     return tuple(cell_row_coordinates)
 
-
-def z_lb() :
-    return 0., 2802.54
-
-def z_eb(side) :
-    if side == 0 :
-        return 3574.50,6130.00
-    else :
-        return 3564.50,6120.00
 
 def tmp(first_cell, last_cell) :
     """

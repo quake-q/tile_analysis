@@ -1,3 +1,5 @@
+import sys
+
 import ROOT
 from ROOT import gROOT,TF1,kGray,kRed,gPad
 import numpy as np
@@ -381,6 +383,31 @@ def plot_row_vs_d(row_index, date0, date1, side = 0, mod = []) :
     r1_rel.plot_comparison_new(vs_d = True)
 
 
+def plot_tiles_on_contour(contour_level, date0, date1, side = 0, mod = []) :
+    tid = TID()
+    tile_mask = tid.find_tiles_along_contour(contour_level) #### max to test 0.2, minimum to test 1e-3
+    r0 = 0
+    alt_rows = {}
+    for row_ind,mask in tile_mask.items() :
+        rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+        r_d0 = Row(rdf, row_ind, side = side, do_select_data = True)
+
+        rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+        r_d1 = Row(rdf, row_ind, side = side, do_select_data = True)
+
+        r_rel = r_d1.i_rel(r_d0)
+        r_rel.apply_mask(additional_mask = np.array([mask]*64)) ### applying the tile mask here
+
+        if r0 == 0 : r0 = r_rel # assign the first row to r0
+        else : # add the rest to a map for alt rows
+            alt_rows["Row "+str(row_ind)] = r_rel
+
+    r0.plot_comparison_new(vs_z = True, rows_alt = alt_rows, fixed_row_colour = True)
+    r0.plot_comparison_new(vs_d = True, rows_alt = alt_rows, fixed_row_colour = True)
+
+
+
+
 if __name__ == "__main__":
     """
     code for testing the functions
@@ -450,15 +477,15 @@ if __name__ == "__main__":
     # histogram_linear_fit_parameters(6, DATES[0], DATES[13], "EBA") # this one puts the different p0/p1 parameters for the different rows into a histogram
 
     
-    plot_row_vs_z(1, DATES[0], DATES[13], side = 0)
-    plot_row_vs_z(1, DATES[0], DATES[13], side = 1)
-    plot_row_vs_z(4, DATES[0], DATES[13], side = 0)
-    plot_row_vs_z(4, DATES[0], DATES[13], side = 1)
-
-    plot_row_vs_d(1, DATES[0], DATES[13], side = 0)
-    plot_row_vs_d(1, DATES[0], DATES[13], side = 1)
-    plot_row_vs_d(4, DATES[0], DATES[13], side = 0)
-    plot_row_vs_d(4, DATES[0], DATES[13], side = 1)
+    # plot_row_vs_z(1, DATES[0], DATES[13], side = 0)
+    # plot_row_vs_z(1, DATES[0], DATES[13], side = 1)
+    # plot_row_vs_z(4, DATES[0], DATES[13], side = 0)
+    # plot_row_vs_z(4, DATES[0], DATES[13], side = 1)
+    # 
+    # plot_row_vs_d(1, DATES[0], DATES[13], side = 0)
+    # plot_row_vs_d(1, DATES[0], DATES[13], side = 1)
+    # plot_row_vs_d(4, DATES[0], DATES[13], side = 0)
+    # plot_row_vs_d(4, DATES[0], DATES[13], side = 1)
 
     if False :
         rows_a = [ Row(0, 1, side = 0),
@@ -504,7 +531,31 @@ if __name__ == "__main__":
         print(tid.err_interpolator)
 
     if False :
+        tid = TID()
+        # tid.get_contour(0.2)
+        tile_mask = tid.find_tiles_along_contour(contour_level) #### max to test 0.2, minimum to test 1e-3
+
+        """
+        tiles0 = TileCollection(date0)
+        tiles1 = TileCollection(date1)
+
+        tiles_irel = tiles1.irel(tiles0)
+        """
+
+    if False :
         r = Row(0, 1)
         r.get_tile_coordinates_and_tids()
         print(r.tids)
         print(r.tid_errs)
+
+    # plot_tiles_on_contour(0.2, DATES[0], DATES[13], side = 0)
+    # plot_tiles_on_contour(0.1, DATES[0], DATES[13], side = 0)
+    # plot_tiles_on_contour(0.05, DATES[0], DATES[13], side = 0)
+    # plot_tiles_on_contour(0.03, DATES[0], DATES[13], side = 0)
+    # plot_tiles_on_contour(0.01, DATES[0], DATES[13], side = 0)
+    # plot_tiles_on_contour(0.005, DATES[0], DATES[13], side = 0)
+    # plot_tiles_on_contour(0.002, DATES[0], DATES[13], side = 0)
+    # plot_tiles_on_contour(0.001, DATES[0], DATES[13], side = 0)
+
+    level = float(sys.argv[1])
+    plot_tiles_on_contour(level, DATES[0], DATES[13], side = 0)

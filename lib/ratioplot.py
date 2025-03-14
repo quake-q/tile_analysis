@@ -117,11 +117,8 @@ def SetStyleHn(h, index = 0, color=None) :
         h.SetMarkerStyle(8)
     return h
 
-def SetStyleHnComp(h, index = 0, color=None) :
-    if index == 0 :
-        h.SetLineColor(kBlack)
-        h.SetLineWidth(2)
-        h.SetMarkerStyle(8)
+def SetStyleHnComp(h, index = 0, color=None, format_axis = True) :
+    if format_axis :
         h.GetYaxis().SetLabelSize(27)
         h.GetYaxis().SetLabelFont(43)
         h.GetYaxis().SetTitleSize(31)
@@ -134,15 +131,15 @@ def SetStyleHnComp(h, index = 0, color=None) :
         h.GetXaxis().SetTitleFont(43)
         h.GetXaxis().SetTitleOffset(1.15)
         h.SetStats(0)
+
+    if color == None :
+        h.SetLineColor(color_arr[index])
+        h.SetMarkerColor(color_arr[index])
     else :
-        if color == None :
-            h.SetLineColor(color_arr[index])
-            h.SetMarkerColor(color_arr[index])
-        else :
-            h.SetLineColor(color)
-            h.SetMarkerColor(color)
-        h.SetLineWidth(2)
-        h.SetMarkerStyle(8)
+        h.SetLineColor(color)
+        h.SetMarkerColor(color)
+    h.SetLineWidth(2)
+    h.SetMarkerStyle(8)
 
     return h
 
@@ -197,7 +194,7 @@ def createCanvasPads():
     return c, pad1, pad2
 
 def createLegend(* entries, legend_position = [], draw_options = []) :
-    positions = [0.5, 0.90-(len(entries)*0.04), 0.93, 0.90]
+    positions = [0.6, 0.6-(len(entries)*0.03), 0.93, 0.6]
     if len(legend_position) == 0 : pass
     elif len(legend_position) == 4 :
         positions = legend_position

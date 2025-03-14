@@ -1,8 +1,11 @@
+from tile_coordinate import *
+
 import numpy as np
 from scipy.interpolate import RegularGridInterpolator,griddata
 import matplotlib.pyplot as plt
 from matplotlib.colors import LogNorm
 import pickle
+from scipy.spatial import cKDTree
 
 ## TID
 tid_val = [
@@ -47,6 +50,13 @@ class TID(object) :
         self.vals = np.swapaxes( np.flip( np.array(tid_val).reshape((M, N)) , axis = 0), 0, 1 )
         self.errs = np.swapaxes( np.flip( np.array(tid_err).reshape((M, N)) , axis = 0), 0, 1 )
 
+        self.vals_fine = 0
+        self.errs_fine = 0
+        self.zs_fine = 0
+        self.rs_fine = 0
+        self.Zs_fine = 0
+        self.Rs_fine = 0
+
         print(np.shape(self.vals))
         print(np.shape(self.Zs))
         print(np.shape(self.Rs))
@@ -85,41 +95,57 @@ class TID(object) :
         ##### need to plot in log scale
 
     def interpolate(self) :
+        package_path = os.path.dirname(os.path.abspath(__file__))
+        package_path = package_path.split("/lib")[0]
         self.val_interpolator = RegularGridInterpolator((self.zs, self.rs), self.vals, method='cubic')
-        with open("data/tid_interpolator.pkl", "wb") as f:
+        with open(package_path + "/data/tid_interpolator.pkl", "wb") as f:
             pickle.dump(self.val_interpolator, f)
 
         self.err_interpolator = RegularGridInterpolator((self.zs, self.rs), self.errs, method='cubic')
-        with open("data/tid_err_interpolator.pkl", "wb") as f:
+        with open(package_path + "/data/tid_err_interpolator.pkl", "wb") as f:
             pickle.dump(self.err_interpolator, f)
 
+        return 0
+
     def get_interpolator(self) :
-        with open("data/tid_interpolator.pkl", "rb") as f:
+        package_path = os.path.dirname(os.path.abspath(__file__))
+        package_path = package_path.split("/lib")[0]
+        with open(package_path + "/data/tid_interpolator.pkl", "rb") as f:
             self.val_interpolator = pickle.load(f)
 
-        with open("data/tid_err_interpolator.pkl", "rb") as f:
+        with open(package_path + "/data/tid_err_interpolator.pkl", "rb") as f:
             self.err_interpolator = pickle.load(f)
 
+        return 0
 
-    def plot_interpolator(self, increase_granularity = 4, show_contour = True) :
+    def get_fine_grid(self, increase_granularity = 4) :
+        if self.val_interpolator == 0 :
+            self.interpolate()
+
+        N_fine = N*increase_granularity
+        M_fine = M*increase_granularity
+        self.zs_fine = np.linspace(self.zs.min(), self.zs.max(), (N_fine))
+        self.rs_fine = np.linspace(self.rs.min(), self.rs.max(), (M_fine))
+        self.Zs_fine, self.Rs_fine = np.meshgrid(self.zs_fine, self.rs_fine, indexing = 'ij')
+        points = np.array([self.Zs_fine.ravel(), self.Rs_fine.ravel()]).T
+        self.vals_fine = self.val_interpolator(points).reshape(N_fine, M_fine)
+        self.errs_fine = self.err_interpolator(points).reshape(N_fine, M_fine)
+
+        return 0
+
+    def plot_interpolator(self, show_contour = True) :
         """
         only for illustration
         errors not considered
         """
-        N_fine = N*increase_granularity
-        M_fine = M*increase_granularity
-        plt.figure(figsize=(8, 6))
-        zs = np.linspace(self.zs.min(), self.zs.max(), (N_fine))
-        rs = np.linspace(self.rs.min(), self.rs.max(), (M_fine))
-        Zs, Rs = np.meshgrid(zs, rs, indexing = 'ij')
-        points = np.array([Zs.ravel(), Rs.ravel()]).T
-        vals = self.val_interpolator(points).reshape(N_fine, M_fine)
+        self.get_fine_grid(4)
 
-        plt.imshow(np.swapaxes(vals, 0, 1), extent=[self.zs.min(), self.zs.max(), self.rs.min(), self.rs.max()], origin='lower', cmap='viridis', aspect='auto', norm=LogNorm())
+        plt.figure(figsize=(8, 6))
+        plt.imshow(np.swapaxes(self.vals_fine, 0, 1), extent=[self.zs.min(), self.zs.max(), self.rs.min(), self.rs.max()], origin='lower', cmap='viridis', aspect='auto', norm=LogNorm())
         plt.colorbar(label="Total ionising dose [Gy/fb$^{-1}$]")
 
         if show_contour :
-            contours = plt.contour(Zs, Rs, vals, levels = [1.e-5, 5.e-5, 1.e-4, 5.e-4, 1.e-3, 1.e-2, 1.e-1, 1.e0], colors='white', linewidth=1.5)
+            contours = plt.contour(self.Zs_fine, self.Rs_fine, self.vals_fine, levels = [1.e-5, 5.e-5, 1.e-4, 5.e-4, 1.e-3, 1.e-2, 1.e-1, 1.e0], colors='white', linewidth=1.5)
             plt.clabel(contours, inline=True, fontsize=8, fmt="%.0E")
 
         plt.title("")
@@ -150,3 +176,81 @@ class TID(object) :
 
         return tids, tid_errs
 
+    def get_contour(self, level) :
+        if self.vals_fine == 0 :
+            self.get_fine_grid()
+
+        plt.figure(figsize=(8, 6))
+        plt.imshow(np.swapaxes(self.vals_fine, 0, 1), extent=[self.zs.min(), self.zs.max(), self.rs.min(), self.rs.max()], origin='lower', cmap='viridis', aspect='auto', norm=LogNorm())
+        plt.colorbar(label="Total ionising dose [Gy/fb$^{-1}$]")
+
+        contour = plt.contour(self.Zs_fine, self.Rs_fine, self.vals_fine, levels=[level])
+        contour_coords = []
+        for path in contour.collections[0].get_paths() :
+            contour_coords.extend(path.vertices)
+
+        # trim the coords to be only within the Tile area
+        contour_coords = [ coord for coord in contour_coords if coord[0] <= 6130.00 and coord[1] >= 2300. and coord[1] <= 3820. ]
+        contour_coords = np.array(contour_coords)
+
+        print(len(contour_coords))
+        print(contour_coords[:50])
+
+        plt.clabel(contour, inline=True, fontsize=8, fmt="%.0E")
+
+        plt.title("")
+        plt.xlabel("z [mm]")
+        plt.ylabel("r [mm]")
+
+        plt.show()
+
+        return contour_coords
+
+    def find_tiles_along_contour(self, level, side = 0) :
+        contour_coords = self.get_contour(level)
+
+        ### slice the contour coordinates into rows
+        coords_map = []
+        for i in range(9) :
+            coords_map.append([ coord for coord in contour_coords if coord[1] > r_rows[i] and coord[1] <= r_rows[i+1] ])
+            print(len(coords_map[i]))
+
+        ### coords_tiles_on_contour = []
+        tiles_masks = {}
+        for i,coords in enumerate(coords_map) :
+            ### I'm in Row i+1
+            if len(coords) == 0 : continue # skip the row where the contour doesn't cross
+            ### get the list of z from the coords for row i+1
+            zs_contour = np.array([ coord[0] for coord in coords ])
+            ### get the list of z of the tiles in row i+1
+            from row import Row
+            r, zs_row = get_tile_coordinates(Row(0, i+1, side = side))
+
+            ## force the two arrays to be 2D for cKDTree to work
+            zs_contour = zs_contour.reshape(-1, 1)
+            zs_row = zs_row.reshape(-1, 1)
+
+            # start matching
+            tree = cKDTree(zs_contour)
+
+            # for each element (tile) in zs_row, obtain a list of idx of the elements in zs_contour that matches this tile
+            # distance threshold is 10. mm, roughly half of the tile period (18.1 mm)
+            # so for those without a match, the len(idx) with be 0
+            indices = tree.query_ball_point(zs_row, 10.)
+            print("length of indices",len(indices))
+
+            # get boolean mask, where len(idx) > 0, i.e. there is a match in zs_contour
+            mask = np.array([len(idx) > 0 for idx in indices])
+            zs_row_on_contour = zs_row.ravel()[mask]
+            print(len(zs_row_on_contour))
+            print(zs_row_on_contour)
+
+            if len(zs_row_on_contour) > 0 : tiles_masks[i+1] = mask
+
+            ### coords_tiles_on_contour.append((r_rows_central[i], zs_row_on_contour))
+
+
+        #### should probably return a list of indices instead e.g.
+        #### [ row1 , row2, row3 ] and within row1 [ tile120, tile121, tile122, tile123 ... ]
+        ### then this can be used to select the tiles to plot for each row
+        return tiles_masks

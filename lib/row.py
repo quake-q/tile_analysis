@@ -279,10 +279,14 @@ class Row(object) :
 
 
 
-    def apply_mask(self) :
+    def apply_mask(self, additional_mask = []) :
         self.__apply_mask__ = True
         self.amplitudes = np.multiply(self.amplitudes, self.__mask__)
         self.errs = np.multiply(self.errs, self.__mask__)
+
+        if len(additional_mask) != 0 :
+            self.amplitudes = np.multiply(self.amplitudes, additional_mask)
+            self.errs = np.multiply(self.errs, additional_mask)
         self.__apply_plot_mask__ = False
 
     def apply_plot_mask(self) :
@@ -332,7 +336,7 @@ class Row(object) :
             x_err = self.tid_errs
 
         h = np_to_plot(amps, errs, x, x_err, name = hname, title = htitle, plot_index = plot_index)
-        h.SetMaximum(1.2)
+        h.SetMaximum(1.)
         hists = [h]
 
         ## adding the mask to the hist list
@@ -344,7 +348,7 @@ class Row(object) :
 
         return hists
 
-    def plot_comparison_new(self, mod = [], rows_alt = {}, vs_z = False, vs_d = False, do_chi2_test = True) :
+    def plot_comparison_new(self, mod = [], rows_alt = {}, vs_z = False, vs_d = False, do_chi2_test = True, fixed_row_colour = False) :
         """
         a new version of self.plot_comparison, now is hopefully better factorised and uses self.get_amplitude_plot_for_mod
         rows_alt: { naming used in legend : an alternative row object to be compared to the nominal }
@@ -357,12 +361,12 @@ class Row(object) :
 
         for m in range(64) :
             if len(mod) != 0 and m not in mod : continue
-            hists = self.get_amplitude_plot_for_mod(m, vs_z = vs_z, vs_d = vs_d) # this one already contains the mask plot if requested
+            hists = self.get_amplitude_plot_for_mod(m, vs_z = vs_z, vs_d = vs_d, plot_index = self.row_index-1 if fixed_row_colour else 0) # this one already contains the mask plot if requested
 
             # start to plot the alternative histograms to be compared to the nominal
             plot_index = 1
             for key,r in rows_alt.items() :
-                this_row_hists = r.get_amplitude_plot_for_mod(m, vs_z = vs_z, vs_d = vs_d, plot_index = plot_index, title_suffix = key)
+                this_row_hists = r.get_amplitude_plot_for_mod(m, vs_z = vs_z, vs_d = vs_d, plot_index = r.row_index-1 if fixed_row_colour else plot_index, title_suffix = key)
                 for htmp in this_row_hists :
                     hists.append(htmp)
                 plot_index += 1
