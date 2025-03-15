@@ -1,3 +1,4 @@
+from tile_collection import *
 from utils import * # ROW_CELLS,CELL_TILE_MAPPING,select_data,find_ntiles_in_row,find_ntiles_in_cell_row,special_module_mask,to_real_np,local_to_global
 from tile_coordinate import *
 from tid import *
@@ -20,7 +21,7 @@ class tile(object) :
         self.z = index_to_z(self.index)
 
 
-class Row(object) :
+class Row(TileCollection) :
     """
     A row object contains one single row, and all 64 modules.
     """
@@ -32,6 +33,8 @@ class Row(object) :
         row_index: row index, 1-11.
         pmt: L, R or avg
         """
+        super().__init__() ### not useful at this point yet
+
         self.row_index = row_index
         self.ntiles = find_ntiles_in_row(self.row_index, side)
         self.cells = cells if len(cells) != 0 else ROW_CELLS[self.row_index]

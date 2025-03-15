@@ -225,6 +225,23 @@ PROD_INDEX_EBA = {
     64 :  5,
 }
 
+# The input array (arr) is originally in the sequence of module number. can be any value related to the module.
+# Order the array according production index
+def sort_by_prod_index(arr, seg) :
+    tmp = {}
+    if seg == "EBA" :
+        tmp = PROD_INDEX_EBA
+    elif seg == "EBC" :
+        tmp = PROD_INDEX_EBC
+    else :
+        print("No production index defined for",seg)
+        exit(1)
+
+    prod_indx = np.array(list(tmp.values()))
+
+    # argsort returns the indices that would sort the array in ascending order
+    return np.array(arr)[prod_indx.argsort()]
+
 def local_to_global(cell, row, index_local, side = 0) :
     """
     side: A: 0, C: 1
@@ -654,7 +671,7 @@ def np_to_tgraph(x, x_err, y, y_err, gname = "", gtitle = "", plot_index = 0) :
     return g
 
 
-def np_to_plot(y, y_err, x = [], x_err = [], name = "", title = "", plot_index = 0) :
+def np_to_plot(y, y_err, x = [], x_err = [], name = "", title = "", plot_index = 0, for_fit = False) :
     """
     converts an np array to either a ROOT 1D hist or TGraphErrors.
     if 1D hist, the array y will be used to create a histogram with len(y) bins
@@ -677,6 +694,7 @@ def np_to_plot(y, y_err, x = [], x_err = [], name = "", title = "", plot_index =
         h = TGraphErrors()
         h.SetName(name)
         for i in range(len(x)) :
+            if for_fit and (y[i] == 0 and y_err[i] == 0) : continue ### skip the empty points when creating the tgraph
             h.AddPointError(x[i], y[i], x_err[i], y_err[i])
 
         h.SetTitle(title)
@@ -685,7 +703,7 @@ def np_to_plot(y, y_err, x = [], x_err = [], name = "", title = "", plot_index =
     SetStyleHnComp(h, index = plot_index)
     h.GetXaxis().SetLabelSize(h.GetXaxis().GetLabelSize()/5*3)
     h.SetMarkerSize(h.GetMarkerSize()/5*3)
-        
+
     return h
 
 

@@ -198,23 +198,6 @@ def compare_linear_fit_parameters_ac(r, date0, date1, lb_eb) :
     gPad.Update()
     c2.SaveAs("h_p1.pdf")
 
-# The input array (arr) is originally in the sequence of module number. can be any value related to the module.
-# Order the array according production index
-def sort_by_prod_index(arr, seg) :
-    tmp = {}
-    if seg == "EBA" :
-        tmp = PROD_INDEX_EBA
-    elif seg == "EBC" :
-        tmp = PROD_INDEX_EBC
-    else :
-        print("No production index defined for",seg)
-        exit(1)
-
-    prod_indx = np.array(list(tmp.values()))
-
-    # argsort returns the indices that would sort the array in ascending order
-    return np.array(arr)[prod_indx.argsort()]
-
 # to plot the linear fit parameters for chosen segment: EBA EBC LBA LBC
 def linear_fit_parameters(r, date0, date1, seg, sort_by_prod_idx = True) :
 
@@ -406,6 +389,21 @@ def plot_tiles_on_contour(contour_level, date0, date1, side = 0, mod = []) :
     r0.plot_comparison_new(vs_d = True, rows_alt = alt_rows, fixed_row_colour = True)
 
 
+def compare_fit_parameters(row_index, date0, date1, func, side = 0, sort_by_prod_idx = True) :
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r_d0 = Row(rdf, row_index, side = side, do_select_data = True)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    r_d1 = Row(rdf, row_index, side = side, do_select_data = True)
+
+    r_rel = r_d1.i_rel(r_d0)
+
+    r_rel.apply_mask()
+
+    r_rel.get_tile_coordinates_and_tids()
+    r_rel.compare_fit_parameters(func, vs_d = True, sort_by_prod_idx = sort_by_prod_idx)
+
+
 
 
 if __name__ == "__main__":
@@ -557,5 +555,7 @@ if __name__ == "__main__":
     # plot_tiles_on_contour(0.002, DATES[0], DATES[13], side = 0)
     # plot_tiles_on_contour(0.001, DATES[0], DATES[13], side = 0)
 
-    level = float(sys.argv[1])
-    plot_tiles_on_contour(level, DATES[0], DATES[13], side = 0)
+    # level = float(sys.argv[1])
+    # plot_tiles_on_contour(level, DATES[0], DATES[13], side = 0)
+
+    compare_fit_parameters(1, DATES[0], DATES[13], "[0] * exp(- x / [1])", side = 0, sort_by_prod_idx = False)
