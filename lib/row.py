@@ -27,7 +27,7 @@ class Row(TileCollection) :
     """
     #### caveats: doesn't handle row 11 and 12!!! because cell D0 cross the pos and neg eta!!! 
 
-    def __init__(self, df, row_index, pmt = "avg", cells = [], side = 0, modules = [], dates = [], do_select_data = True) :
+    def __init__(self, df, row_index, pmt = "avg", cells = [], side = 0, modules = [], dates = [], apply_vel_corr = 0, do_select_data = True) :
         """
         df: ROOT.RDataFrame object. if do_select_data is set to True, selection of the row is applied internally in the constructor
         row_index: row index, 1-11.
@@ -44,7 +44,7 @@ class Row(TileCollection) :
         for c in self.cells :
             if CELL_TILE_MAPPING[c]["LB_EB"] == 1 and self.__lb_eb_splitting__ == 0 :
                 self.__lb_eb_splitting__ = acc_ind
-            self.cell_edges.append([acc_ind + 1, c])
+            self.cell_edges.append([acc_ind + 1, c]) ### this is the actual tile number, starting from 1
             acc_ind += find_ntiles_in_cell_row(c, self.row_index, side)
         self.pmt = pmt
         self.side = side
@@ -65,6 +65,7 @@ class Row(TileCollection) :
         self.__is_relative__ = False
         self.__verbose__ = False
 
+        self.apply_vel_corr = apply_vel_corr # whether to apply correction on the Cs source velocity
 
         self.hname = "h_row_" + str(row_index)
         self.ytitle = "I/I_{0}" if self.__is_relative__ else "I"
@@ -78,6 +79,8 @@ class Row(TileCollection) :
         self.dates = dates
         self.do_select_data = do_select_data
 
+        self.mc_stds = np.array( [ np.zeros(len(self.cells)) ] * 64 ) #### standard deviations of each cellxmodule
+
         if df != 0 :
             self.get_data_from_df(df)
 
@@ -87,19 +90,20 @@ class Row(TileCollection) :
         self.tids = []
         self.tid_errs = []
 
-
     def get_data_from_df(self, df) :
         self.df = df
         if self.do_select_data :
             self.df = select_data(self.df, rows = [self.row_index], cell_families = self.cells, sides = ['A' if self.side == 0 else 'C'], do_remove_bad_status = True, do_remove_bad_runs = True, cutflow = True) ### by default reading all 64 modules
 
         # converting df to numpy - tmp, to be deleted eventually
-        np_df = self.df.AsNumpy(columns=["PMT", "Module", "Cell", "Amplitudes", "LsCorr"])
+        np_df = self.df.AsNumpy(columns=["PMT", "Module", "Cell", "Amplitudes", "Amplitudes_err", "LsCorr", "tiles_pos_periods"])
         np_mods = np.array( [  int(m.c_str()[3:])-1 for m in np_df["Module"] ] ) # converting Module to int starting from 0
         np_cells = np_df["Cell"]
         np_pmts = np_df["PMT"]
         np_amps = to_real_np(np_df["Amplitudes"])
+        np_amp_errs = to_real_np(np_df["Amplitudes_err"])
         np_corrs = np_df["LsCorr"]
+        np_pos_periods = to_real_np(np_df["tiles_pos_periods"])
 
         # apply ls corrections
         np_amps = np.multiply(np_amps.transpose(), np_corrs).transpose()
@@ -108,28 +112,51 @@ class Row(TileCollection) :
         self.amplitudes = np.array( [ np.zeros(self.ntiles) ]*64 ) # full map initialise to 0
         self.errs = np.array( [ np.zeros(self.ntiles) ]*64 ) # full map initialise to 0
 
+        self.pos_periods = np.array( [ np.zeros(self.ntiles) ]*64 )
+
         for m in self.modules :
             # find the indices for module m
             IDX_MOD = np.where(np_mods == m)
             for c in self.cells :
                 IDX_CELL = np.where(np_cells == c)
                 IDX = np.intersect1d(IDX_MOD, IDX_CELL)
-###
-###                if m == 6 and c == "A1" :
-###                    print(m)
-###                    print(c)
-###                    print(IDX_MOD)
-###                    print(IDX_CELL)
-###                    print(IDX)
-###                    print(np_amps[IDX])
-###                    print(np_pmts[IDX])
-###
 
                 amps = np_amps[IDX]
+                amp_errs = np_amp_errs[IDX]
+                pos_periods = np_pos_periods[IDX]
                 pmts = np_pmts[IDX]
 
                 # skip cell/modules/pmt without data
                 if len(amps) == 0 : continue
+                if len(amps) != 2 : ### this probably shouldn't happen
+                    print("do not contain both L and R PMTs. This is only a check point. If this happens, just skip it and take the only PMT that exists")
+                    print(m)
+                    print(c)
+                    print(IDX_MOD)
+                    print(IDX_CELL)
+                    print(IDX)
+                    print(np_amps[IDX])
+                    print(np_pmts[IDX])
+                    exit(1)
+
+
+                ### get only the first ntiles values.
+                ### This is needed because the original ROOT file has a fixed length of ~75 no matter the actual number of tiles.
+                ### so there will be ntiles real values and the rest are 0.s that are not needed
+                ntiles = find_ntiles_in_cell_row(c, self.row_index, self.side)
+                amps = amps[:, :ntiles]
+                amp_errs = amp_errs[:, :ntiles]
+
+                pos_periods = pos_periods[:, :ntiles]
+
+##                if np.any(amps == 0) or np.any(pos_periods == 0) : #### why some of them are still empty at this poiont?????
+##                    print(amps)
+##                    print(pos_periods)
+
+                if self.apply_vel_corr == 1 or self.apply_vel_corr == 2 :
+                    amps = apply_velocity_correction( amps, pos_periods, self.apply_vel_corr )
+                    amp_errs = apply_velocity_correction( amp_errs, pos_periods, self.apply_vel_corr )
+
 
                 # choose PMT
                 if self.pmt == "L" :
@@ -137,46 +164,75 @@ class Row(TileCollection) :
                     if len(idx_pmtl) > 1 :
                         exit("More than one entry found for module",m,", cell",c,", pmt L (",CELL_TILE_MAPPING[c]["PMTs"][0],")")
                     amps = amps[idx_pmtl]
+                    amp_errs = amp_errs[idx_pmtl]
                 elif self.pmt == "R" : 
                     idx_pmtr = np.where( pmts == CELL_TILE_MAPPING[c]["PMTs"][1] )
                     if len(idx_pmtr) > 1 :
                         exit("More than one entry found for module",m,", cell",c,", pmt L (",CELL_TILE_MAPPING[c]["PMTs"][0],")")
                     amps = amps[idx_pmtr]
-
-###                if m == 8 and c == "A3" :
-###                    print("....")
-###                    print(amps)
-###
-                amp_errs = amps*0.016 # 1.6% from Adria
+                    amp_errs = amp_errs[idx_pmtr]
 
                 # get average of the two PMTs. will return the original value if only one PMT exist.
                 # after this, amps and amp_errs changes from [[array for pmt1], [array for pmt2]] to [array of L/R or average]
                 amps = np.average(amps, axis = 0)
                 amp_errs = np.sqrt( np.sum(amp_errs**2, axis = 0) ) / float(len(amp_errs))
 
-                ### get only the first ntiles values.
-                ### This is needed because the original ROOT file has a fixed length of ~75 no matter the actual number of tiles.
-                ### so there will be ntiles real values and the rest are 0.s that are not needed
-                ntiles = find_ntiles_in_cell_row(c, self.row_index, self.side)
-                amps = amps[:ntiles]
-                amp_errs = amp_errs[:ntiles]
+                pos_periods = np.average(pos_periods, axis = 0)
 
-                # at least for side A, flip the elements to match the row alignment - does side C need the same?
-                amps = np.flip(amps)
-                amp_errs = np.flip(amp_errs)
+                #### overriding the fitted errors from the amplitude method
+                amp_errs = amps*0.016 # 1.6% from Adria
+
+                # flip the elements to match the row alignment
+                ## this applies to everywhere, except for LBA
+                if not (self.side == 0 and CELL_TILE_MAPPING[c]["LB_EB"] == 0) :
+                    amps = np.flip(amps)
+                    amp_errs = np.flip(amp_errs)
+
+                    pos_periods = np.flip(pos_periods)
 
                 if self.__verbose__ : print(c)
-                
+
                 # fill the amps to the map
                 for i in range(ntiles) :
                     self.amplitudes[m][local_to_global(c, self.row_index, i, self.side)] = amps[i]
                     if self.__verbose__ : print(self.amplitudes[m][local_to_global(c, self.row_index, i, self.side)])
                     self.errs[m][local_to_global(c, self.row_index, i, self.side)] = amp_errs[i]
 
+                    self.pos_periods[m][local_to_global(c, self.row_index, i, self.side)] = pos_periods[i]
+
+
+            ### now end of this module
+            ### apply corr type 3 and 4 which are drived based on the entire row
+            if self.apply_vel_corr == 3 or self.apply_vel_corr == 4 :
+                self.amplitudes[m] = apply_velocity_correction( [self.amplitudes[m]], [self.pos_periods[m]], self.apply_vel_corr - 2, self.__lb_eb_splitting__ )
+                self.errs[m] = apply_velocity_correction( [self.errs[m]], [self.pos_periods[m]], self.apply_vel_corr - 2, self.__lb_eb_splitting__ )
+
+            if self.apply_vel_corr == 5 :
+                self.amplitudes[m] = apply_velocity_correction( [self.amplitudes[m]], [self.pos_periods[m]], 3, self.__lb_eb_splitting__)
+                self.errs[m] = apply_velocity_correction( [self.errs[m]], [self.pos_periods[m]], 3, self.__lb_eb_splitting__)
+
+
         print("This amps:")
         print(self.amplitudes)
         print("Errs:")
         print(self.errs)
+
+
+    def get_stds(self) :
+        boundaries = []
+        for c in self.cell_edges :
+            boundaries.append(c[0] - 1)
+        boundaries.append(self.ntiles)
+
+        mc_stds = []
+        for i in range(len(self.cells)) :
+            this_cell = self.amplitudes[:, boundaries[i]:boundaries[i+1]] ### choose the tiles from a row in a single cell, all 64 modules
+            this_cell_stds = np.array([ np.std(m[m!=0.]) for m in this_cell ]) ### need to exclude any 0. in case masks applied (e.g. the cell-edge mask)
+            mc_stds.append(this_cell_stds)
+
+        mc_stds = np.array(mc_stds)
+        self.mc_stds = np.swapaxes(mc_stds, 0, 1)
+
 
     def get_tile_coordinates_and_tids(self) :
         self.r, self.z_coordinates = get_tile_coordinates(self)
@@ -282,7 +338,7 @@ class Row(TileCollection) :
 
 
 
-    def apply_mask(self, additional_mask = []) :
+    def apply_mask(self, additional_mask = [], mask_cell_edges = False) :
         self.__apply_mask__ = True
         self.amplitudes = np.multiply(self.amplitudes, self.__mask__)
         self.errs = np.multiply(self.errs, self.__mask__)
@@ -290,6 +346,22 @@ class Row(TileCollection) :
         if len(additional_mask) != 0 :
             self.amplitudes = np.multiply(self.amplitudes, additional_mask)
             self.errs = np.multiply(self.errs, additional_mask)
+
+        if mask_cell_edges :
+            ### find the index of the first and last tile in each of the cells
+            idx = []
+            for c in self.cell_edges :
+                idx.append(c[0] - 1) # beginning tiles
+                if (c[0] - 2) > 0 : 
+                    idx.append(c[0] - 2) # ending tiles
+
+            idx.append(self.ntiles - 1) # the last cell
+
+            for m in range(64) :
+                self.amplitudes[m][idx] = 0.
+                self.errs[m][idx] = 0.
+
+
         self.__apply_plot_mask__ = False
 
     def apply_plot_mask(self) :
@@ -310,7 +382,7 @@ class Row(TileCollection) :
         hmask.SetLineWidth(1)
         return hmask
 
-    def get_amplitude_plot_for_mod(self, mod, vs_z = False, vs_d = False, plot_index = 0, title_suffix = "") :
+    def get_amplitude_plot_for_mod(self, mod, vs_z = False, vs_d = False, plot_index = 0, title_suffix = "", plot_pos_periods = False, plot_vel_corr = False, plot_stds = False) :
         """
         create histogram or TGraphErrors from the np array of amplitude for a single module
         either just a row of amplitudes (hist) or vs. z coordinate or vs the dose
@@ -318,6 +390,19 @@ class Row(TileCollection) :
         """
         amps = self.amplitudes[mod]
         errs = self.errs[mod]
+
+        if plot_pos_periods :
+            amps = self.pos_periods[mod]
+            errs = np.zeros(self.ntiles)
+
+        if plot_vel_corr :
+            amps = np.diff(self.pos_periods[mod])
+            amps = np.insert(amps, 0, 0)
+            errs = np.zeros(self.ntiles)
+
+        if plot_stds :
+            amps = self.mc_stds[mod]
+            errs = np.zeros(len(amps))
 
         # compose the name and tile of this output plot
         mod_str = str(mod+1)
@@ -339,7 +424,9 @@ class Row(TileCollection) :
             x_err = self.tid_errs
 
         h = np_to_plot(amps, errs, x, x_err, name = hname, title = htitle, plot_index = plot_index)
-        h.SetMaximum(1.)
+        h.SetMaximum(amps.max())
+        if self.__is_relative__ and not plot_pos_periods and not plot_vel_corr and not plot_stds :
+            h.SetMaximum(1.)
         hists = [h]
 
         ## adding the mask to the hist list
@@ -351,7 +438,7 @@ class Row(TileCollection) :
 
         return hists
 
-    def plot_comparison_new(self, mod = [], rows_alt = {}, vs_z = False, vs_d = False, do_chi2_test = True, fixed_row_colour = False) :
+    def plot_comparison_new(self, mod = [], rows_alt = {}, vs_z = False, vs_d = False, do_chi2_test = True, fixed_row_colour = False, yrange = [], plot_pos_periods = False, plot_vel_corr = False, plot_stds = False) :
         """
         a new version of self.plot_comparison, now is hopefully better factorised and uses self.get_amplitude_plot_for_mod
         rows_alt: { naming used in legend : an alternative row object to be compared to the nominal }
@@ -364,17 +451,17 @@ class Row(TileCollection) :
 
         for m in range(64) :
             if len(mod) != 0 and m not in mod : continue
-            hists = self.get_amplitude_plot_for_mod(m, vs_z = vs_z, vs_d = vs_d, plot_index = self.row_index-1 if fixed_row_colour else 0) # this one already contains the mask plot if requested
+            hists = self.get_amplitude_plot_for_mod(m, vs_z = vs_z, vs_d = vs_d, plot_index = (self.row_index-1 if fixed_row_colour else 0), plot_pos_periods = plot_pos_periods, plot_vel_corr = plot_vel_corr, plot_stds = plot_stds) # this one already contains the mask plot if requested
 
             # start to plot the alternative histograms to be compared to the nominal
             plot_index = 1
             for key,r in rows_alt.items() :
-                this_row_hists = r.get_amplitude_plot_for_mod(m, vs_z = vs_z, vs_d = vs_d, plot_index = r.row_index-1 if fixed_row_colour else plot_index, title_suffix = key)
+                this_row_hists = r.get_amplitude_plot_for_mod(m, vs_z = vs_z, vs_d = vs_d, plot_index = r.row_index-1 if fixed_row_colour else plot_index, title_suffix = key, plot_pos_periods = plot_pos_periods, plot_vel_corr = plot_vel_corr, plot_stds = plot_stds)
                 for htmp in this_row_hists :
                     hists.append(htmp)
                 plot_index += 1
 
-            c = comparison_plot(hists[0].GetName(), *hists) #, legend_position = [0.7,0.3,0.9,0.3+len(hists)*0.05])
+            c = comparison_plot(hists[0].GetName(), yrange = yrange, *hists) #, legend_position = [0.7,0.3,0.9,0.3+len(hists)*0.05])
             c.cd()
 
             # plot the cell edges as verticle lines.

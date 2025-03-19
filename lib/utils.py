@@ -628,6 +628,63 @@ def select_data(rdf, dates = [], segments = [], layers = [], cell_families = [],
 
     return rdf_filtered
 
+
+def apply_velocity_correction(amps, pos_periods, corr_type, lb_eb_split = 0) :
+    if corr_type == 0 : return amps
+
+    ### here amps and pos_periods can be a list of list, e.g. [[pmtL], [pmtR]], or [[row1], [row2], [row3]]
+    corr_list = []
+    for i_list in range(len(amps)) :
+        if lb_eb_split :
+            pos_split = np.split(pos_periods[i_list], [lb_eb_split])
+        else:
+            pos_split = [pos_periods[i_list]]
+
+        this_corr_splits = []
+        for pos_part in pos_split :
+            this_corr = np.diff(pos_part)
+            #### some cell-modules contain less tiles than others - seems A16? not sure which module
+            ##### could be the modules that are cut (see special modules)? didn't find any from the plots... 
+            ### in these cases will get unreasonable diff from pos_periods. need to trim anything > 3 or < -3
+            this_corr = np.where(this_corr < 2., this_corr, 0.)
+            this_corr = np.where(this_corr > -2., this_corr, 0.)
+
+            ### figure out if pos_period is in descending or ascending order
+            if np.all(this_corr >= 0) :
+                pass
+            elif np.all(this_corr <= 0) :
+                this_corr = np.flip(this_corr)
+            else :
+                print(this_corr)
+                exit("checkpoint")
+
+            if corr_type == 1 :
+                this_corr = np.append(this_corr, this_corr[-1]) # take the same correction for the last tile as the second last one
+            if corr_type == 2 :
+                this_corr = np.insert(this_corr, 0, this_corr[0])
+
+            if corr_type == 3 : ### take the average of two adjacent corrections, to then apply to the tile in the middle of the two corrections (velocity param)
+                this_corr = (this_corr[:-1] + this_corr[1:]) / 2. ## alternative method is np.convolve(arr, [0.5, 0.5], mode='valid')
+                ### now add 0. to the beginning and the end of the correction list
+                this_corr = np.append(this_corr, 0.)
+                this_corr = np.insert(this_corr, 0, 0.)
+
+            if np.all(this_corr <= 0) :
+                this_corr = this_corr * -1.
+                this_corr = np.flip(this_corr)
+
+            this_corr_splits.append(this_corr)
+
+        # Merge back the corrections for the full array
+        this_corr = np.concatenate(this_corr_splits)
+        corr_list.append(this_corr)
+
+    corr_list = np.array(corr_list)
+
+    return np.where(corr_list != 0, amps / corr_list, 0.)
+
+
+
 def to_real_np(list_of_rvec) :
     return np.array( [ list(x) for x in list_of_rvec ] )
 

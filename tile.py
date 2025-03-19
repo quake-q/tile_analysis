@@ -404,6 +404,189 @@ def compare_fit_parameters(row_index, date0, date1, func, side = 0, sort_by_prod
     r_rel.compare_fit_parameters(func, vs_d = True, sort_by_prod_idx = sort_by_prod_idx)
 
 
+def compare_vel_corr(row_index, date0, date1, side = 0, plot_stds = False, plot_stds_all_mod = False) :
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r1_d0 = Row(0, row_index, side = side, do_select_data = True)
+    r1_d0.get_data_from_df(rdf)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    r1_d1 = Row(0, row_index, side = side, do_select_data = True)
+    r1_d1.get_data_from_df(rdf)
+
+    r1_rel = r1_d1.i_rel(r1_d0)
+
+    r1_rel.apply_mask(mask_cell_edges = True)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r2_d0 = Row(0, row_index, side = side, do_select_data = True, apply_vel_corr = 1)
+    r2_d0.get_data_from_df(rdf)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    r2_d1 = Row(0, row_index, side = side, do_select_data = True, apply_vel_corr = 1)
+    r2_d1.get_data_from_df(rdf)
+
+    r2_rel = r2_d1.i_rel(r2_d0)
+
+    r2_rel.apply_mask(mask_cell_edges = True)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r3_d0 = Row(0, row_index, side = side, do_select_data = True, apply_vel_corr = 2)
+    r3_d0.get_data_from_df(rdf)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    r3_d1 = Row(0, row_index, side = side, do_select_data = True, apply_vel_corr = 2)
+    r3_d1.get_data_from_df(rdf)
+
+    r3_rel = r3_d1.i_rel(r3_d0)
+
+    r3_rel.apply_mask(mask_cell_edges = True)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r4_d0 = Row(0, row_index, side = side, do_select_data = True, apply_vel_corr = 5)
+    r4_d0.get_data_from_df(rdf)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    r4_d1 = Row(0, row_index, side = side, do_select_data = True, apply_vel_corr = 5)
+    r4_d1.get_data_from_df(rdf)
+
+    r4_rel = r4_d1.i_rel(r4_d0)
+
+    r4_rel.apply_mask(mask_cell_edges = True)
+
+    if plot_stds :
+        r1_rel.get_stds()
+        r2_rel.get_stds()
+        r3_rel.get_stds()
+        r4_rel.get_stds()
+        r1_rel.plot_comparison_new(rows_alt = {"corr type 1": r2_rel, "corr type 2" : r3_rel, "corr type 5" : r4_rel}, plot_stds = True)
+        return
+
+    if plot_stds_all_mod : ### taking the std of all 64 modules for each cell
+        r1_rel.get_stds()
+        r2_rel.get_stds()
+        r3_rel.get_stds()
+        r4_rel.get_stds()
+        r1_masked = np.where(r1_rel.mc_stds != 0, r1_rel.mc_stds, np.nan)
+        r2_masked = np.where(r2_rel.mc_stds != 0, r2_rel.mc_stds, np.nan)
+        r3_masked = np.where(r3_rel.mc_stds != 0, r3_rel.mc_stds, np.nan)
+        r4_masked = np.where(r4_rel.mc_stds != 0, r4_rel.mc_stds, np.nan)
+        r1_stds = np.sqrt(np.nanmean(r1_masked**2, axis=0))
+        r2_stds = np.sqrt(np.nanmean(r2_masked**2, axis=0))
+        r3_stds = np.sqrt(np.nanmean(r3_masked**2, axis=0))
+        r4_stds = np.sqrt(np.nanmean(r4_masked**2, axis=0))
+        n_cells = len(r1_stds)
+
+        hr1 = np_to_plot(r1_stds, np.zeros(n_cells), name = "hr1", title = "default")
+        hr2 = np_to_plot(r2_stds, np.zeros(n_cells), name = "hr2", title = "corr. type 1", plot_index = 1)
+        hr3 = np_to_plot(r3_stds, np.zeros(n_cells), name = "hr3", title = "corr. type 2", plot_index = 2)
+        hr4 = np_to_plot(r4_stds, np.zeros(n_cells), name = "hr4", title = "corr. type 5", plot_index = 3)
+
+        comparison_plot("h_r%i_%s_stds"%(r1_rel.row_index, "a" if side == 0 else "c"), legend_position = [0.6, 0.3, 0.93, 0.45], *[hr1, hr2, hr3, hr4])
+        return
+
+    r1_rel.plot_comparison_new(rows_alt = {"corr type 1": r2_rel, "corr type 2" : r3_rel, "corr type 5" : r4_rel}, vs_z = True)
+    r1_rel.plot_comparison_new(rows_alt = {"corr type 1": r2_rel, "corr type 2" : r3_rel, "corr type 5" : r4_rel}, vs_d = True)
+
+
+
+def compare_vel_corr5(row_index, date0, date1, side = 0) :
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r1_d0 = Row(0, row_index, side = side, do_select_data = True)
+    r1_d0.get_data_from_df(rdf)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    r1_d1 = Row(0, row_index, side = side, do_select_data = True)
+    r1_d1.get_data_from_df(rdf)
+
+    r1_rel = r1_d1.i_rel(r1_d0)
+
+    r1_rel.apply_mask(mask_cell_edges = True)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r4_d0 = Row(0, row_index, side = side, do_select_data = True, apply_vel_corr = 5)
+    r4_d0.get_data_from_df(rdf)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    r4_d1 = Row(0, row_index, side = side, do_select_data = True, apply_vel_corr = 5)
+    r4_d1.get_data_from_df(rdf)
+
+    r4_rel = r4_d1.i_rel(r4_d0)
+
+    r4_rel.apply_mask(mask_cell_edges = True)
+
+    r1_rel.plot_comparison_new(rows_alt = {"corr type 5" : r4_rel}, vs_z = True)
+    r1_rel.plot_comparison_new(rows_alt = {"corr type 5" : r4_rel}, vs_d = True)
+
+
+
+
+def compare_vel_corr34(row_index, date0, date1, side = 0) :
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r1_d0 = Row(0, row_index, side = side, do_select_data = True)
+    r1_d0.get_data_from_df(rdf)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    r1_d1 = Row(0, row_index, side = side, do_select_data = True)
+    r1_d1.get_data_from_df(rdf)
+
+    r1_rel = r1_d1.i_rel(r1_d0)
+
+    r1_rel.apply_mask()
+
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r2_d0 = Row(0, row_index, side = side, do_select_data = True, apply_vel_corr = 3)
+    r2_d0.get_data_from_df(rdf)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    r2_d1 = Row(0, row_index, side = side, do_select_data = True, apply_vel_corr = 3)
+    r2_d1.get_data_from_df(rdf)
+
+    r2_rel = r2_d1.i_rel(r2_d0)
+
+    r2_rel.apply_mask()
+
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r3_d0 = Row(0, row_index, side = side, do_select_data = True, apply_vel_corr = 4)
+    r3_d0.get_data_from_df(rdf)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    r3_d1 = Row(0, row_index, side = side, do_select_data = True, apply_vel_corr = 4)
+    r3_d1.get_data_from_df(rdf)
+
+    r3_rel = r3_d1.i_rel(r3_d0)
+
+    r3_rel.apply_mask()
+
+    r1_rel.plot_comparison_new(rows_alt = {"corr type 3": r2_rel, "corr type 4" : r3_rel}, vs_z = True)
+    r1_rel.plot_comparison_new(rows_alt = {"corr type 3": r2_rel, "corr type 4" : r3_rel}, vs_d = True)
+
+
+
+
+def plot_row_pos_periods(row_index, date0, side = 0, plot_pos = True, plot_corr = False, yrange = []) :
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r1_d0 = Row(rdf, row_index, side = side, do_select_data = True)
+
+    # rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    # r1_d1 = Row(rdf, row_index, side = side, do_select_data = True)
+
+    r1_d0.apply_mask()
+    r1_d0.plot_comparison_new(vs_z = True, plot_pos_periods = plot_pos, plot_vel_corr = plot_corr, yrange = yrange)
+
+
+def print_stds(row_index, date0, date1, side = 0) :
+    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+    r1_d0 = Row(rdf, row_index, side = side, do_select_data = True)
+
+    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+    r1_d1 = Row(rdf, row_index, side = side, do_select_data = True)
+
+    r1_rel = r1_d1.i_rel(r1_d0)
+
+    r1_rel.apply_mask()
+    r1_rel.get_stds()
+
+    print(r1_rel.mc_stds)
 
 
 if __name__ == "__main__":
@@ -558,4 +741,41 @@ if __name__ == "__main__":
     # level = float(sys.argv[1])
     # plot_tiles_on_contour(level, DATES[0], DATES[13], side = 0)
 
-    compare_fit_parameters(1, DATES[0], DATES[13], "[0] * exp(- x / [1])", side = 0, sort_by_prod_idx = False)
+    ## compare_fit_parameters(1, DATES[0], DATES[13], "[0] * exp(- x / [1])", side = 0, sort_by_prod_idx = False)
+
+
+    # compare_vel_corr34(1, DATES[0], DATES[13], side = 0)
+    # compare_vel_corr34(1, DATES[0], DATES[13], side = 1)
+    # compare_vel_corr34(2, DATES[0], DATES[13], side = 0)
+    # compare_vel_corr34(2, DATES[0], DATES[13], side = 1)
+    # compare_vel_corr34(3, DATES[0], DATES[13], side = 0)
+    # compare_vel_corr34(3, DATES[0], DATES[13], side = 1)
+    # compare_vel_corr34(4, DATES[0], DATES[13], side = 0)
+    # compare_vel_corr34(4, DATES[0], DATES[13], side = 1)
+
+    # plot_row_pos_periods(2, DATES[0], side = 1, plot_pos = False, plot_corr = True, yrange = [-2.0, 2.0])
+
+    # print_stds(1, DATES[0], DATES[13], side = 0)
+
+    #compare_vel_corr(1, DATES[0], DATES[13], side = 0, plot_stds = True)
+    #compare_vel_corr(1, DATES[0], DATES[13], side = 1, plot_stds = True)
+    #compare_vel_corr(4, DATES[0], DATES[13], side = 0, plot_stds = True)
+    #compare_vel_corr(4, DATES[0], DATES[13], side = 1, plot_stds = True)
+
+    #compare_vel_corr(1, DATES[0], DATES[13], side = 0, plot_stds_all_mod = True)
+    #compare_vel_corr(1, DATES[0], DATES[13], side = 1, plot_stds_all_mod = True)
+    #compare_vel_corr(2, DATES[0], DATES[13], side = 0, plot_stds_all_mod = True)
+    #compare_vel_corr(2, DATES[0], DATES[13], side = 1, plot_stds_all_mod = True)
+    #compare_vel_corr(3, DATES[0], DATES[13], side = 0, plot_stds_all_mod = True)
+    #compare_vel_corr(3, DATES[0], DATES[13], side = 1, plot_stds_all_mod = True)
+    #compare_vel_corr(4, DATES[0], DATES[13], side = 0, plot_stds_all_mod = True)
+    #compare_vel_corr(4, DATES[0], DATES[13], side = 1, plot_stds_all_mod = True)
+
+    compare_vel_corr5(1, DATES[0], DATES[13], side = 0)
+    compare_vel_corr5(1, DATES[0], DATES[13], side = 1)
+    compare_vel_corr5(2, DATES[0], DATES[13], side = 0)
+    compare_vel_corr5(2, DATES[0], DATES[13], side = 1)
+    compare_vel_corr5(3, DATES[0], DATES[13], side = 0)
+    compare_vel_corr5(3, DATES[0], DATES[13], side = 1)
+    compare_vel_corr5(4, DATES[0], DATES[13], side = 0)
+    compare_vel_corr5(4, DATES[0], DATES[13], side = 1)

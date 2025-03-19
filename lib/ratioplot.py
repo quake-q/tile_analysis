@@ -138,8 +138,8 @@ def SetStyleHnComp(h, index = 0, color=None, format_axis = True) :
     else :
         h.SetLineColor(color)
         h.SetMarkerColor(color)
-    h.SetLineWidth(2)
-    h.SetMarkerStyle(8)
+    h.SetLineWidth(1)
+    h.SetMarkerStyle(7)
 
     return h
 
@@ -318,9 +318,10 @@ def comparison_plot(name, * hists, legend_position = [], yrange = [], draw_optio
 
     if hists[0].IsA().InheritsFrom("TGraph") : draw_option = "AP"
     hists[0].Draw(draw_option)
-    hists[0].GetYaxis().SetRangeUser(0, hists[0].GetMaximum()*1.2)
     if len(yrange) != 0 :
         hists[0].GetYaxis().SetRangeUser(yrange[0], yrange[1])
+    else :
+        hists[0].GetYaxis().SetRangeUser(0, hists[0].GetMaximum()*1.2)
 
     for i in range(1, len(hists)) :
         draw_option = 'ep'
