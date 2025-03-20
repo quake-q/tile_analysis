@@ -154,7 +154,7 @@ class TID(object) :
 
         plt.show()
 
-    def get_tids(self, r, z_coordinates) :
+    def get_tids(self, r, z_coordinates) : #### obsolete version
         """
         take the r and the array of z_coordinates for a row of tiles and converts to a list of TID (total ionising dose)
         """
@@ -170,6 +170,23 @@ class TID(object) :
             coords.append([z, r])
 
         coords = np.array(coords)
+
+        tids = self.val_interpolator(coords)
+        tid_errs = self.err_interpolator(coords)
+
+        return tids, tid_errs
+
+    def get_tids(self, tile_coordinates) : ### new version!!!
+        """
+        take the r and the array of z_coordinates for a row of tiles and converts to a list of TID (total ionising dose)
+        """
+        self.get_interpolator()
+
+        coords = tile_coordinates
+        ### some of the z will fall out of the tid interpolation range 20 - 9580
+        ### to get the tid for those points, can just use the values on the edge
+        coords[:, 0][coords[:, 0] < 20.] = 20.
+        coords[:, 0][coords[:, 0] > 9580.] = 9580.
 
         tids = self.val_interpolator(coords)
         tid_errs = self.err_interpolator(coords)

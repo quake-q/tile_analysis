@@ -389,19 +389,39 @@ def plot_tiles_on_contour(contour_level, date0, date1, side = 0, mod = []) :
     r0.plot_comparison_new(vs_d = True, rows_alt = alt_rows, fixed_row_colour = True)
 
 
-def compare_fit_parameters(row_index, date0, date1, func, side = 0, sort_by_prod_idx = True) :
-    rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
-    r_d0 = Row(rdf, row_index, side = side, do_select_data = True)
+def compare_fit_parameters(row_indices, date0, date1, func, side = 0, init_param = [], func_name = "", sort_by_prod_idx = True, eb_only = True, ymax = [], mask_end_tiles = 0, mask_start_tiles = 0) :
+    tiles = TileCollection()
 
-    rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
-    r_d1 = Row(rdf, row_index, side = side, do_select_data = True)
+    for row_index in row_indices :
+        rdf = read_files([INPUT_PREFIX+"/"+date0+".root"])
+        r_d0 = Row(rdf, row_index, side = side, do_select_data = True, apply_vel_corr = 5, lb_eb = "EB" if eb_only else "")
 
-    r_rel = r_d1.i_rel(r_d0)
+        rdf = read_files([INPUT_PREFIX+"/"+date1+".root"])
+        r_d1 = Row(rdf, row_index, side = side, do_select_data = True, apply_vel_corr = 5, lb_eb = "EB" if eb_only else "")
 
-    r_rel.apply_mask()
+        r_rel = r_d1.i_rel(r_d0)
 
-    r_rel.get_tile_coordinates_and_tids()
-    r_rel.compare_fit_parameters(func, vs_d = True, sort_by_prod_idx = sort_by_prod_idx)
+        end_tiles_mask = []
+        if mask_end_tiles :
+            end_tiles_mask = np.ones((64, r_rel.ntiles))
+            x = mask_end_tiles
+            end_tiles_mask[:, -x:] = 0.
+        start_tiles_mask = []
+        if mask_start_tiles :
+            #### figure out the first tile to mask, need lb_eb
+            starting_tile = r_rel.__lb_eb_splitting__
+            start_tiles_mask = np.ones((64, r_rel.ntiles))
+            x = mask_start_tiles
+            start_tiles_mask[:, starting_tile:starting_tile+x] = 0.
+
+        mask = np.multiply(start_tiles_mask, end_tiles_mask)
+        r_rel.apply_mask(mask_cell_edges = True, additional_mask = mask)
+
+        r_rel.get_tile_coordinates_and_tids()
+
+        tiles.add_rows([r_rel])
+
+    tiles.compare_fit_parameters(func, vs_d = True, func_name = func_name, sort_by_prod_idx = sort_by_prod_idx, init_param = init_param, ymax = ymax)
 
 
 def compare_vel_corr(row_index, date0, date1, side = 0, plot_stds = False, plot_stds_all_mod = False) :
@@ -741,8 +761,6 @@ if __name__ == "__main__":
     # level = float(sys.argv[1])
     # plot_tiles_on_contour(level, DATES[0], DATES[13], side = 0)
 
-    ## compare_fit_parameters(1, DATES[0], DATES[13], "[0] * exp(- x / [1])", side = 0, sort_by_prod_idx = False)
-
 
     # compare_vel_corr34(1, DATES[0], DATES[13], side = 0)
     # compare_vel_corr34(1, DATES[0], DATES[13], side = 1)
@@ -771,11 +789,64 @@ if __name__ == "__main__":
     #compare_vel_corr(4, DATES[0], DATES[13], side = 0, plot_stds_all_mod = True)
     #compare_vel_corr(4, DATES[0], DATES[13], side = 1, plot_stds_all_mod = True)
 
-    compare_vel_corr5(1, DATES[0], DATES[13], side = 0)
-    compare_vel_corr5(1, DATES[0], DATES[13], side = 1)
-    compare_vel_corr5(2, DATES[0], DATES[13], side = 0)
-    compare_vel_corr5(2, DATES[0], DATES[13], side = 1)
-    compare_vel_corr5(3, DATES[0], DATES[13], side = 0)
-    compare_vel_corr5(3, DATES[0], DATES[13], side = 1)
-    compare_vel_corr5(4, DATES[0], DATES[13], side = 0)
-    compare_vel_corr5(4, DATES[0], DATES[13], side = 1)
+    #compare_vel_corr5(1, DATES[0], DATES[13], side = 0)
+    #compare_vel_corr5(1, DATES[0], DATES[13], side = 1)
+    #compare_vel_corr5(2, DATES[0], DATES[13], side = 0)
+    #compare_vel_corr5(2, DATES[0], DATES[13], side = 1)
+    #compare_vel_corr5(3, DATES[0], DATES[13], side = 0)
+    #compare_vel_corr5(3, DATES[0], DATES[13], side = 1)
+    #compare_vel_corr5(4, DATES[0], DATES[13], side = 0)
+    #compare_vel_corr5(4, DATES[0], DATES[13], side = 1)
+
+
+    #compare_fit_parameters([1], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([2], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([3], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([4], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([5], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([6], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #
+    #compare_fit_parameters([1], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([2], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([3], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([4], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([5], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([6], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #
+    #
+    #compare_fit_parameters([1], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 1, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([2], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 1, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([3], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 1, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([4], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 1, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([5], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 1, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([6], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 1, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #
+    #compare_fit_parameters([1], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 1, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([2], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 1, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([3], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 1, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([4], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 1, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([5], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 1, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([6], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 1, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+
+    #compare_fit_parameters([1,3], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([1,6], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([3,6], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+
+    #compare_fit_parameters([1,3], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([1,6], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([3,6], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+
+
+    #compare_fit_parameters([1,3], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 1, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([1,6], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 1, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([3,6], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 1, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+
+    #compare_fit_parameters([1,3], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 1, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([1,6], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 1, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+    #compare_fit_parameters([3,6], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 1, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20)
+
+    compare_fit_parameters([1,6], DATES[0], DATES[13], "[0] * exp(- x / [1])", init_param = [0.1, 0.1], func_name = "exp", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20, mask_start_tiles = 6)
+    compare_fit_parameters([1,6], DATES[0], DATES[13], "[0] * exp(- sqrt(x) / [1])", init_param = [0.1, 0.1], func_name = "sqrt", side = 0, sort_by_prod_idx = True, ymax = [6., 11.], mask_end_tiles = 20, mask_start_tiles = 6)
+
+    # compare_fit_parameters(1, DATES[0], DATES[13], "[0] * exp(- sqrt(x + [2]) / [1])", init_param = [0.1, 0.1, 0.], side = 0, sort_by_prod_idx = False)
+

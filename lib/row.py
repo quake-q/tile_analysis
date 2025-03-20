@@ -27,13 +27,13 @@ class Row(TileCollection) :
     """
     #### caveats: doesn't handle row 11 and 12!!! because cell D0 cross the pos and neg eta!!! 
 
-    def __init__(self, df, row_index, pmt = "avg", cells = [], side = 0, modules = [], dates = [], apply_vel_corr = 0, do_select_data = True) :
+    def __init__(self, df, row_index, pmt = "avg", cells = [], side = 0, modules = [], dates = [], apply_vel_corr = 0, do_select_data = True, lb_eb = "") :
         """
         df: ROOT.RDataFrame object. if do_select_data is set to True, selection of the row is applied internally in the constructor
         row_index: row index, 1-11.
         pmt: L, R or avg
         """
-        super().__init__() ### not useful at this point yet
+        super().__init__() ### this doesn't do anything yet
 
         self.row_index = row_index
         self.ntiles = find_ntiles_in_row(self.row_index, side)
@@ -49,6 +49,8 @@ class Row(TileCollection) :
         self.pmt = pmt
         self.side = side
         self.modules = range(64) if len(modules) == 0 else modules #### has to be 0-63. more natural to get the data stored in np array, e.g. self.amplitudes[0] is module_01
+
+        self.lb_eb = lb_eb ### for now this is only needed for the fit. so use the masking function
 
         self.__apply_mask__ = False
         self.__apply_plot_mask__ = True
@@ -87,6 +89,7 @@ class Row(TileCollection) :
         # the coordinates of the tiles
         self.r = 0
         self.z_coordinates = []
+        self.tile_coordinates = []
         self.tids = []
         self.tid_errs = []
 
@@ -236,8 +239,10 @@ class Row(TileCollection) :
 
     def get_tile_coordinates_and_tids(self) :
         self.r, self.z_coordinates = get_tile_coordinates(self)
+        self.tile_coordinates = np.array([ [z, self.r] for z in self.z_coordinates ])
         tid = TID()
-        self.tids, self.tid_errs = tid.get_tids(self.r, self.z_coordinates)
+        # self.tids, self.tid_errs = tid.get_tids(self.r, self.z_coordinates)
+        self.tids, self.tid_errs = tid.get_tids(self.tile_coordinates)
 
 
     def __set_is_relative__(self) :
@@ -361,6 +366,12 @@ class Row(TileCollection) :
                 self.amplitudes[m][idx] = 0.
                 self.errs[m][idx] = 0.
 
+        if self.lb_eb == "LB" :
+            self.amplitudes[:, self.__lb_eb_splitting__:] = 0.
+            self.errs[:, self.__lb_eb_splitting__:] = 0.
+        if self.lb_eb == "EB" :
+            self.amplitudes[:, :self.__lb_eb_splitting__] = 0.
+            self.errs[:, :self.__lb_eb_splitting__] = 0.
 
         self.__apply_plot_mask__ = False
 
